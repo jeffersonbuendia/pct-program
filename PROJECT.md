@@ -17,6 +17,6 @@ Escalamiento: si una tarea falla sus verificaciones dos veces o el agente report
 | ID | Rol/modelo | Tarea | Estado |
 |----|-----------|-------|--------|
 | T1 | Haiku | Inventario de publicaciones y cifras clave | hecho |
-| T2 | Sonnet | Guion tematico de la charla | en curso |
+| T2 | Sonnet | Guion tematico de la charla | borrador listo, pendiente de aprobacion |
 | T3 | Opus | Plan de analisis MS4 + verificar guia AAP 2021 | en curso |
-| T4 | Sonnet | Codigo MS4 con datos simulados | en curso |
+| T4 | Sonnet | Codigo MS4 con datos simulados | hecho |
