@@ -1,10 +1,10 @@
 # Guion de la charla: Procalcitonina en fiebre sin foco en niños, del camino de la evidencia a la implementación
 
-Dr. Jefferson Buendía. 17/12/2026, 30 min, en español, pediatras. Estado: borrador T2 para aprobación del 14/12.
+Dr. Jefferson Buendía. 17/12/2026, 30 min, en español, pediatras. Estado: GUION APROBADO por el autor el 13/12/2026 (con las modificaciones indicadas abajo).
 
 Convenciones
 - Rutas abreviadas: MS1 = /home/claude/ms/ms1_en_sections.py y /home/claude/ms/code/ms1_outputs/; MS2 = /home/claude/ms/ms2_en_sections.py y /home/claude/ms/code/ms2_outputs/; MS3 = /home/claude/ms/ms3_en_sections.py y /home/claude/ms/code/ms3_outputs/.
-- Los manuscritos 1, 2 y 3 son borradores no publicados: decirlo en voz alta cuando se citen. El Manuscrito 4 no tiene datos.
+- Estado de los manuscritos (13/12/2026): MS1 enviado a BMC Pediatrics y MS2 enviado a Cost Effectiveness and Resource Allocation; ambos con autorización de preprint (decir 'en revisión'). MS3 en preparación para envío (decir 'no publicado'). MS4 sin datos (SISPRO pendiente).
 - [verificar] = cifra o dato que no pude rastrear a un archivo local (o solo consta en el encargo). No presentar sin verificar.
 - Tono: sobrio. No usar "revolucionario", "imprescindible", "mejora" sin cifra. La PCT se presenta como un componente de una regla, no como una prueba independiente.
 - Presupuesto de tiempo total: 30 min (28 de exposición + 2 de preguntas). Tiempos por diapositiva entre paréntesis.
@@ -16,7 +16,7 @@ Convenciones
 ### Diapositiva 1. Título (0:30)
 Título-mensaje: "Procalcitonina en fiebre sin foco: qué dice la evidencia, qué hacemos en Colombia y cuánto cuesta".
 Visual: título, nombre, afiliaciones (Universidad de Antioquia; IETS) [verificar qué afiliaciones quiere mostrar en una charla patrocinada], fecha. Diseño propio, sin plantilla de Thermo Fisher.
-Nota del orador: Presento una ruta de tres tramos: lo que sabemos sobre exactitud diagnóstica, lo que ocurre en la práctica colombiana y qué dice la economía. Gran parte de lo que muestro son análisis propios aún no publicados; lo diré cada vez.
+Nota del orador: Presento una ruta de tres tramos: lo que sabemos sobre exactitud diagnóstica, lo que ocurre en la práctica colombiana y qué dice la economía. Gran parte de lo que muestro son análisis propios: los manuscritos 1 y 2 están en revisión y el 3 aún no está publicado; lo diré cada vez.
 Fuentes: PROJECT.md (fecha, duración, idioma).
 Figuras: ninguna.
 
@@ -24,15 +24,15 @@ Figuras: ninguna.
 Título-mensaje: "Esta charla está patrocinada por Thermo Fisher Scientific; el contenido y las conclusiones son del autor".
 Visual: lista corta y legible.
 - Patrocinio: esta charla es patrocinada por Thermo Fisher [verificar texto exacto del acuerdo: si cubre honorarios, logística o ambos; si Thermo Fisher revisó o no el contenido].
-- Sin vínculos laborales con la industria farmacéutica o de salud al presente (memoria del autor: sin vínculos) [verificar vigencia].
+- Sin vínculos laborales actuales con la industria [confirmado por el autor].
 - Vínculo previo a declarar: modelador de economía de la salud para AbbVie (equipo global de HTA, contratista independiente, remoto, mar 2024-mar 2025). No relacionado con procalcitonina [verificar que no hubo trabajo relacionado].
-- Los análisis presentados no recibieron financiación de Thermo Fisher [verificar para cada manuscrito: MS1, MS2, MS3].
+- Los análisis presentados (MS1, MS2, MS3) no recibieron financiación de Thermo Fisher ni de otra entidad; se hicieron desde la Universidad de Antioquia [confirmado por el autor].
 - Rol institucional: profesor titular UdeA; asesor metodológico sénior IETS. Las opiniones no representan al IETS [verificar si se desea esta salvedad].
-Nota del orador: Declaro primero el patrocinio de Thermo Fisher. La empresa fabrica pruebas de procalcitonina. Por eso voy a mostrar también lo que la prueba no hace y los resultados que dependen de supuestos. Los datos y el análisis son míos.
+Nota del orador: Declaro primero el patrocinio de Thermo Fisher. La empresa fabrica pruebas de procalcitonina. Por eso voy a mostrar también lo que la prueba no hace y los resultados que dependen de supuestos. Los datos y el análisis son míos y no recibieron financiación de Thermo Fisher.
 Fuentes: PROJECT.md ("Declarar patrocinio Thermo Fisher"); memoria del autor para vínculos (no hay archivo de verificación).
 Figuras: F0 (diapositiva de texto, sin figura).
 
-### Diapositiva 3. Hoja de ruta y la pregunta (1:30)
+### Diapositiva 3. Hoja de ruta y la pregunta (1:00)
 Título-mensaje: "Tres preguntas: ¿funciona?, ¿se usa donde debe?, ¿vale lo que cuesta?"
 Visual: tres tramos (A evidencia, B implementación, C economía) con un hilo conductor: "evidencia -> práctica -> costo". Una frase de definición: lactante febril sin foco, 0-90 días en MS1; 29-60 días en MS2.
 Nota del orador: Fiebre sin foco en lactantes: la mayoría tiene infección viral, pero entre 1% y 2% de los de 29-60 días tiene infección bacteriana invasiva (bacteriemia o meningitis). El problema es identificar a esos pocos sin hospitalizar a todos. Mi pregunta para hoy no es si la PCT es "buena" sino dónde cabe y qué se paga por ello.
@@ -41,7 +41,7 @@ Figuras: F1 (esquema de hoja de ruta).
 
 ---
 
-## Bloque A. Evidencia (11 min)
+## Bloque A. Evidencia (12 min; 6B nueva, tiempos recortados en 3, 6, 8, 9 y 15)
 
 ### Diapositiva 4. Rionegro: la carga local de infección bacteriana grave (1:30)
 Título-mensaje: "En una cohorte de Rionegro, casi 3 de cada 10 niños febriles sin foco tenían infección bacteriana grave, sobre todo urinaria".
@@ -57,12 +57,19 @@ Nota del orador: Seis de 137 niños tuvieron bacteriemia oculta (4,4%), también
 Fuentes: Trop Doct 2022 (52(4):543-546): 6 bacteriemias, 4,4% (6/137), 3 de 6 con PCR <10 mg/L, 18-48 h de fiebre [verificar: solo consta en el encargo; el abstract de PubMed no reporta cifras, ver inventario_publicaciones.md fila c]. Apoyo en literatura: MS1 discusión (PCT sola detectó <40% de IBI con fiebre <2 h y 60% tras 12 h, Velasco) en /home/claude/ms/ms1_en_sections.py, 'discussion' [verificar con la fuente primaria; es cifra de un estudio incluido, no propia].
 Figuras: F3.
 
-### Diapositiva 6. Manuscrito 1: qué se hizo (1:00)
+### Diapositiva 6. Manuscrito 1: qué se hizo (0:30)
 Título-mensaje: "Actualizamos la revisión de Norman-Bruce: 29 estudios, 15 nuevos, pero sin ninguno de Latinoamérica".
 Visual: diagrama PRISMA simplificado (501 registros, 202 cribados, 38 informes, 15 nuevos, 29 en total) y banda de "advertencias": riesgo de sesgo alto en selección en 11 de 15; ninguno de Latinoamérica; Embase no buscado; segundo revisor fue un agente de IA.
-Nota del orador: Replicamos la búsqueda de Norman-Bruce desde junio de 2023 hasta diciembre de 2026. La novedad es que no solo agrupamos la PCT sola sino las reglas que la contienen: PECARN, Step-by-Step y la guía AAP 2021. Hay limitaciones: sesgo alto, sin estudios latinoamericanos y es un borrador no publicado, sin registro de protocolo.
+Nota del orador: Replicamos la búsqueda de Norman-Bruce desde junio de 2023 hasta diciembre de 2026. La novedad es que no solo agrupamos la PCT sola sino las reglas que la contienen: PECARN, Step-by-Step y la guía AAP 2021. Hay limitaciones: sesgo alto, sin estudios latinoamericanos y está en revisión en BMC Pediatrics (con preprint) y no tiene protocolo registrado.
 Fuentes: MS1 results1 (501 registros, 202, 38, 15 nuevos, 29 totales; 11 de 15 sesgo alto en selección; ninguno de Latinoamérica) y methods (sin registro; Embase no buscado; segundo revisor agente de IA) en /home/claude/ms/ms1_en_sections.py. Diagrama: /home/claude/results/PRISMA_PCT_update_v6_en.png.
 Figuras: F4 (PRISMA traducido al español, existente en inglés).
+
+### Diapositiva 6B (nueva). Cómo leer sensibilidad y especificidad: 1000 lactantes (2:00)
+Título-mensaje: "Sensibilidad: de los enfermos, cuántos detecto. Especificidad: de los sanos, cuántos descarto".
+Visual: animación de 1000 lactantes (matriz de iconos) con la regla PECARN: cuántos tienen infección invasiva, cuántos se detectan, cuántos se escapan, cuántos sanos quedan en alto riesgo. Luego F5B: PCT sola frente a regla, lado a lado ("específica pero deja escapar a la mitad" frente a "sensible pero con muchos falsos positivos"). Cohorte hipotética con la prevalencia observada en los estudios incluidos.
+Nota del orador: Antes de mostrar los resultados, quiero que todos lean igual estas dos palabras. Tomo 1000 lactantes con la prevalencia de los estudios. La regla detecta casi a todos los enfermos, pero a costa de marcar como alto riesgo a más de la mitad de los sanos. La PCT sola hace lo contrario: casi no da falsos positivos, pero deja escapar a la mitad de los enfermos con infección bacteriana grave. Es la razón de usar la PCT dentro de una regla.
+Fuentes: table2_pooled_accuracy.csv (PECARN validación IBI: n=3838, 95 casos, Se 95,2%, Sp 41,6%; PCT >=0,5 SBI: n=904, 142 casos, Se 50,8%, Sp 93,5%); los conteos por 1000 se calculan con la prevalencia de cada fila (cohorte hipotética).
+Figuras: F5A (animación GIF/MP4 y 5 paneles), F5B.
 
 ### Diapositiva 7. Las reglas con PCT detectan más de 92% de las infecciones invasivas (2:00)
 Título-mensaje: "PECARN, Step-by-Step y AAP con PCT: sensibilidad de 92-95% para infección invasiva, con especificidad cercana a 50%".
@@ -75,14 +82,14 @@ Nota del orador: Las tres reglas detectan entre 92% y 95% de las infecciones inv
 Fuentes: /home/claude/ms/code/ms1_outputs/table2_pooled_accuracy.csv, filas "PECARN (validation), IBI", "PECARN without FIDO, IBI", "Step-by-Step, IBI", "Step-by-Step without FIDO, IBI", "AAP with PCT, IBI". FIDO y espectro: MS1 discusión.
 Figuras: F5.
 
-### Diapositiva 8. La PCT sola no sirve para descartar (1:30)
+### Diapositiva 8. La PCT sola no sirve para descartar (1:00)
 Título-mensaje: "La PCT sola no descarta infección bacteriana grave: sensibilidad de 51%; dentro de una regla, la sensibilidad mejora".
 Visual: dos paneles. (1) PCT >=0,5 ng/mL para SBI: Se 50,8% (31,8-69,6), Sp 93,5% (86,5-97,0), k=2, n=904, 142 casos. (2) Metarregresión: regla con PCT vs PCT sola, OR de sensibilidad 8,4 (2,7-26,2); OR de especificidad 0,11 (0,06-0,20). Nota al pie: PCT sola vs IBI, un estudio (6 IBI): Se 83,3% (36,9-97,7).
 Nota del orador: PCT sola es específica pero poco sensible para infección bacteriana grave, en parte porque la infección urinaria eleva menos la PCT que la bacteriemia. Dentro de una regla, la sensibilidad sube, pero la especificidad cae en proporción similar. La metarregresión no era prespecificada y mezcla reglas y estudios muy diferentes; léanla como descripción, no como efecto causal. Para IBI solo hay un estudio nuevo con 6 casos.
 Fuentes: table2_pooled_accuracy.csv filas "PCT >=0.5 ng/mL, SBI" y "PCT >0.5 ng/mL, IBI"; /home/claude/ms/code/ms1_outputs/table3_metaregression.csv, filas "multivariable / sensitivity / rule vs PCT alone" (OR 8,36; 2,66-26,22) y "specificity" (OR 0,112; 0,064-0,195). Norman-Bruce (Se 78%, Sp 85% para IBI a 0,5 ng/mL): MS1 intro, sección 'intro' [verificar en el artículo original].
 Figuras: F6.
 
-### Diapositiva 9. Edad: la sensibilidad se mantiene, la especificidad no (1:30)
+### Diapositiva 9. Edad: la sensibilidad se mantiene, la especificidad no (1:00)
 Título-mensaje: "Por edad la sensibilidad es similar; en 8-21 días la especificidad de la guía AAP con PCT cae a 40%".
 Visual: barras por edad. PECARN <=28 d: Se 92,9% (83,4-97,2), Sp 42,7%, k=3, n=1443, 66 IBI (4 no detectadas). AAP con PCT: Sp 40,1% (8-21 d), 62,3% (22-28 d), 63,4% (29-60 d); Se 97,1%, 99,1%, 92,4%. Cierre: "Faltan datos de Latinoamérica".
 Nota del orador: Los datos por edad provienen de pocas cohortes, con una sola cohorte por estrato en varios casos. En menores de 28 días, 4 de 66 infecciones invasivas fueron clasificadas como bajo riesgo: es un punto a discutir con la familia, no a ignorar. En 8-21 días la guía ya recomienda evaluación completa, así que la consecuencia práctica es pequeña.
@@ -138,7 +145,7 @@ Figuras: F12 (esquema DiD ilustrativo, sin datos; rotular "ilustrativo").
 
 ## Bloque C. Economía (8 min)
 
-### Diapositiva 15. Los primeros modelos económicos (1:30)
+### Diapositiva 15. Los primeros modelos económicos (1:00)
 Título-mensaje: "Dos modelos colombianos previos llegaron a conclusiones distintas, según el comparador y la prevalencia".
 Visual: tabla de dos filas.
 - Biomédica 2016: árbol de decisión, 10 000 niños hipotéticos, 4 estrategias. Rochester + PCR más costo-efectiva (USD 784 por caso correctamente diagnosticado; Rochester + PCT 839; observación 1116; Rochester 1193). Con probabilidad de IBG <=14% la preferida fue la observación.
@@ -215,4 +222,4 @@ Todas en español, estilo sobrio, sin sello visual de IA, colores accesibles; fu
 4. Quiebre de 2022 no probado formalmente.
 5. Fecha y alcance de la guía AAP 2021 (T3).
 6. Norman-Bruce Se 78% y Sp 85% vienen del texto de MS1, no del artículo.
-7. Los tres manuscritos son borradores; decir "no publicado" en cada diapositiva con datos propios.
+7. MS1 y MS2 están en revisión (preprint autorizado): decir "en revisión". MS3 no publicado.
