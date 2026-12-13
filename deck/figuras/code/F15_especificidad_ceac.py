@@ -17,10 +17,10 @@ f.text(0.075,0.9,'Mapa bidireccional',fontsize=20,fontweight='bold');
 ax2=f.add_axes([0.58,0.2,0.4,0.62])
 w=c.index.values; gdp=34.9e6/3468.37
 ax2.plot(w/gdp,c['AAP with PCT']*100,color=BLUE,lw=3.5); ax2.plot(w/gdp,c['AAP with CRP']*100,color=ORANGE,lw=3); ax2.plot(w/gdp,c['PECARN']*100,color=GREY,lw=3)
-ax2.text(1.9,76,'AAP con PCT',color=BLUE,fontsize=18,fontweight='bold'); ax2.text(1.9,9,'AAP con PCR',color=ORANGE,fontsize=18,fontweight='bold'); ax2.text(2.0,31,'PECARN',color=GREY,fontsize=18,fontweight='bold')
+ax2.text(2.0,76,'AAP con PCT',color=BLUE,fontsize=18,fontweight='bold'); ax2.text(1.9,9,'AAP con PCR',color=ORANGE,fontsize=18,fontweight='bold'); ax2.text(2.0,31,'PECARN',color=GREY,fontsize=18,fontweight='bold')
 for x,v in [(1,81),(3,39)]:
-    ax2.plot([x],[v],'o',color=BLUE,ms=10); ax2.annotate(f'{v}%',(x,v),xytext=(-70,14) if x==3 else (8,8),textcoords='offset points',fontsize=18,color=BLUE,fontweight='bold')
-ax2.set_xlabel('Disposición a pagar (x PIB per cápita)'); ax2.set_ylabel('Probabilidad de ser\ncosto-efectiva (%)'); ax2.set_ylim(0,100); ax2.set_xlim(0,3.0)
+    ax2.plot([x],[v],'o',color=BLUE,ms=10); ax2.annotate(f'{v}%',(x,v),xytext=(14,-8) if x==3 else (8,8),textcoords='offset points',fontsize=18,color=BLUE,fontweight='bold')
+ax2.set_xlabel('Disposición a pagar (x PIB per cápita)'); ax2.set_ylabel('Probabilidad de ser\ncosto-efectiva (%)'); ax2.set_ylim(0,100); ax2.set_xlim(0,3.5); ax2.set_xticks([0,0.5,1,1.5,2,2.5,3]); ax2.xaxis.set_major_formatter(esf(1))
 f.text(0.58,0.9,'Curva de aceptabilidad',fontsize=20,fontweight='bold')
 f.text(0.5,0.04,'La conclusión depende de la especificidad',ha='center',fontsize=22,fontweight='bold',color=ORANGE)
 f.text(0.5,0.005,'',fontsize=18)

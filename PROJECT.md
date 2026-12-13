@@ -28,5 +28,5 @@ Escalamiento: si una tarea falla sus verificaciones dos veces o el agente report
 
 ## Actualizacion MS3 (13/12/2026)
 - Rondas simuladas completas: W1 (v2) -> R1 Opus (rechazo tras revision) -> W2 (v3) -> R2 Opus (revision mayor condicionada) -> W3 (v4, ms3/MS3_v4.docx). Pendientes del autor en ms3/W3_pendientes_autor.md (codigos CIE-10 numerador/denominador, etica, COI, ORCID, DOI, Figura S1).
-- Guion: diapositivas 12-14 y 18 reescritas segun v4. Figuras F9, F10, F11, F16 en rehacer.
+- Guion: diapositivas 12-14 y 18 reescritas segun v4. Figuras F9, F10, F11, F15, F16 rehechas y revisadas.
 - Aviso: ms3 abstract 448 palabras (reducir segun revista).

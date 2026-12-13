@@ -90,16 +90,16 @@ def twocol(name,lt,rt,li,ri,lc,rc,fs=20,note=None):
         y=5.8
         for it in items:
             w=textwrap.fill(it,37 if fs==18 else 36); n=w.count("\n")+1
-            ax.text(x+0.3,y,"•",fontsize=fs,color=c,va="top"); ax.text(x+0.65,y,w,fontsize=fs,va="top",color="#222",linespacing=1.25)
-            y-=0.38*n+0.3
+            ax.text(x+0.3,y,"•",fontsize=fs,color=c,va="top"); ax.text(x+0.65,y,w,fontsize=fs,va="top",color="#222",linespacing=1.15)
+            y-=0.31*n+0.2
     if note: ax.text(6.67,0.3,note,fontsize=18,ha="center",color=GR)
     save(fig,name)
 twocol("F11_datos_vs_hipotesis.png","Lo que muestran los datos","Hipótesis no comprobadas",
-["Aumento sostenido 2015-2024","Salto simultáneo en 2022","Persiste tras ajustar por denominadores (tasas)","Pandemia sin cambio de nivel ni de pendiente","El aumento de 2025 coincide con aumento de denominadores"],
-["Mayor disponibilidad del test (99,1% de ensayos automatizados)","Influencia de guías (AAP 2021, Step-by-Step) en lactantes","Cambios en el reporte o la cobertura de RIPS","Práctica defensiva o presión de la oferta"],BL,OR,note="Datos propios, en revisión (manuscrito 3: en preparación, no publicado)")
+["Aumento sostenido 2015-2024","Escalón en 2022 en todos los grupos: mayor en respiratorios (x5,6 a x5,9 en tasas) que en alta plausibilidad (x2,7)","Razón de tasas: 0,05 (2015-2021) a 0,16-0,18 desde 2022","2025 coincide con denominadores que se duplican"],
+["Disponibilidad del test","Guías (AAP 2021) en lactantes: en fiebre sin foco el salto fue solo x2,7, lo que pesa en contra","Cambios de reporte o facturación (la factura electrónica explicaría 2025, no 2022)","Práctica defensiva"],BL,OR,fs=18,note="Datos propios, no publicados (manuscrito 3)")
 twocol("F16_se_puede_decir.png","Se puede decir","No se puede decir",
-["Las reglas con PCT detectan más de 92% de las infecciones bacterianas invasivas, con especificidad cercana a 50%; la PCT sola no descarta infección bacteriana grave","El uso de PCT crece rápido en Colombia y no se concentra en infecciones graves","En un modelo, la guía AAP con PCT cuesta menos, pero el resultado depende de un supuesto de especificidad"],
-["Que la PCT habría detectado las bacteriemias de Rionegro","Que la guía AAP 2021 causó el aumento","Que el aumento de 2025 sea real","Que la PCT sea costo-efectiva fuera de la ruta AAP"],GN,RD,fs=18,
+["Las reglas con PCT detectan más de 92% de las infecciones bacterianas invasivas, con especificidad cercana a 50%; la PCT sola no descarta infección bacteriana grave","El uso de PCT crece rápido en Colombia; entre 14% y 32% se asocia a bronquiolitis o IRA baja, pero por niño atendido se pide más en infecciones graves","En un modelo, la guía AAP con PCT cuesta menos, pero el resultado depende de un supuesto de especificidad"],
+["Que la PCT habría detectado las bacteriemias de Rionegro","Que la guía AAP 2021 causó el aumento","Que el aumento de 2025 sea real","Que el uso en bronquiolitis sea inapropiado en cada caso","Que la PCT sea costo-efectiva fuera de la ruta AAP"],GN,RD,fs=18,
 note="Siguiente paso: comparación directa de ambas rutas AAP (prospectiva, Latinoamérica) y manuscrito 4")
 
 # F12 DiD illustrative
@@ -133,5 +133,5 @@ ax.text(6.67,3.55,"serie mensual (SISPRO, mes y edad fina: pendiente de obtener)
 box(ax,0.8,0.8,5.8,2.2,fc="white",ec=BL,lw=3); ax.text(3.7,2.75,"Grupo expuesto",fontsize=20,weight="bold",color=BL,ha="center",va="top")
 ax.text(3.7,1.95,"Lactantes de 8 a 60 días",fontsize=20,ha="center",va="top")
 box(ax,6.9,0.8,5.8,2.2,fc="white",ec=GR,lw=3); ax.text(9.8,2.75,"Grupos de control",fontsize=20,weight="bold",color=GR,ha="center",va="top")
-ax.text(9.8,1.95,"Controles negativos\n(por definir)",fontsize=20,ha="center",va="top",linespacing=1.3)
+ax.text(9.8,1.95,"Control negativo: bronquiolitis\n(la guía la excluye)",fontsize=20,ha="center",va="top",linespacing=1.3)
 save(fig,"F12b_cronograma_aap2021.png")
