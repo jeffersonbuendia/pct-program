@@ -1,0 +1,22 @@
+# Programa PCT: tablero
+
+Coordinador: Sonnet (sesion principal). Opus: plan, escalamiento y revision final. Haiku: datos y verificacion.
+Comunicacion: cada agente lee su brief en briefs/ y deja informe en handoffs/. Nadie hace git push salvo el coordinador.
+Escalamiento: si una tarea falla sus verificaciones dos veces o el agente reporta bloqueo, pasa a Opus.
+
+## Fechas
+- Charla Thermo Fisher: 17/12/2026, 30 min, espanol, pediatras, diseno propio (opcion a: guion + figuras).
+- Hitos: 14/12 guion aprobado; 15/12 figuras; 16/12 revision Opus.
+
+## Decisiones del autor
+- Manuscrito 4: DiD sobre guia AAP 2021 (lactantes 8-60 d), controles negativos; datos SISPRO con mes y edad fina pendientes (los consigue el autor).
+- Declarar patrocinio Thermo Fisher en diapositiva de conflictos y en manuscritos posteriores.
+- Rionegro no midio PCT: argumento de bacteriemias con PCR baja es hipotesis apoyada en literatura.
+
+## Tareas
+| ID | Rol/modelo | Tarea | Estado |
+|----|-----------|-------|--------|
+| T1 | Haiku | Inventario de publicaciones y cifras clave | en curso |
+| T2 | Sonnet | Guion tematico de la charla | en curso |
+| T3 | Opus | Plan de analisis MS4 + verificar guia AAP 2021 | en curso |
+| T4 | Sonnet | Codigo MS4 con datos simulados | en curso |
