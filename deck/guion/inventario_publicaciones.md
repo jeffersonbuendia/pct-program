@@ -1,0 +1,16 @@
+# Inventario verificado de publicaciones previas (PCT en fiebre sin foco)
+
+Fuente de metadatos: PubMed (según PubMed, consulta del 13/12/2026). Los campos marcados "no verificado" no aparecen en el abstract recuperado.
+
+| Ref | PMID | DOI | Revista, año | Título (PubMed) | Diseño | Población | Resultado principal (cifras del abstract) |
+|---|---|---|---|---|---|---|---|
+| (a) | 27869388 | [10.7705/biomedica.v36i3.2718](https://doi.org/10.7705/biomedica.v36i3.2718) | Biomédica, 2016 (36(3):406-414) | Costo-efectividad de estrategias diagnósticas de infección bacteriana grave en lactantes con fiebre sin foco (en español) | Árbol de decisión, cohorte hipotética de 10 000 niños, comparación de 4 estrategias | Lactantes con fiebre sin foco (el abstract menciona <2 años en el objetivo y 1-3 meses en las conclusiones; discrepancia a revisar) | Rochester + PCR fue la estrategia más costo-efectiva: USD 784 por caso correctamente diagnosticado, frente a USD 839 (Rochester + PCT), USD 1 116 (observación expectante) y USD 1 193 (Rochester). Con probabilidad de IBG ≤14% la estrategia preferida fue la observación expectante. |
+| (b) | 35473509 | [10.1186/s12887-022-03293-3](https://doi.org/10.1186/s12887-022-03293-3) | BMC Pediatrics, 2022 (22:226) | Costo-efectividad de la procalcitonina para detectar infecciones bacterianas graves en niños con fiebre sin foco | Simulación Monte Carlo, cohorte hipotética de 10 000 pacientes; perspectiva del tercer pagador en Colombia | Lactantes de 1 a 3 meses con fiebre sin foco | Detección correcta: PCT 79%, PCR 75%, Rochester 68%. Costo por paciente: PCT USD 645, PCR USD 653, Rochester USD 804. PCT domina, por lo que no se calculó RCEI. Nota: los IC 95% reportados en el abstract aparecen invertidos (p. ej., "US$646-US$645"); verificar en el texto completo. |
+| (c) | 35775135 | [10.1177/00494755221092936](https://doi.org/10.1177/00494755221092936) | Trop Doct, 2022 (52(4):543-546) | Bacteriemia oculta en niños con fiebre sin foco aunque previamente vacunados contra neumococo | No verificado (el abstract no describe el diseño) | Niños con fiebre sin foco en Colombia tras la introducción de vacunas conjugadas antineumocócicas; tamaño muestral no verificado | No verificado en el abstract (no reporta cifras). Conclusión del abstract: en zonas tropicales debe considerarse el estudio de bacteriemia oculta independientemente del estado de vacunación. |
+| (d) | No encontrado | No encontrado | Turk Arch Pediatr, 2022 (según solicitud) | No verificado | No verificado | No verificado (n=137 y rango 0-36 meses no verificados) | No verificado (prevalencia de IBG 29,9% no verificada) |
+
+## Notas de verificación
+
+- (d) no se pudo localizar en PubMed con DOI ni con búsquedas por revista, cohorte de Rionegro y autor. Puede no estar indizada en PubMed. Se requiere el DOI exacto o el PDF para verificar.
+- Se encontró una cuarta publicación del autor en PubMed (PMID 33425127, DOI [10.11604/pamj.2020.37.94.22712](https://doi.org/10.11604/pamj.2020.37.94.22712), Pan Afr Med J, 2020, sobre bronquiolitis). No está relacionada con PCT y no se incluyó en la tabla.
+- Hallazgo relevante para la charla: en (a) la estrategia con PCT no fue la más costo-efectiva; en (b) PCT domina. Ambos son modelos de decisión o simulación, no estudios de precisión diagnóstica en cohorte.
