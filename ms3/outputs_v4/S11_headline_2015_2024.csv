@@ -1,0 +1,7 @@
+specification,numerator,denominator,percent
+"2015-2024, main (R50 excluded, COVID-19 in denominator)",1890,6158,30.69
+"2015-2024, COVID-19 removed from denominator",1890,5818,32.49
+"2015-2024, numerator <1 year only",1140,6158,18.51
+"2015-2024, R50 included in denominator",1890,8096,23.34
+"2015-2024, most conservative (numerator <1 year, R50 included)",1140,8096,14.08
+"2015-2024, share of bronchiolitis/other LRI among all counts in infants <1 year",1140,2356,48.39

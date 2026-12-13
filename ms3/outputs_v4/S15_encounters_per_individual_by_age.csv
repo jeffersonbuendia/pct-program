@@ -1,0 +1,22 @@
+group,age_band,individual_cell_counts,encounters,encounters_per_individual
+Bronchiolitis/lower ARI,<1,2880,4170,1.448
+Bronchiolitis/lower ARI,1-17,1526,2089,1.369
+Bronchiolitis/lower ARI,both,4406,6259,1.421
+Pneumonia,<1,1394,2356,1.69
+Pneumonia,1-17,3839,5971,1.555
+Pneumonia,both,5233,8327,1.591
+UTI,<1,656,1019,1.553
+UTI,1-17,1041,1491,1.432
+UTI,both,1697,2510,1.479
+Sepsis,<1,169,292,1.728
+Sepsis,1-17,442,769,1.74
+Sepsis,both,611,1061,1.736
+Meningitis/CNS,<1,120,208,1.733
+Meningitis/CNS,1-17,267,586,2.195
+Meningitis/CNS,both,387,794,2.052
+Osteomyelitis,<1,9,16,1.778
+Osteomyelitis,1-17,229,412,1.799
+Osteomyelitis,both,238,428,1.798
+Septic arthritis,<1,2,8,4.0
+Septic arthritis,1-17,151,315,2.086
+Septic arthritis,both,153,323,2.111

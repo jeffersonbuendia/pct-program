@@ -1,0 +1,16 @@
+specification,years,term,rate_ratio,lo,hi,p,alpha,durbin_watson,acf_lag1,pearson_chi2_per_df,aic
+"cut 2020 (a priori in v2), common slopes",2015-2024,pre-cut annual trend (rate ratio per year),1.6732,1.3708,2.0422,0.0,0.2212,1.8258,-0.0492,1.3734,435.7952
+"cut 2020 (a priori in v2), common slopes",2015-2024,level change at cut (rate ratio),0.6341,0.324,1.2409,0.1836,0.2212,1.8258,-0.0492,1.3734,435.7952
+"cut 2020 (a priori in v2), common slopes",2015-2024,slope change after cut (rate ratio per year),1.0516,0.826,1.3388,0.683,0.2212,1.8258,-0.0492,1.3734,435.7952
+"cut 2022 (post hoc, exploratory), common slopes",2015-2024,pre-cut annual trend (rate ratio per year),1.4519,1.309,1.6105,0.0,0.1934,1.293,0.1753,1.4507,432.8496
+"cut 2022 (post hoc, exploratory), common slopes",2015-2024,level change at cut (rate ratio),1.9521,1.1455,3.3268,0.0139,0.1934,1.293,0.1753,1.4507,432.8496
+"cut 2022 (post hoc, exploratory), common slopes",2015-2024,slope change after cut (rate ratio per year),0.9539,0.7123,1.2773,0.7512,0.1934,1.293,0.1753,1.4507,432.8496
+"cut 2022 (post hoc, exploratory), 2017-2024",2017-2024,pre-cut annual trend (rate ratio per year),1.2262,1.0668,1.4095,0.0041,0.1618,2.9163,-0.4987,1.3118,383.6515
+"cut 2022 (post hoc, exploratory), 2017-2024",2017-2024,level change at cut (rate ratio),2.855,1.6663,4.8916,0.0001,0.1618,2.9163,-0.4987,1.3118,383.6515
+"cut 2022 (post hoc, exploratory), 2017-2024",2017-2024,slope change after cut (rate ratio per year),1.1266,0.8446,1.5027,0.4174,0.1618,2.9163,-0.4987,1.3118,383.6515
+"cut 2021 (post hoc, exploratory)",2015-2024,pre-cut annual trend (rate ratio per year),1.5454,1.3426,1.7788,0.0,0.2212,1.4826,0.1094,1.4288,436.9877
+"cut 2021 (post hoc, exploratory)",2015-2024,level change at cut (rate ratio),0.891,0.4873,1.6291,0.7077,0.2212,1.4826,0.1094,1.4288,436.9877
+"cut 2021 (post hoc, exploratory)",2015-2024,slope change after cut (rate ratio per year),1.1644,0.9108,1.4887,0.2245,0.2212,1.4826,0.1094,1.4288,436.9877
+"cut 2022 (post hoc, exploratory), group-specific slopes",2015-2024,pre-cut annual trend (rate ratio per year),1.3291,1.1963,1.4767,0.0,0.0367,1.5536,0.042,1.7544,403.3504
+"cut 2022 (post hoc, exploratory), group-specific slopes",2015-2024,level change at cut (rate ratio),1.8338,1.3652,2.4632,0.0001,0.0367,1.5536,0.042,1.7544,403.3504
+"cut 2022 (post hoc, exploratory), group-specific slopes",2015-2024,slope change after cut (rate ratio per year),0.9133,0.7816,1.0673,0.254,0.0367,1.5536,0.042,1.7544,403.3504

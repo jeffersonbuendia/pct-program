@@ -25,3 +25,8 @@ Escalamiento: si una tarea falla sus verificaciones dos veces o el agente report
 - Guion APROBADO por el autor. Anadida diapositiva 6B (sensibilidad/especificidad con 1000 lactantes, animacion). MS1 -> BMC Pediatrics, MS2 -> CEResAllocation (ambos en revision, preprint autorizado). Sin financiacion para MS1-3.
 - FA/FB/FC (Sonnet): figuras en deck/figuras/. W1 (Sonnet): revision MS3 (ms3/). Luego rondas de revision simulada con Opus (R1, R2).
 - MS4: con datos actuales (anuales) no es identificable (T3); esperando cubo SISPRO.
+
+## Actualizacion MS3 (13/12/2026)
+- Rondas simuladas completas: W1 (v2) -> R1 Opus (rechazo tras revision) -> W2 (v3) -> R2 Opus (revision mayor condicionada) -> W3 (v4, ms3/MS3_v4.docx). Pendientes del autor en ms3/W3_pendientes_autor.md (codigos CIE-10 numerador/denominador, etica, COI, ORCID, DOI, Figura S1).
+- Guion: diapositivas 12-14 y 18 reescritas segun v4. Figuras F9, F10, F11, F16 en rehacer.
+- Aviso: ms3 abstract 448 palabras (reducir segun revista).

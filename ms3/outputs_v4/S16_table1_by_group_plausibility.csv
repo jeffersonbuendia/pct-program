@@ -1,0 +1,9 @@
+group,plausibility,individuals,pct_total,aged_lt1,encounters_per_individual
+Pneumonia,Intermediate,5233.0,39.78,1394.0,1.59
+Bronchiolitis/lower ARI,Potentially low value,4406.0,33.49,2880.0,1.42
+UTI,Intermediate,1697.0,12.9,656.0,1.48
+Sepsis,High plausibility,611.0,4.64,169.0,1.74
+COVID-19,Described separately,431.0,3.28,164.0,1.54
+Meningitis/CNS,High plausibility,387.0,2.94,120.0,2.05
+Osteomyelitis,High plausibility,238.0,1.81,9.0,1.8
+Septic arthritis,High plausibility,153.0,1.16,2.0,2.11

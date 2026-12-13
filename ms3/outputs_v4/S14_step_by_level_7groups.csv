@@ -1,0 +1,5 @@
+specification,term,rate_ratio,lo,hi,p,alpha,pearson_chi2_per_df
+"7 groups, group-specific trends, common 2022 step",2022 level step (rate ratio),2.0585,1.5486,2.7362,0.0,0.0497,1.6333
+"7 groups, group-specific trends, level-specific 2022 step","2022 level step, High plausibility (rate ratio)",1.976,1.279,3.0528,0.0022,0.0382,1.7444
+"7 groups, group-specific trends, level-specific 2022 step","2022 level step, Intermediate (rate ratio)",1.6553,1.1063,2.4767,0.0142,0.0382,1.7444
+"7 groups, group-specific trends, level-specific 2022 step","2022 level step, Potentially low value (rate ratio)",3.5857,2.0333,6.3234,0.0,0.0382,1.7444

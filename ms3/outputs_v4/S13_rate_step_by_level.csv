@@ -1,0 +1,4 @@
+level,rate_2021,rate_2022,rate_2024,fold_rate_2022_vs_2021,fold_rate_2024_vs_2022,n_2021,n_2022,fold_count_2022_vs_2021
+High plausibility,5.481,14.911,26.289,2.72,1.763,43.0,105.0,2.442
+Intermediate,0.259,1.535,2.413,5.922,1.573,127.0,739.0,5.819
+Potentially low value (main numerator),0.44,2.45,4.37,5.574,1.784,49.0,403.0,8.224

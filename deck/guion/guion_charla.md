@@ -118,27 +118,27 @@ Nota del orador: El patrón común sugiere que el cambio no es una decisión cl�
 Fuentes: /home/claude/ms/code/ms3_outputs/table2_rates.csv (2021, 2022, 2024) y /home/claude/ms/code/ms3_outputs/apc.csv (filas High, Intermediate, Low value). Segmentado 2020: MS3 results (RR de nivel 0,63 [0,32-1,24]; pendiente 1,05 [0,83-1,34]). Quiebre 2022 no probado: sin análisis local [verificar si se hará un análisis de punto de cambio antes de la charla].
 Figuras: F9 (tasas por nivel; se puede reutilizar /home/claude/results/rips_fig1_appropriateness_en.png, panel a, traducido).
 
-### Diapositiva 12. ¿Dónde se usa? Más en bronquiolitis que en las infecciones graves (1:30)
-Título-mensaje: "Un tercio de las PCT se asocia a bronquiolitis; en infecciones graves se usa en menos de 1 de cada 20 niños".
-Visual: barras por diagnóstico (neumonía 5233, bronquiolitis 4406, ITU 1697, sepsis 611, meningitis 387, osteomielitis 238, artritis séptica 153). Dos destacados: bronquiolitis 33,5% del total y 53,4% en menores de 1 año; en 2025, 47,8 por 1000 en diagnósticos de alta pertinencia.
-Nota del orador: Importante: se excluyó el código de fiebre inespecífica (R50). Por tanto estos datos no muestran el uso en lactantes febriles sin foco, que es nuestra indicación. Además, el diagnóstico se registra en el encuentro, a menudo después de pedir la prueba, así que "bronquiolitis" puede incluir lactantes febriles en quienes se buscó coinfección bacteriana. No sabemos si el resultado cambió la conducta.
-Fuentes: /home/claude/ms/code/ms3_outputs/table1_by_group.csv (individuos y pct_total por grupo); 53,4% en <1 año y 47,8 por 1000 en 2025: MS3 abstract/results (/home/claude/ms/ms3_en_sections.py); 47,8 también en table2_rates.csv (2025, High = 47.824).
-Figuras: F10.
+### Diapositiva 12. ¿Dónde se usa? Mucho volumen en bronquiolitis, pero por paciente se pide más en infecciones graves (1:30)
+Título-mensaje: "Entre 14% y 32% de las PCT se asocia a bronquiolitis o IRA baja; por niño atendido, la prueba se pide unas 6 veces más en infecciones graves".
+Visual: barras por diagnóstico (neumonía, bronquiolitis/IRA baja, ITU, sepsis, meningitis, osteomielitis, artritis séptica; cifras de table1_by_group.csv, 2015-2025) y, al lado, tasas 2024 por 1000 atendidos: alta plausibilidad 26,3; intermedia 2,4; bronquiolitis/IRA baja 2,5-4,4 según el numerador. Destacar: razón de tasas 0,17 (0,10 si solo menores de 1 año).
+Nota del orador: Mucha PCT cae en bronquiolitis porque muchísimos niños se atienden con ese diagnóstico, no porque se pida más en cada uno. Por niño atendido, en 2024 se pidió unas 6 veces más en diagnósticos de alta plausibilidad. Entre 14% y 32% de las PCT se asocia a bronquiolitis o IRA baja, según cómo se defina. Aun así, la guía de bronquiolitis no aconseja análisis de sangre de rutina; por eso lo llamo uso potencialmente de bajo valor y no de bajo valor: el diagnóstico se registra a menudo después de pedir la prueba. Se excluyó R50: estos datos no muestran el uso en lactantes febriles sin foco.
+Fuentes: MS3 v4 (ms3/MS3_v4.docx, Results; ms3/outputs_v4/); table1_by_group.csv; rangos y razón de tasas: ms3/outputs_v4/ [verificar contra los CSV antes de mostrar]. MS3 aún no está enviado: decir "no publicado".
+Figuras: F10 (rehacer con cifras 2015-2024 y tasas 2024).
 
 ### Diapositiva 13. Por qué se pide más: lo que muestran los datos y lo que es hipótesis (1:00)
-Título-mensaje: "Los datos muestran un aumento generalizado; las causas son hipótesis".
+Título-mensaje: "Los datos muestran un aumento generalizado con un escalón en 2022; las causas son hipótesis".
 Visual: dos columnas.
-Lo que muestran los datos: aumento sostenido 2015-2024; salto simultáneo en 2022; persiste tras ajustar por denominadores (tasas); pandemia sin cambio de nivel o pendiente; 2025 coincide con aumento de denominadores.
-Hipótesis no comprobadas: mayor disponibilidad del test (automatización: 99,1% de ensayos automatizados); influencia de guías (AAP 2021, Step-by-Step) en lactantes; cambios en el reporte o cobertura de RIPS; práctica defensiva o presión de la oferta. 
-Nota del orador: Este es el cuadro que más me importa que se lea bien: la izquierda son resultados, la derecha son explicaciones posibles. Una guía de 2021 no explicaría el aumento de 2015 a 2021, ni el uso en bronquiolitis. La disponibilidad del test sí encaja con un salto simultáneo, pero no lo hemos medido. 
-Fuentes: columna izquierda: MS3 results y discussion (/home/claude/ms/ms3_en_sections.py: "The pandemic did not modify the trend"; "2025 increase coincided with an increase in denominators"); table2_rates.csv. Columna derecha: MS3 discussion (disponibilidad como posible causa; reporte); AAP 2021 y Step-by-Step como hipótesis del encargo del autor (no son hallazgo de MS3) [verificar]. 99,1% automatizado: MS3 results.
-Figuras: F11 (cuadro de dos columnas, sin datos nuevos).
+Lo que muestran los datos: aumento sostenido 2015-2024; escalón en 2022 en todos los grupos, mayor en respiratorios (x5,6 a x5,9 en tasas) que en alta plausibilidad (x2,7); la razón de tasas pasa de 0,05 (2015-2021) a 0,16-0,18 (desde 2022); 2025 coincide con denominadores que se duplican.
+Hipótesis no comprobadas: disponibilidad del test (99,1% de ensayos automatizados); guías (AAP 2021, Step-by-Step) en lactantes: en fiebre sin foco el salto fue solo x2,7, lo que pesa en contra de esta explicación; cambios de reporte o facturación; la facturación electrónica (Res. 2275/2023) explicaría 2025, no 2022; práctica defensiva.
+Nota del orador: Izquierda, resultados; derecha, explicaciones posibles. Una guía de 2021 sobre lactantes no explica por sí sola un salto mayor en enfermedades respiratorias de niños mayores. La disponibilidad del test encaja mejor, pero no la hemos medido. Por eso necesitamos el estudio de la diapositiva siguiente.
+Fuentes: MS3 v4 (Results y Discussion); R2: ms3/review_R2.md. Res. 2275/2023: pendiente de verificar en el texto oficial [verificar].
+Figuras: F11 (cuadro de dos columnas, a rehacer).
 
 ### Diapositiva 14. Manuscrito 4 (en curso): ¿cambió la guía AAP 2021 el uso de PCT en lactantes? (1:00)
 Título-mensaje: "Estudio en curso: un experimento natural alrededor de la guía AAP 2021, todavía sin resultados".
-Visual: esquema de diferencias en diferencias. Pregunta: ¿el uso de PCT en lactantes de 8-60 días cambió tras la guía AAP 2021 en comparación con grupos de control? Diseño: DiD con grupo expuesto (lactantes 8-60 días) y controles negativos; datos SISPRO con mes y edad fina (pendientes de obtener). Recuadro rojo: "Sin datos ni resultados todavía".
-Nota del orador: No tengo resultados. Presento la pregunta y el diseño para que el auditorio vea cómo se pondría a prueba una de las hipótesis de la diapositiva anterior. Un resultado nulo también sería informativo.
-Fuentes: PROJECT.md, sección "Decisiones del autor" (DiD, lactantes 8-60 d, controles negativos, datos pendientes). Carpeta /home/claude/pct-program/ms4/ vacía [verificar estado al 14/12 con T3 y T4]. Fecha de publicación de la guía AAP: 2021 [verificar con T3].
+Visual: esquema de diferencias en diferencias. Pregunta: ¿el uso de PCT en lactantes de 8-60 días cambió tras la guía AAP 2021 en comparación con grupos de control? Diseño: DiD con grupo expuesto (lactantes 8-60 días) y control negativo (bronquiolitis, que la guía excluye); requiere datos mensuales con edad fina (pendientes de SISPRO). Recuadro rojo: "Sin datos ni resultados todavía".
+Nota del orador: No tengo resultados. Con los datos anuales actuales el estudio no es identificable; por eso pedimos el cubo mensual con edad fina. Presento la pregunta y el diseño para mostrar cómo se pondría a prueba una de las hipótesis de la diapositiva anterior. Un resultado nulo también sería informativo.
+Fuentes: PROJECT.md; ms4/plan_analisis.md (T3: la guía cubre 8-60 días y excluye bronquiolitis; potencia limitada: solo se detectarían efectos de 2 veces o más) [verificar texto completo de la guía en publications.aap.org].
 Figuras: F12 (esquema DiD ilustrativo, sin datos; rotular "ilustrativo").
 
 ---
@@ -183,8 +183,8 @@ Figuras: F15 (mapa bidireccional y CEAC, traducidos).
 ### Diapositiva 18. Mensajes finales y límites (1:00 + 2:00 preguntas)
 Título-mensaje: "Qué se puede decir hoy, y qué no".
 Visual: dos columnas.
-Se puede decir: (1) las reglas con PCT detectan más de 92% de IBI con especificidad cercana a 50%, sin regla la PCT sola no descarta infección bacteriana grave; (2) el uso de PCT crece rápido en Colombia y no se concentra en infecciones graves; (3) en un modelo, la guía AAP con PCT es menos costosa, pero el resultado depende de un supuesto de especificidad.
-No se puede decir: que la PCT habría detectado las bacteriemias de Rionegro; que la guía AAP 2021 causó el aumento; que el aumento de 2025 sea real; que la PCT sea costo-efectiva fuera de la ruta AAP.
+Se puede decir: (1) las reglas con PCT detectan más de 92% de IBI con especificidad cercana a 50%, sin regla la PCT sola no descarta infección bacteriana grave; (2) el uso de PCT crece rápido en Colombia; entre 14% y 32% se asocia a bronquiolitis o IRA baja, pero por niño atendido se pide más en infecciones graves; (3) en un modelo, la guía AAP con PCT es menos costosa, pero el resultado depende de un supuesto de especificidad.
+No se puede decir: que la PCT habría detectado las bacteriemias de Rionegro; que la guía AAP 2021 causó el aumento; que el aumento de 2025 sea real; que el uso en bronquiolitis sea inapropiado en cada caso; que la PCT sea costo-efectiva fuera de la ruta AAP.
 Siguiente paso: estudio comparativo directo de ambas rutas AAP (prospectivo, en Latinoamérica) y manuscrito 4.
 Nota del orador: Cierro con lo que cambia en la consulta: usar la PCT como parte de una ruta validada, con resultado rápido y seguimiento asegurado, y no como prueba aislada ni en bronquiolitis sin indicación. Declaro de nuevo que esto fue una charla patrocinada y que los límites están en las diapositivas.
 Fuentes: síntesis de diapositivas 5, 7-8, 10-13, 16-17.

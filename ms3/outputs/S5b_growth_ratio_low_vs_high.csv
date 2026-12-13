@@ -1,0 +1,5 @@
+specification,years,ratio_of_annual_rate_ratios,lo,hi,alpha
+main numerator J20-J22,2015-2024,1.2116,1.0485,1.4,0.1749
+main numerator J20-J22,2017-2024,1.3708,1.1838,1.5873,0.1033
+lower-bound numerator <1 year,2015-2024,1.173,0.9937,1.3846,0.2363
+lower-bound numerator <1 year,2017-2024,1.3236,1.1268,1.5548,0.128

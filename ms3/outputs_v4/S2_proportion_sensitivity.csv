@@ -1,0 +1,12 @@
+specification,numerator,denominator,percent
+"Main (all years 2015-2025, R50 excluded, COVID-19 in denominator, J20-J22 all ages)",4406,13156,33.49
+COVID-19 removed from denominator,4406,12725,34.62
+2015-2024 only (2025 excluded),1890,6158,30.69
+R50 included in denominator,4406,16402,26.86
+Bronchiolitis numerator restricted to <1 year,2880,13156,21.89
+"2015-2024 only, COVID-19 removed",1890,5818,32.49
+"2015-2024 only, <1 year numerator, COVID-19 removed",1140,5818,19.59
+"2015-2024 only, R50 included",1890,8096,23.34
+"Most conservative: <1 year numerator, R50 included, all years",2880,16402,17.56
+Period 2015-2021 (pooled),199,1003,19.84
+Period 2022-2024 (pooled),1691,5155,32.8

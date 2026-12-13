@@ -1,0 +1,14 @@
+step,count,percent_of_analytic_set
+"All person-diagnosis-year counts in the extract (all bands, incl. R50, incl. COVID-19)",16660,
+"Excluded: age band ""18""",258,
+Remaining aged 0-17,16402,
+"Excluded: unspecified fever (R50), aged 0-17",3246,
+Analytic set (classified groups + COVID-19),13156,
+  of which COVID-19 (described separately),431,
+  of which classified in the three appropriateness levels,12725,
+    High appropriateness,1389,
+    Intermediate,6930,
+    Bronchiolitis / lower ARI,4406,
+"Sex ""U"" (unknown) within analytic set",207,1.57
+Procedures setting within analytic set,13146,99.92
+Automated assay within analytic set,13040,99.12
