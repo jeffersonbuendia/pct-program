@@ -82,3 +82,13 @@ K. Moneda de Dionisopoulos (ref. 14), inferida como dolar canadiense.
 L. IC de la metaanalisis de MS1 para la Tabla 1A; fuente de los rangos de Sp (0,388-0,706) y Se (0,848-0,942) del analisis univariante; fuente de la comparacion SOAT frente a pagos reales (contratos EPS, UPC, +/-25 %).
 M. Proporcion del cohorte local de Rionegro (ref. 41): marcado [AUTHOR TO CONFIRM].
 N. Atendido en v4 (ya no son pendientes): bdd en el analisis univariante (Tabla S7, 0 / 0,005 / 0,05 / 0,10); nota de la inversa de la Tabla 3A (recalculada con los 3000 sorteos de psa_bia_draws.csv).
+
+## Actualizacion v5 (datos entregados por el autor)
+### NOTA DESTACADA: decision del autor sobre conflictos de interes (no es un marcador del manuscrito)
+El autor escribio "No declaro conflicto de interes, financiado con fondos propios". Hay hechos que pueden exigir divulgacion: charla sobre PCT patrocinada por Thermo Fisher (dic 2026) y contrato como modelador independiente de AbbVie (mar 2024-mar 2025, sin relacion con PCT). El manuscrito v5 los CONSERVA en la declaracion (texto factual, separado de la financiacion). Si el autor decide quitarlos, debe hacerlo el mismo, confirmando la politica de la revista (ICMJE: relaciones en los ultimos 36 meses). Confirmar tambien si la charla ya se dio o se dara, y si hay otra relacion en 36 meses. Nota: el perfil guardado del autor dice "sin vinculos con la industria", lo que no concuerda con estos hechos.
+### Cerrado en v5
+- Correo y ORCID en la portada.
+- Ref. 33 (MS1) como preprint de Research Square (dos autores; doi 10.21203/rs.3.rs-12076628/v1); sin PMID por no estar en PubMed. El texto pasa de "the author's meta-analysis" a "by the author and a coauthor".
+- Disponibilidad de datos: "Data will be shared upon reasonable request to the author" (sin afirmar repositorio publico).
+- Financiacion separada de COI. Etica: modelo con datos publicados y supuestos, sin comite; no se cita la Resolucion 8430/1993 porque no aparece en el texto de MS2.
+### Marcadores restantes en el docx v5: 37 apariciones (23 distintos). Quedan: DOI de preprint de MS2 y MS3 (refs. 22 y 11, "status and preprint DOI"), disponibilidad del protocolo (2), IC de la metaanalisis, declaracion de IA ([AUTHOR TO CONFIRM], politica de la revista), 2 [AUTHOR TO CONFIRM] de tabla (Rionegro, etc.), y los criticos A-H de la seccion v4. Ethics queda como pendiente de confirmar sin marcador en el texto (MS3 usa la misma redaccion con "confirm with the institutional committee").
