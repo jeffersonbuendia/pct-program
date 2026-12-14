@@ -1,4 +1,4 @@
-comparador,precio_pct_usd,precio_pct_cop,dcost_acum_3a_cop,dmissed,nota
+comparador,precio_pct_usd,precio_pct_cop,dcost_acum_3a_cop,d_falsos_negativos,nota
 "Actual->PCT (h=850 ILUSTRATIVO, residual PCR)",28.0,97114.36,-977724418.1212717,2.2441639741518573,
 "Actual->PCT (h=850 ILUSTRATIVO, residual PCR)",46.7,161972.87900000002,-906380047.2212713,2.2441639741518573,
 "Actual->PCT (h=850 ILUSTRATIVO, residual PCR)",60.0,208102.19999999998,-855637794.1212704,2.2441639741518573,

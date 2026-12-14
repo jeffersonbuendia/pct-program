@@ -1,8 +1,10 @@
 """Verificacion INDEPENDIENTE (R m4): recalcula 5 celdas de bia_escenarios.csv sin importar el modelo (tarifas SOAT 2026,
 arbol, tabla de vida Gompertz-Makeham y secuelas con supervivencia reimplementados aqui). Tolerancia 1e-6 relativa."""
-import os, numpy as np, pandas as pd
+import os, sys, numpy as np, pandas as pd
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import ms4_alias
 from scipy.optimize import brentq
-sc = pd.read_csv(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'outputs', 'bia', 'bia_escenarios.csv'))
+sc = ms4_alias.read_old(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'outputs', 'bia', 'bia_escenarios.csv'))
 ed, val, daily, ic, ward, icu, lp, bc, cbc, crp, ua, us, eeg, abr, fu, th, ped, aud, imp = 90100, 67700, 91600, 87400, 383500, 2269200, 292800, 108300, 37900, 77000, 124100, 185300, 110800, 277400, 79100, 35100, 79100, 55200, 57800
 vial, prev, pm, mt, sqt, RRd = 15000, 0.025, 0.2029, 0.0708, 0.11, 2.0
 md, sqd = min(mt * RRd, .9), min(sqt * RRd, .9)
@@ -45,7 +47,7 @@ for spec, f, H, lab, cal in cells:
     good = all(abs(a - b) <= 1e-6 * max(1, abs(b)) for a, b in ((c, r.dcost_cop), (m, r.dmissed), (h, r.dhosp))); ok &= good
     print(f"[{'OK' if good else 'FALLA'}] {nm[spec][:12]} {lab[:22]} {cal[:20]} H{H}: costo {c:,.1f} vs {r.dcost_cop:,.1f}; IBI {m:.4f} vs {r.dmissed:.4f}; ingresos {h:.3f} vs {r.dhosp:.3f}")
 # poblacion y total nacional (SUPUESTO): N = 453901 x tasa/1000 x proporcion, sin otro factor de termino
-nat = pd.read_csv(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'outputs', 'bia', 'bia_nacional_rango_SUPUESTO.csv'))
+nat = ms4_alias.read_old(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'outputs', 'bia', 'bia_nacional_rango_SUPUESTO.csv'))
 for k, rate, pr in (('bajo', 6, .67), ('base', 11.5, .77), ('alto', 17, .88)):
     N = 453901 * rate / 1000 * pr; c, m, h = cum_H('comb', 0.0, 3)
     r = nat[(nat.comparador == 'PCR->PCT') & (nat.horizonte == 3)].iloc[0]

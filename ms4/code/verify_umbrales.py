@@ -1,12 +1,12 @@
 """Pruebas T1-T9 del protocolo de umbrales + 5 celdas recalculadas con aritmetica independiente. Fallo = no se reporta (exit 1)."""
 import os, sys, itertools, numpy as np, pandas as pd
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import ms2_model_bia as M, ms4_umbrales as U
+import ms2_model_bia as M, ms4_umbrales as U, ms4_alias
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'outputs', 'bia'); DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data')
 ok = True
 def chk(name, cond, info=''):
     global ok; ok &= bool(cond); print(f"[{'OK' if cond else 'FALLA'}] {name} {info}")
-G = pd.read_csv(os.path.join(OUT, 'umbral_grilla.csv'))
+G = ms4_alias.read_old(os.path.join(OUT, 'umbral_grilla.csv'))
 pure = G[~G.comparador.str.startswith('mezcla')]
 # T1 signo
 act = G[(G.RRd > 1) | (G.bdd > 0)]; chk('T1 sign(dMuertes)=sign(dIBI) en toda la grilla', (np.sign(act.ddeaths.round(12)) == np.sign(act.dibi.round(12))).all(), f'({len(act)} filas)')
@@ -43,7 +43,7 @@ chk('T5 PCR -193,3 M y +0,0205', abs(c5(U.PCR) / 1e6 + 193.269) < 0.01 and abs(U
 chk('T6 LE(0)=76,6 +/-0,01; LE(3%)=29,46; LE(5%)=19,48', abs(U.LE(0) - 76.6) < .01 and abs(U.LE(.03) - 29.46) < .01 and abs(U.LE(.05) - 19.48) < .01, f'({U.LE(0):.3f}, {U.LE(.03):.3f}, {U.LE(.05):.3f})')
 d = U.delta(t, {U.PCR: 1.0}); chk('T6b dAVP = dMuertes x LE', abs(d['davp_0'] - d['ddeaths'] * U.LE(0)) < 1e-12)
 # T7 sin razones en dominancia ni con |dMuertes|<1e-6
-P = pd.read_csv(os.path.join(OUT, 'umbral_comparadores_puros.csv')); rc = [c for c in P.columns if c.startswith('cop_')]
+P = ms4_alias.read_old(os.path.join(OUT, 'umbral_comparadores_puros.csv')); rc = [c for c in P.columns if c.startswith('cop_')]
 bad = P[P.cuadrante.str.startswith('PCT domina') | P.cuadrante.str.startswith('PCT dominada') | (P.ddeaths.abs() < 1e-6)][rc].notna().any(axis=1).any()
 chk('T7 ninguna razon en dominancia / denominador ~0', not bad)
 # T8 rotulos
@@ -54,7 +54,7 @@ for spec, panel, se in itertools.product(U.SPEC, U.PANELS, (0.8, 0.95)):
     sp = U.Sp_star(se, panel, spec); c = U.table(spec, extra={'GEN': (U.PANELS[panel], se, sp)}).loc['GEN', 'cost_5y']; mx9 = max(mx9, abs(c - U.table(spec).loc[U.PCT, 'cost_5y']))
 chk('T9 paridad de costo < 1 COP por lactante', mx9 < 1, f'(max {mx9:.2e})')
 # Se Rochester: umbral de inversion = Se_PCT
-RS = pd.read_csv(os.path.join(OUT, 'umbral_Se_Rochester.csv')); q = RS[(RS.escenario_mortalidad.str.startswith('MS2')) & (RS.supuesto_Sp == 'Sp fija 0,445') & (RS.especificidad.str.startswith('comb'))]
+RS = ms4_alias.read_old(os.path.join(OUT, 'umbral_Se_Rochester.csv')); q = RS[(RS.escenario_mortalidad.str.startswith('MS2')) & (RS.supuesto_Sp == 'Sp fija 0,445') & (RS.especificidad.str.startswith('comb'))]
 chk('Se Rochester: dIBI y dMuertes cambian de signo en Se_PCT=0,905', (q[q.Se_Rochester < .905].dibi < 0).all() and (q[q.Se_Rochester > .905].dibi > 0).all() and (q[q.Se_Rochester > .905].ddeaths > 0).all())
 # 5 celdas independientes (aritmetica propia, sin importar el modelo): costo del anio indice + secuelas medicas 5 anios, plena adopcion, por 1000
 ed, val, daily, ic, ward, icu, lp, bc, cbc, crp, ua, us, eeg, abr, fu, th, ped, aud, imp = 90100, 67700, 91600, 87400, 383500, 2269200, 292800, 108300, 37900, 77000, 124100, 185300, 110800, 277400, 79100, 35100, 79100, 55200, 57800

@@ -28,6 +28,7 @@ import os, sys, re, argparse
 import numpy as np, pandas as pd
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ms2_model_bia as M
+import ms4_alias
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 from matplotlib.ticker import FuncFormatter
 from scipy.optimize import brentq
@@ -37,7 +38,7 @@ ap.add_argument('--final', action='store_true'); ap.add_argument('--exploratory'
 ap.add_argument('--adoption', default='media'); ap.add_argument('--h-base', type=float, default=850.0)
 args = ap.parse_args()
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '..')
-OUT = os.path.join(ROOT, 'outputs', 'bia'); os.makedirs(OUT, exist_ok=True)
+OUT = os.path.join(ROOT, 'outputs', 'bia'); os.makedirs(OUT, exist_ok=True); ms4_alias.install(OUT)   # nombres finales: falsos negativos / muertes por tratamiento tardio
 POP_PATH = os.path.join(ROOT, 'data_raw', 'H3_poblacion_elegible.csv')
 TRM = M.TRM   # 3468,37 COP/USD: valor de MS2 (2026); fuente primaria NO documentada en MS2 (verificar BanRep). USD solo referencia.
 S = M.STRATS; ix = {s: i for i, s in enumerate(S)}; NY = 5
@@ -93,14 +94,16 @@ E_NEW = np.eye(len(S))[ix[PCT]]
 
 def bia(tab, cur, adopt):
     """Por cohorte anual de 1000 lactantes. Costos por anio calendario (0..4); desenlaces clinicos por anio de cohorte."""
-    cost = np.zeros(NY); cur_cost = np.zeros(NY); new_cost = np.zeros(NY); clin = {k: np.zeros(NY) for k in ['missed', 'hosp', 'hosp_total', 'deaths', 'lp', 'bed_days', 'abx_days', 'seq_cases']}
+    cost = np.zeros(NY); cur_cost = np.zeros(NY); new_cost = np.zeros(NY); dn = np.zeros(NY); dc = np.zeros(NY); clin = {k: np.zeros(NY) for k in ['missed', 'hosp', 'hosp_total', 'deaths', 'lp', 'bed_days', 'abx_days', 'seq_cases']}
     for t in range(NY):
         a = adopt[t]; new = a * E_NEW + (1 - a) * cur
         for u in range(t, NY):
             j = u - t; c_n = new @ tab[:, ci[f'seq_y{j}']] + (new @ tab[:, 0] if j == 0 else 0); c_c = cur @ tab[:, ci[f'seq_y{j}']] + (cur @ tab[:, 0] if j == 0 else 0)
             cost[u] += 1000 * (c_n - c_c); new_cost[u] += 1000 * c_n; cur_cost[u] += 1000 * c_c
         for k in clin: clin[k][t] = (new - cur) @ tab[:, ci[k]]
-    return dict(cost=cost, new_cost=new_cost, cur_cost=cur_cost, **clin)
+        dn[t] = new @ tab[:, ci['deaths']]; dc[t] = cur @ tab[:, ci['deaths']]
+    ta = np.full(NY, tab[ix[TA], ci['deaths']])   # muertes de Tratar a todos (referencia sin falsos negativos)
+    return dict(cost=cost, new_cost=new_cost, cur_cost=cur_cost, **clin, mt_nuevo=dn - ta, mt_actual=dc - ta)
 def cum(r, H): return {k: r[k][:H].sum() for k in r}
 
 # ------------------------------ escenarios ------------------------------
@@ -133,7 +136,8 @@ ROWS = rows_for(tab0)   # filas con la calibracion de las especificidades combin
 
 def metrics(r, H, tab=None):
     c = cum(r, H); d = dict(dcost_cop=c['cost'], dcost_usd=c['cost'] / TRM, dmissed=c['missed'], dhosp=c['hosp'], dhosp_total=c['hosp_total'], ddeaths=c['deaths'],
-        dlp=c['lp'], dbed_days=c['bed_days'], dcamas_anio=c['bed_days'] / 365, dabx_days=c['abx_days'], dseq_cases=c['seq_cases'])
+        dlp=c['lp'], dbed_days=c['bed_days'], dcamas_anio=c['bed_days'] / 365, dabx_days=c['abx_days'], dseq_cases=c['seq_cases'],
+             muertes_tardio_escenario_nuevo=c['mt_nuevo'], muertes_tardio_escenario_actual=c['mt_actual'])
     d['cop_ahorrado_por_IBI_adicional'] = -c['cost'] / c['missed'] if (c['cost'] < 0 and c['missed'] > 1e-9) else np.nan
     d['cop_ahorrado_por_ingreso_evitado'] = c['cost'] / c['hosp'] if (c['cost'] < 0 and c['hosp'] < -1e-9) else np.nan
     return d
@@ -145,7 +149,7 @@ for spec, acc in SPEC.items():
         hcur = cur @ tab[:, ci['hosp']]
         for H in (1, 3, 5): recs.append(dict(especificidad=spec, comparador=lab, residual=res, f=f, calibracion=cal, h_actual=hcur, fuera_de_dominio=False, adopcion=args.adoption, horizonte=H, **metrics(r, H)))
         for u in range(NY): ann.append(dict(especificidad=spec, comparador=lab, calibracion=cal, adopcion=args.adoption, anio=2027 + u, dcost_cop=r['cost'][u], dcost_usd=r['cost'][u] / TRM,
-                                            dmissed=r['missed'][u], dhosp=r['hosp'][u], dhosp_total=r['hosp_total'][u], ddeaths=r['deaths'][u], dlp=r['lp'][u], dbed_days=r['bed_days'][u], dabx_days=r['abx_days'][u]))
+                                            dmissed=r['missed'][u], dhosp=r['hosp'][u], dhosp_total=r['hosp_total'][u], ddeaths=r['deaths'][u], muertes_tardio_escenario_nuevo=r['mt_nuevo'][u], muertes_tardio_escenario_actual=r['mt_actual'][u], dlp=r['lp'][u], dbed_days=r['bed_days'][u], dabx_days=r['abx_days'][u]))
         rp = bia(tab, cur, np.array(ADOPTS['plena']))      # (iii) por lactante con adopcion plena, anio indice
         recs.append(dict(especificidad=spec, comparador=lab, residual=res, f=f, calibracion=cal, h_actual=hcur, fuera_de_dominio=False, adopcion='plena (sin rampa)', horizonte='anio indice',
                          **metrics({k: v[:1] for k, v in rp.items()}, 1)))
@@ -219,7 +223,7 @@ if DO_NAT:
                 for k in ('bajo', 'base', 'alto'):
                     s_ = POP[k][0] / 1000.0   # N constante por anio => escala lineal sobre el resultado por 1000
                     row[f'N_{k}_por_anio'] = POP[k][0]; row[f'dcost_{k}_cop_millones'] = m['cost'] * s_ / 1e6; row[f'dmissed_{k}'] = m['missed'] * s_
-                    row[f'dhosp_{k}'] = m['hosp'] * s_; row[f'ddeaths_{k}'] = m['deaths'] * s_; row[f'dlp_{k}'] = m['lp'] * s_; row[f'dbed_days_{k}'] = m['bed_days'] * s_; row[f'dabx_days_{k}'] = m['abx_days'] * s_
+                    row[f'dhosp_{k}'] = m['hosp'] * s_; row[f'ddeaths_{k}'] = m['deaths'] * s_; row[f'muertes_tardio_escenario_nuevo_{k}'] = m['mt_nuevo'] * s_; row[f'muertes_tardio_escenario_actual_{k}'] = m['mt_actual'] * s_; row[f'dlp_{k}'] = m['lp'] * s_; row[f'dbed_days_{k}'] = m['bed_days'] * s_; row[f'dabx_days_{k}'] = m['abx_days'] * s_
                 nat.append(row)
     pd.DataFrame(nat).to_csv(os.path.join(OUT, 'bia_nacional_rango_SUPUESTO.csv'), index=False)
 
@@ -241,34 +245,43 @@ for cname in CUR_T:
             ax.text(min(lo, hi) - 0.01 * span, i, es(min(lo, hi), 1), ha='right', va='center', fontsize=9); ax.text(max(lo, hi) + 0.01 * span, i, es(max(lo, hi), 1), ha='left', va='center', fontsize=9)
     ax.axvline(b, color='k', lw=1); ax.set_yticks(range(len(t))); ax.set_yticklabels(t.parametro, fontsize=10); ax.xaxis.set_major_formatter(fmt(0)); ax.margins(x=.15)
     import textwrap
-    ax.set_xlabel('\n'.join(textwrap.wrap('Impacto presupuestal ACUMULADO a 3 anios por cohorte anual de 1000 lactantes elegibles (millones de COP de 2026; negativo = menor gasto, NO es ahorro neto: ver IBI perdidas en el titulo)', 120)))
+    ax.set_xlabel('\n'.join(textwrap.wrap('Impacto presupuestal ACUMULADO a 3 anios por cohorte anual de 1000 lactantes elegibles (millones de COP de 2026; negativo = menor gasto, NO es ahorro neto: ver falsos negativos y muertes por tratamiento tardio en el titulo)', 120)))
     bm = sc[(sc.horizonte.astype(str) == '3') & (sc.especificidad == 'combinadas (MS2)') & (sc.comparador == ('PCR->PCT' if cname == 'PCR->PCT' else LAB_ACT)) & (sc.calibracion == ('residual puro (h = h_R)' if cname == 'PCR->PCT' else 'h=850 (ilustrativo)'))].iloc[0]
-    ax.set_title('\n'.join(textwrap.wrap(f'Analisis univariado: {cname}, adopcion {args.adoption}. Caso base {es(b,1)} millones de COP CON {es(bm.dmissed,2)} IBI perdidas adicionales, {es(bm.ddeaths,3)} muertes esperadas (modeladas) y {es(bm.dhosp,0)} ingresos por 1000 (azul = valor bajo, naranja = valor alto; rayado = umbral)', 115)), loc='left', fontsize=11)
+    ax.set_title('\n'.join(textwrap.wrap(f'Analisis univariado: {cname}, adopcion {args.adoption}. Caso base {es(b,1)} millones de COP CON {es(bm.dmissed,2)} falsos negativos adicionales por 1000 lactantes con fiebre sin foco, {es(bm.ddeaths,3)} muertes por tratamiento tardio y {es(bm.dhosp,0)} ingresos por 1000 (azul = valor bajo, naranja = valor alto; rayado = umbral)', 115)), loc='left', fontsize=11)
     fig.tight_layout(); fig.savefig(os.path.join(OUT, 'fig_tornado_' + ('actual' if cname.startswith('Actual') else 'pcr') + '.png'), dpi=120); plt.close(fig)
-# consecuencias: acumulado a 3 anios, residual PCR, por h; y PCR->PCT bajo 3 especificidades
+sc['horizonte'] = sc.horizonte.astype(str)
+# consecuencias a 3 anios: Rochester = comparador CENTRAL (3 juegos de especificidad, IC95% del PSA de MS2 con especificidades combinadas); PCR, Step-by-Step, PECARN y Tratar a todos = sensibilidad
+def pure(k): v = np.zeros(len(S)); v[ix[k]] = 1.0; return v
+CASES = [('Rochester\ncombin.', 'combinadas (MS2)', RO, 'central'), ('Rochester\nREVISE II', 'REVISE II 29-60 d', RO, 'central'), ('Rochester\ncohortes indiv.', 'cohortes individuales (Velasco / Montreal)', RO, 'central'),
+         ('AAP+PCR\ncombin.', 'combinadas (MS2)', PCR, 'sensibilidad'), ('Step-by-Step\ncombin.', 'combinadas (MS2)', 'Step-by-Step', 'sensibilidad'), ('PECARN\ncombin.', 'combinadas (MS2)', 'PECARN', 'sensibilidad'), ('Tratar a todos\ncombin.', 'combinadas (MS2)', TA, 'sensibilidad')]
+CR = []
+for lab, spec, k, rol in CASES:
+    r = bia(BASE[spec], pure(k), ADOPT); m = metrics(r, 3); CR.append(dict(caso=lab.replace('\n', ' '), rol=rol, especificidad=spec, comparador=k, **m))
+pd.DataFrame(CR).to_csv(os.path.join(OUT, 'bia_consecuencias_3anios_Rochester_central.csv'), index=False)
+psa_r = [bia(t, pure(RO), ADOPT) for t in DRAWTABS]
+CI = {key: (np.percentile([x[key][:3].sum() for x in psa_r], 2.5), np.percentile([x[key][:3].sum() for x in psa_r], 97.5)) for key in ('cost', 'missed', 'hosp', 'deaths')}
 fig, axs = plt.subplots(2, 2, figsize=(16, 9)); axs = axs.ravel()
-sc['horizonte'] = sc.horizonte.astype(str); sel = sc[(sc.horizonte == '3') & (sc.especificidad == 'combinadas (MS2)') & (sc.comparador.isin(['PCR->PCT', LAB_ACT]))]
-labs = [('h=574\n(= PCR)', sel[sel.comparador == 'PCR->PCT'].iloc[0])] + [(f'h={h}\n(ilustr.)', sel[(sel.comparador == LAB_ACT) & (sel.calibracion.str.startswith(f'h={h}'))].iloc[0]) for h in (700, 850, 1000)]
-sp3 = sc[(sc.horizonte == '3') & (sc.comparador == 'PCR->PCT')]
-for ax, (met, lo, hi, ttl, k) in zip(axs, [('dcost_cop', 'psa_dcost_p2_5', 'psa_dcost_p97_5', 'Costo incremental acumulado\n(millones de COP por 1000 al anio)', 1e6), ('dmissed', 'psa_dmissed_p2_5', 'psa_dmissed_p97_5', 'IBI perdidas adicionales acumuladas\n(por 1000 al anio)', 1), ('dhosp', 'psa_dhosp_p2_5', 'psa_dhosp_p97_5', 'Ingresos adicionales acumulados\n(por 1000 al anio)', 1), ('ddeaths', None, None, 'Muertes esperadas adicionales acumuladas (modeladas)\n(por 1000 al anio; sin IC: el PSA de muertes esta en umbral_psa_mortalidad.csv)', 1)]):
-    xs = np.arange(len(labs)); v = np.array([r[met] for _, r in labs]) / k
-    ax.bar(xs, v, .55, color=C1)
-    if lo: ax.errorbar(xs, v, yerr=[v - np.array([r[lo] for _, r in labs]) / k, np.array([r[hi] for _, r in labs]) / k - v], fmt='none', ecolor='k', capsize=3)
-    x2 = np.arange(3) + len(labs) + 0.7; v2 = sp3[met].values / k; ax.bar(x2, v2, .55, color=C2)
-    ax.set_xticks(list(xs) + list(x2)); ax.set_xticklabels([l for l, _ in labs] + ['PCR a PCT\ncombin.', 'REVISE II', 'cohortes\nindiv.'], fontsize=8)
-    his = list(np.array([r[hi] for _, r in labs]) / k) + [np.nan] * len(v2) if hi else [np.nan] * (len(v) + len(v2))
-    for x, y, h_ in zip(list(xs) + list(x2), list(v) + list(v2), his):
-        top = y if np.isnan(h_) else max(y, h_)
-        ax.annotate(es(y, 3 if met == 'ddeaths' else 1), (x, top if y >= 0 else 0), xytext=(0, 4), textcoords='offset points', ha='center', va='bottom', fontsize=9)   # fuera de barras y bigotes
-    ax.axhline(0, color='k', lw=.8); ax.yaxis.set_major_formatter(fmt(3 if met == 'ddeaths' else 1)); ax.set_title(ttl, fontsize=11); ax.margins(y=.12)
-fig.suptitle(f'Consecuencias a 3 anios (adopcion {args.adoption}), siempre juntas. Azul: actual (residual PCR, por hospitalizacion h) a PCT con IC 95% del PSA; naranja: PCR a PCT segun especificidades', x=.01, ha='left', fontsize=12)
-fig.tight_layout(rect=(0, 0, 1, .94)); fig.savefig(os.path.join(OUT, 'fig_consecuencias_3anios.png'), dpi=120); plt.close(fig)
-# impacto anual por anio: costo, IBI perdidas, ingresos y muertes juntos (M4)
+for ax, (key, col, ttl, k_, dd) in zip(axs, [('cost', 'dcost_cop', 'Costo incremental acumulado\n(millones de COP por 1000 lactantes con fiebre sin foco al anio)', 1e6, 1),
+        ('missed', 'dmissed', 'Falsos negativos adicionales acumulados\n(por 1000 lactantes con fiebre sin foco al anio)', 1, 2),
+        ('hosp', 'dhosp', 'Ingresos adicionales acumulados\n(por 1000 lactantes con fiebre sin foco al anio)', 1, 1),
+        ('deaths', 'dmuertes', 'Muertes por tratamiento tardio adicionales acumuladas (AAP+PCT - comparador)\n(por 1000 lactantes con fiebre sin foco al anio)', 1, 3)]):
+    vals = np.array([(c['dcost_cop'] if key == 'cost' else c['dmissed'] if key == 'missed' else c['dhosp'] if key == 'hosp' else c['muertes_tardio_escenario_nuevo'] - c['muertes_tardio_escenario_actual']) for c in CR]) / k_
+    xs = np.arange(len(CR)) + np.where(np.arange(len(CR)) >= 3, .6, 0)
+    ax.bar(xs, vals, .6, color=[C1] * 3 + [C3] * 4)
+    ax.errorbar([xs[0]], [vals[0]], yerr=[[vals[0] - CI[key][0] / k_], [CI[key][1] / k_ - vals[0]]], fmt='none', ecolor='k', capsize=4)
+    for i, (x, v) in enumerate(zip(xs, vals)):
+        if i == 0: ax.annotate(es(v, dd), (x - .32, v), xytext=(0, 0), textcoords='offset points', ha='right', va='center', fontsize=9)   # a la derecha de la barra, fuera del IC
+        else: ax.annotate(es(v, dd), (x, v), xytext=(0, 4 if v >= 0 else -4), textcoords='offset points', ha='center', va='bottom' if v >= 0 else 'top', fontsize=9)
+    ax.set_xticks(xs); ax.set_xticklabels([c[0] for c in CASES], fontsize=8); ax.axhline(0, color='k', lw=.8); ax.yaxis.set_major_formatter(fmt(dd)); ax.set_title(ttl, fontsize=10, pad=8); ax.margins(x=.08, y=.18)
+fig.suptitle('Consecuencias a 3 anios (adopcion media): comparador CENTRAL = Rochester (azul; SUPUESTO de opinion de experto, a validar con panel; 3 juegos de especificidad; linea = IC 95% del PSA de MS2, combinadas)\n'
+             'Sensibilidad = otros comparadores (gris, combinadas). Costo y consecuencias siempre juntos. Falso negativo = infeccion bacteriana invasiva clasificada como bajo riesgo en la primera consulta.', x=.01, ha='left', fontsize=11)
+fig.tight_layout(rect=(0, 0, 1, .92)); fig.savefig(os.path.join(OUT, 'fig_consecuencias_3anios.png'), dpi=120); plt.close(fig)
+# impacto anual por anio: costo, falsos negativos, ingresos y muertes por tratamiento tardio juntos (M4)
 fig, axs = plt.subplots(2, 2, figsize=(16, 9), sharex=True); A = pd.DataFrame(ann); A = A[A.especificidad == 'combinadas (MS2)']
 series = (('PCR->PCT', 'residual puro (h = h_R)', C3, '-', 'PCR a PCT'), (LAB_ACT, 'h=700 (ilustrativo)', C1, '--', 'actual h=700 (ilustr.)'), (LAB_ACT, 'h=850 (ilustrativo)', C1, '-', 'actual h=850 (ilustr.)'),
           (LAB_ACT, [x for x in A.calibracion.unique() if x.startswith('h=1000')][0], C2, '-', 'actual h=1000 (cota teorica)'))
-for ax, (col, sc_, ttl) in zip(axs.ravel(), (('dcost_cop', 1e6, 'Costo incremental anual\n(millones de COP por 1000 al anio; negativo = menor gasto)'), ('dmissed', 1, 'IBI perdidas adicionales por 1000 (cohorte del anio)'),
-                                              ('dhosp', 1, 'Ingresos adicionales por 1000 (cohorte del anio)'), ('ddeaths', 1, 'Muertes adicionales por 1000 (cohorte del anio)'))):
+for ax, (col, sc_, ttl) in zip(axs.ravel(), (('dcost_cop', 1e6, 'Costo incremental anual\n(millones de COP por 1000 al anio; negativo = menor gasto)'), ('dmissed', 1, 'Falsos negativos adicionales por 1000 lactantes con fiebre sin foco (cohorte del anio)'),
+                                              ('dhosp', 1, 'Ingresos adicionales por 1000 (cohorte del anio)'), ('ddeaths', 1, 'Muertes por tratamiento tardio adicionales por 1000 lactantes con fiebre sin foco (cohorte del anio)'))):
     for (lab, cal, c, ls, nm) in series:
         d = A[(A.comparador == lab) & (A.calibracion == cal)]; ax.plot(d.anio, d[col] / sc_, marker='o', color=c, ls=ls, label=nm)
     ax.axhline(0, color='k', lw=.8); ax.yaxis.set_major_formatter(fmt({'dmissed': 2, 'ddeaths': 3}.get(col, 0))); ax.set_xticks(range(2027, 2032)); ax.set_title(ttl, fontsize=11)

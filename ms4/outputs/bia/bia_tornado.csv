@@ -1,4 +1,4 @@
-comparador,parametro,valor_bajo,valor_alto,base_dcost_cop,dcost_bajo,dcost_alto,dmissed_bajo,dmissed_alto,dhosp_bajo,dhosp_alto,rango,es_umbral
+comparador,parametro,valor_bajo,valor_alto,base_dcost_cop,dcost_bajo,dcost_alto,d_falsos_negativos_bajo,d_falsos_negativos_alto,dhosp_bajo,dhosp_alto,rango,es_umbral
 "Actual->PCT (h=850 ILUSTRATIVO, residual PCR)","Especificidad AAP+PCT (0,388-0,706)",0.388,0.706,-906350214.1212709,-470723451.12127054,-1315414369.6212707,2.2441639741518573,2.2441639741518573,-253.74249999999995,-594.7974999999999,844690918.5000001,False
 "Actual->PCT (h=850 ILUSTRATIVO, residual PCR)","Especificidad AAP+PCR (0,305-0,576)",0.305,0.576,-906350214.1212709,-1028532747.077653,-774805034.9613353,2.2441639741518573,2.2441639741518573,-478.96529483037165,-376.5194143780292,253727712.11631775,False
 "Actual->PCT (h=850 ILUSTRATIVO, residual PCR)","Sensibilidad AAP+PCT (0,848-0,942)",0.848,0.942,-906350214.1212709,-903684064.9585842,-908080872.3496826,3.8116639741518585,1.2266639741518592,-431.20000000000005,-428.615,4396807.39109838,False
