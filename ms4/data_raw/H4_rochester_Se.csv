@@ -1,0 +1,14 @@
+parametro,valor,IC95,fuente,id_verificado,estado_verificacion
+Se Rochester IBI (caso base MS2),0.816 (71/87),0.722-0.884 (Wilson calculado por mi; no reportado en abstract),"Gomez 2016 Pediatrics 138(2):e20154381; prospectivo 11 urgencias europeas; <=90 d; IBI=hemo/LCR cultivo",PMID 27382134; DOI 10.1542/peds.2015-4381,Resumen verificado (PubMed); texto completo NO
+Sp Rochester IBI (caso base MS2),0.445 (933/2098),0.424-0.466 (Wilson calculado),Derivada: 933 TN/(2185-87); consistente con VPN 98.3% (933/949=0.983) del abstract,PMID 27382134,Sp no figura en el abstract; reconstruida y coherente con VPN y 16 falsos negativos; texto completo NO
+Se Rochester IBI 29-60 d,0.941,0.809-0.984,Aronson 2019 Pediatr Emerg Care 35(1):22-27; retrospectivo PHIS 8 urgencias; <=60 d; n=82 IBI,PMID 29406479; DOI 10.1097/PEC.0000000000001421,Resumen verificado; texto completo NO
+Se Rochester IBI <=60 d global,0.927,0.849-0.966,Aronson 2019 (misma),PMID 29406479,Resumen
+Se Rochester IBI neonatos <=28 d,0.917,0.805-0.967,Aronson 2019 (misma),PMID 29406479,Resumen
+Se Rochester IBI <=60 d caso-control,0.815,NR en abstract,Aronson 2018 Pediatrics 142(6):e20181879; 135 IBI; casos-controles,PMID 30425130; DOI 10.1542/peds.2018-1879,Resumen
+Sp Rochester (controles) caso-control,0.598,NR,Aronson 2018 (misma; Sp sesgada por muestreo de controles),PMID 30425130,Resumen
+Se Rochester IBI >28 d,0.836,NR,Aronson 2018 (67 IBI >28 d),PMID 30425130,Resumen
+Se Rochester IBI <=90 d (retrospectivo europeo),0.896 (5 FN de 48),NR (prevalencia IBI en bajo riesgo 1.1%),Mintegi 2014 Emerg Med J 31:e19-24; 1123 lactantes <3 m; FN derivado por mi: 1-5/48=0.896,PMID 23851127; DOI 10.1136/emermed-2013-202449,Resumen; Se derivada de 5 de 48 IBI mal clasificadas
+Se Rochester SBI,0.844-1.00 (rango criterios combinados),NR,Hui 2012 AHRQ Evid Rep Technol Assess 205 (0-3 m); Sp 0.266-0.690,PMID 24422856 (sin DOI en PubMed),Resumen; rango agrupa Rochester/Philadelphia/Boston/Milwaukee
+Se Rochester serious illness (Singapur),NR en abstract,NR,Analisis herramientas ED Singapur <=3 m (Emerg Med J 2019),PMID 31653694; DOI 10.1136/emermed-2018-208210,Solo identificado; cifras Rochester no extraidas
+Se Rochester SBI/cultivo (Karachi),0.727,Sp 0.559; n=135 1-60 d; score>=2,J Coll Physicians Surg Pak 2026,PMID 43155010; DOI 10.29271/jcpsp.2026.12.1566,Resumen; muestra pequeña
+NO LOCALIZADO,NA,NA,"Kuppermann 2019, Powell 2018, Biondi, Velasco (Rochester), Norman-Bruce: busquedas PubMed sin resultado o no revisados",NA,No verificado

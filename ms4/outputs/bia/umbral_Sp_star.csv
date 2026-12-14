@@ -1,0 +1,19 @@
+especificidad,panel,Se_a,Se_PCT,Sp_paridad_costo
+combinadas (MS2),"Rochester (cbc,ua,bc)",0.8,0.905,0.48724230905847177
+combinadas (MS2),"Rochester (cbc,ua,bc)",0.95,0.905,0.48391502851871926
+combinadas (MS2),"PCR (cbc,ua,bc,crp)",0.8,0.905,0.5191292388337208
+combinadas (MS2),"PCR (cbc,ua,bc,crp)",0.95,0.905,0.5158019582939684
+combinadas (MS2),vacio (solo consulta),0.8,0.905,0.37530676206821484
+combinadas (MS2),vacio (solo consulta),0.95,0.905,0.3719794815284624
+REVISE II 29-60 d,"Rochester (cbc,ua,bc)",0.8,0.9238095238095239,0.5695680165946413
+REVISE II 29-60 d,"Rochester (cbc,ua,bc)",0.95,0.9238095238095239,0.5662407360548889
+REVISE II 29-60 d,"PCR (cbc,ua,bc,crp)",0.8,0.9238095238095239,0.6014549463698902
+REVISE II 29-60 d,"PCR (cbc,ua,bc,crp)",0.95,0.9238095238095239,0.5981276658301378
+REVISE II 29-60 d,vacio (solo consulta),0.8,0.9238095238095239,0.45763246960438436
+REVISE II 29-60 d,vacio (solo consulta),0.95,0.9238095238095239,0.4543051890646319
+cohortes individuales (Velasco / Montreal),"Rochester (cbc,ua,bc)",0.8,0.8771929824561403,0.4017787820743898
+cohortes individuales (Velasco / Montreal),"Rochester (cbc,ua,bc)",0.95,0.8771929824561403,0.3984515015346373
+cohortes individuales (Velasco / Montreal),"PCR (cbc,ua,bc,crp)",0.8,0.8771929824561403,0.4336657118496387
+cohortes individuales (Velasco / Montreal),"PCR (cbc,ua,bc,crp)",0.95,0.8771929824561403,0.43033843130988625
+cohortes individuales (Velasco / Montreal),vacio (solo consulta),0.8,0.8771929824561403,0.2898432350841329
+cohortes individuales (Velasco / Montreal),vacio (solo consulta),0.95,0.8771929824561403,0.28651595454438045

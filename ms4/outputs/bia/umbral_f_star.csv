@@ -1,0 +1,4 @@
+especificidad,Se_PCT,Se_Rochester,f_star,h_R_Rochester,h_star,f_paridad_costo,premisa
+combinadas (MS2),0.905,0.816,0.48369565217391336,561.525,773.6134510869566,0.0,"SUPUESTO de opinion de experto (premisa ""practica actual ~ Rochester""), a validar con panel"
+REVISE II 29-60 d,0.9238095238095239,0.816,0.5859213250517602,561.525,818.4368530020706,0.0,"SUPUESTO de opinion de experto (premisa ""practica actual ~ Rochester""), a validar con panel"
+cohortes individuales (Velasco / Montreal),0.8771929824561403,0.816,0.33257055682684966,561.525,707.3488749046529,0.09883033781681647,"SUPUESTO de opinion de experto (premisa ""practica actual ~ Rochester""), a validar con panel"
