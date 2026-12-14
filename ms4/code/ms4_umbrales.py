@@ -49,10 +49,10 @@ def delta(tab, w):
 
 def quadrant(dc, dd, di):
     if abs(dd) < 1e-9: return 'no concluyente (dMuertes = 0)'
-    if dc < 0 and dd < 0: return 'PCT domina (ahorra y menos muertes)'
-    if dc < 0 and dd > 0: return 'SO: ahorra pero mas muertes esperadas'
-    if dc > 0 and dd < 0: return 'NE: cuesta mas y menos muertes esperadas'
-    return 'PCT dominada (cuesta mas y mas muertes)'
+    if dc < 0 and dd < 0: return 'PCT domina (AAP+PCT cuesta menos y tiene menos muertes por tratamiento tardio)'
+    if dc < 0 and dd > 0: return 'SO: AAP+PCT cuesta menos pero con mas muertes por tratamiento tardio'
+    if dc > 0 and dd < 0: return 'NE: AAP+PCT cuesta mas pero con menos muertes por tratamiento tardio'
+    return 'PCT dominada (AAP+PCT cuesta mas y tiene mas muertes por tratamiento tardio)'
 
 def ratios(d):
     """Razones SOLO segun cuadrante (T7): nunca en dominancia ni con |dMuertes| < 1e-6."""
@@ -169,14 +169,14 @@ def main(ctx):
     for spec, c in zip(SPEC, cols_ := [C1, C2, C3]):
         h = g[g.especificidad == spec]
         for ax, col, sc_ in zip(axs, ('dibi', 'ddeaths', 'dcost'), (1, 1, 1e6)):
-            ax.plot(h.Se_Rochester, h[col] / sc_, color=c, label=spec.split(' (V')[0]); ax.axvline(se_of(spec, PCT), color=c, ls=':')
-    for ax, t_, d_ in zip(axs, ('Falsos negativos adicionales\npor 1000 lactantes con fiebre sin foco', 'Muertes por tratamiento tardio adicionales\npor 1000 lactantes con fiebre sin foco', 'Costo incremental\n(millones de COP por 1000)'), (2, 3, 0)):
+            ax.plot(h.Se_Rochester, -h[col] / sc_, color=c, label=spec.split(' (V')[0]); ax.axvline(se_of(spec, PCT), color=c, ls=':')
+    for ax, t_, d_ in zip(axs, ('FALSOS NEGATIVOS: Rochester - AAP+PCT, por 1000 lactantes\ncon fiebre sin foco (positivo = AAP+PCT reduce)', 'MUERTES POR TRATAMIENTO TARDIO: Rochester - AAP+PCT, por 1000\nlactantes con fiebre sin foco (positivo = AAP+PCT reduce)', 'COSTO: Rochester - AAP+PCT (millones de COP por 1000;\npositivo = AAP+PCT reduce el costo)'), (2, 3, 0)):
         ax.axhline(0, color='k', lw=.8); ax.set_title(t_, fontsize=11); ax.set_xlabel('Sensibilidad de Rochester (Sp fija 0,445)'); ax.xaxis.set_major_formatter(fmt(2)); ax.yaxis.set_major_formatter(fmt(d_))
         ax.axvspan(0.722, 0.884, color='#dddddd', alpha=.5, lw=0)
-    axs[0].legend(fontsize=9, loc='upper left')
+    axs[0].legend(fontsize=9, loc='lower left')
     import textwrap
     fig.suptitle('\n'.join(textwrap.wrap('Se de Rochester frente a AAP+PCT (lineas punteadas = Se de AAP+PCT de cada juego). A la derecha de la linea la conclusion se INVIERTE (AAP+PCT tiene mas falsos negativos y mas muertes por tratamiento tardio). Banda gris = IC 95% de 0,816 (cohorte unica Gomez 2016). Adopcion plena, RRd 2, letalidad 7,08%.', 150)), x=.01, ha='left', fontsize=12)
-    fig.tight_layout(rect=(0, 0, 1, .9)); fig.savefig(os.path.join(OUT, 'fig_Se_Rochester.png'), dpi=120); plt.close(fig)
+    fig.tight_layout(rect=(0, 0, 1, .93)); fig.savefig(os.path.join(OUT, 'fig_Se_Rochester.png'), dpi=120); plt.close(fig)
     # --- (3) PSA: original (bdd ~ U(0;0,10), mort 7,08%) y recalibrado BIA (mort triangular 2,8-4-8%, bdd ~ Beta media 0,5%, p97,5 ~2%) ---
     draws, DRAWTABS, ci = ctx['draws'], ctx['DRAWTABS'], ctx['ci']
     from scipy.stats import beta as Beta
@@ -249,10 +249,10 @@ def main(ctx):
     fig, axs = plt.subplots(1, 2, figsize=(16, 9)); ff = np.round(np.arange(0, 1.0001, .05), 2); cols = [C1, C2, C3]
     for (spec, c) in zip(SPEC, cols):
         g = G[(G.especificidad == spec) & (G.RRd == 2.0) & (G.mort == 0.0708) & (G.bdd == 0) & G.comparador.str.startswith('mezcla')]
-        axs[0].plot(g.dcost / 1e6, g.ddeaths, color=c, label=spec.split(' (V')[0]); axs[1].plot(ff, g.ddeaths, color=c, label=spec.split(' (V')[0])
-        fstar = fs[fs.especificidad == spec].f_star.iloc[0]; axs[1].axvline(fstar, color=c, ls=':'); axs[1].text(fstar + 0.01, -0.0385 + 0.004 * list(SPEC).index(spec), f'f*={es(fstar,3)}', color=c, ha='left', fontsize=9, bbox=dict(fc='w', ec='none', pad=1))
-    axs[0].set_xlabel('Costo incremental de AAP+PCT (millones de COP por 1000; negativo = menor gasto)'); axs[0].set_ylabel('Muertes por tratamiento tardio adicionales por 1000\nlactantes con fiebre sin foco (negativo = menos)')
-    axs[1].set_xlabel('f = fraccion de "tratar a todos" en la mezcla actual (resto Rochester, SUPUESTO)'); axs[1].set_ylabel('Muertes por tratamiento tardio adicionales por 1000\nlactantes con fiebre sin foco')
+        axs[0].plot(-g.dcost / 1e6, -g.ddeaths, color=c, label=spec.split(' (V')[0]); axs[1].plot(ff, -g.ddeaths, color=c, label=spec.split(' (V')[0])
+        fstar = fs[fs.especificidad == spec].f_star.iloc[0]; axs[1].axvline(fstar, color=c, ls=':'); axs[1].text(fstar + 0.01, 0.0385 - 0.004 * list(SPEC).index(spec), f'f*={es(fstar,3)}', color=c, ha='left', fontsize=9, bbox=dict(fc='w', ec='none', pad=1))
+    axs[0].set_xlabel('COSTO: practica actual - AAP+PCT (millones de COP por 1000; positivo = AAP+PCT reduce el costo)'); axs[0].set_ylabel('MUERTES POR TRATAMIENTO TARDIO: practica actual - AAP+PCT, por 1000\nlactantes con fiebre sin foco (positivo = AAP+PCT reduce las muertes)')
+    axs[1].set_xlabel('f = fraccion de "tratar a todos" en la mezcla actual (resto Rochester, SUPUESTO)'); axs[1].set_ylabel('MUERTES POR TRATAMIENTO TARDIO: practica actual - AAP+PCT, por 1000\nlactantes con fiebre sin foco (positivo = AAP+PCT reduce)')
     for ax in axs: ax.axhline(0, color='k', lw=.8); ax.xaxis.set_major_formatter(fmt(1)); ax.yaxis.set_major_formatter(fmt(3)); ax.legend(fontsize=9)
     axs[0].axvline(0, color='k', lw=.8); fig.suptitle(wrap('Umbral f*: AAP+PCT reduce falsos negativos y muertes por tratamiento tardio solo si f < f* (invariante a RRd, letalidad y bdd). Premisa "practica actual ~ Rochester" = SUPUESTO de opinion de experto, a validar con panel. Adopcion plena, RRd 2, letalidad 7,08%.', 150), x=.01, ha='left', fontsize=12)
     fig.tight_layout(rect=(0, 0, 1, .92)); fig.savefig(os.path.join(OUT, 'fig_umbral_f_star.png'), dpi=120); plt.close(fig)
@@ -263,23 +263,23 @@ def main(ctx):
             ax.scatter(r.costo_por_1000 / 1e6, r.muertes_por_1000, s=90, color=C1 if r.en_frontera else C3, marker='o' if r.en_frontera else 'x', zorder=3)
         OFF = {PCT: (-8, 12, 'right'), SBS: (10, 4, 'left'), RO: (10, 4, 'left'), PEC: (10, 4, 'left'), PCR: (10, 8, 'left'), TA: (-8, 12, 'right')}
         for _, r in d.iterrows():
-            dx, dy, ha_ = OFF[r.estrategia]; ax.annotate(r.estrategia, (r.costo_por_1000 / 1e6, r.muertes_por_1000), xytext=(dx, dy), textcoords='offset points', fontsize=9, ha=ha_)
+            dx, dy, ha_ = OFF[r.estrategia]; ax.annotate(r.estrategia.replace('AAP con ', 'AAP+'), (r.costo_por_1000 / 1e6, r.muertes_por_1000), xytext=(dx, dy), textcoords='offset points', fontsize=9, ha=ha_)
         fr = d[d.en_frontera].sort_values('costo_por_1000'); ax.plot(fr.costo_por_1000 / 1e6, fr.muertes_por_1000, color=C1, lw=1)
         ax.set_title(wrap(f'Frontera costo-muertes, combinadas, {mn}. Azul = en la frontera, gris x = dominada', 60), fontsize=11, loc='left')
         ax.set_xlabel('Costo por 1000 lactantes (millones de COP, anio indice + secuelas 5 anios)'); ax.xaxis.set_major_formatter(fmt(0)); ax.yaxis.set_major_formatter(fmt(3)); ax.margins(x=.15, y=.15)
     axs[0].set_ylabel('Muertes por tratamiento tardio por 1000 lactantes con fiebre sin foco\n(muertes de la estrategia - muertes de Tratar a todos)'); fig.tight_layout(); fig.savefig(os.path.join(OUT, 'fig_frontera_costo_muertes.png'), dpi=120); plt.close(fig)
     fig, axs = plt.subplots(1, 3, figsize=(16, 9))
     for ax, spec in zip(axs, SPEC):
-        g = SX[SX.especificidad == spec]; sc_ = ax.scatter(g.w_TA, g.w_Rochester, c=g.ddeaths, cmap='RdBu_r', s=70, vmin=-0.05, vmax=0.05)
+        g = SX[SX.especificidad == spec]; sc_ = ax.scatter(g.w_TA, g.w_Rochester, c=-g.ddeaths, cmap='RdBu', s=70, vmin=-0.05, vmax=0.05)
         ax.set_title(wrap(spec, 28), fontsize=11); ax.set_xlabel('Peso de tratar a todos'); ax.xaxis.set_major_formatter(fmt(1)); ax.yaxis.set_major_formatter(fmt(1))
         for a in np.linspace(0, 1, 21):                    # curva de nivel Se_mezcla = Se_PCT sobre el simplex (PCR = 1 - a - b)
             sT, sR, sC, sP = se_of(spec, TA), se_of(spec, RO), se_of(spec, PCR), se_of(spec, PCT)
             if abs(sR - sC) > 1e-12:
                 b = (sP - sC - a * (sT - sC)) / (sR - sC)
                 if 0 <= b <= 1 - a: ax.plot(a, b, 'k.', ms=2)
-    axs[0].set_ylabel('Peso de Rochester (SUPUESTO); PCR = resto'); cb = fig.colorbar(sc_, ax=axs, shrink=.8); cb.set_label('Muertes por tratamiento tardio adicionales por 1000\nlactantes con fiebre sin foco (rojo = mas, azul = menos)', fontsize=10); fig.text(.01, .02, 'Puntos negros: Se_mezcla = Se_PCT (umbral). Pesos: tratar a todos (eje x), Rochester (eje y), AAP+PCR (resto). Mezclas ILUSTRATIVAS.', fontsize=10)
-    fig.suptitle(wrap('Simplex tratar a todos / Rochester / AAP+PCR: signo de la diferencia de muertes por tratamiento tardio (adopcion plena, RRd 2, letalidad 7,08%)', 140), x=.01, ha='left', fontsize=12)
+    axs[0].set_ylabel('Peso de Rochester (SUPUESTO); PCR = resto'); cb = fig.colorbar(sc_, ax=axs, shrink=.8); cb.set_label('MUERTES POR TRATAMIENTO TARDIO: mezcla actual - AAP+PCT, por 1000\nlactantes con fiebre sin foco (azul = AAP+PCT reduce, rojo = AAP+PCT aumenta)', fontsize=10); fig.text(.01, .02, 'Puntos negros: Se_mezcla = Se_PCT (umbral). Pesos: tratar a todos (eje x), Rochester (eje y), AAP+PCR (resto). Mezclas ILUSTRATIVAS.', fontsize=10)
+    fig.suptitle(wrap('Simplex tratar a todos / Rochester / AAP+PCR: signo de (mezcla actual - AAP+PCT) en muertes por tratamiento tardio (adopcion plena, RRd 2, letalidad 7,08%)', 140), x=.01, ha='left', fontsize=12)
     fig.savefig(os.path.join(OUT, 'fig_simplex.png'), dpi=120, bbox_inches=None); plt.close(fig)
-    pd.DataFrame([dict(parametro='mediana de la fraccion de dMuertes (PCT-Rochester) atribuible a bdd en el PSA original U(0;0,10)', valor=bdd_share), dict(parametro='Beta bdd recalibrado: a', valor=a_), dict(parametro='Beta bdd recalibrado: b', valor=b_),
+    pd.DataFrame([dict(parametro='mediana de la fraccion de la diferencia de muertes por tratamiento tardio (Rochester - AAP+PCT) atribuible a bdd en el PSA original U(0;0,10)', valor=bdd_share), dict(parametro='Beta bdd recalibrado: a', valor=a_), dict(parametro='Beta bdd recalibrado: b', valor=b_),
                   dict(parametro='LE sin descuento / 3% / 5%', valor=f'{LE0:.2f} / {LE(0.03):.2f} / {LE5:.2f}')]).to_csv(os.path.join(OUT, 'umbral_notas_psa.csv'), index=False)
     return dict(RS=RS, fs=fs, P=P, PS=PS, NC=NC, G=G, bdd_share=bdd_share, a_beta=(a_, b_), X=pd.DataFrame(X))

@@ -92,8 +92,12 @@ def f_from_h(h, res, tab):
     hr = tab[ix[res], ci['hosp']]; return float(np.clip((h - hr) / (1000 - hr), 0, 1)), h < hr
 E_NEW = np.eye(len(S))[ix[PCT]]
 
-def bia(tab, cur, adopt):
-    """Por cohorte anual de 1000 lactantes. Costos por anio calendario (0..4); desenlaces clinicos por anio de cohorte."""
+def bia(tab, cur, adopt, new_k=PCT):
+    """Por cohorte anual de 1000 lactantes. Costos por anio calendario (0..4); desenlaces clinicos por anio de cohorte.
+    Motor GENERALIZADO: new_k = cualquier estrategia como 'nueva' (defecto AAP con PCT); cur = mezcla de referencia (p. ej. Rochester puro). Diferencias internas = nueva - referencia;
+    ademas devuelve columnas ABSOLUTAS por escenario (abs_*_nuevo / abs_*_actual) para construir Rochester - alternativa."""
+    E_NEW = np.eye(len(S))[ix[new_k]]
+    ab = {f'abs_{k}_{w}': np.zeros(NY) for k in ('missed', 'hosp', 'deaths') for w in ('nuevo', 'actual')}
     cost = np.zeros(NY); cur_cost = np.zeros(NY); new_cost = np.zeros(NY); dn = np.zeros(NY); dc = np.zeros(NY); clin = {k: np.zeros(NY) for k in ['missed', 'hosp', 'hosp_total', 'deaths', 'lp', 'bed_days', 'abx_days', 'seq_cases']}
     for t in range(NY):
         a = adopt[t]; new = a * E_NEW + (1 - a) * cur
@@ -102,8 +106,9 @@ def bia(tab, cur, adopt):
             cost[u] += 1000 * (c_n - c_c); new_cost[u] += 1000 * c_n; cur_cost[u] += 1000 * c_c
         for k in clin: clin[k][t] = (new - cur) @ tab[:, ci[k]]
         dn[t] = new @ tab[:, ci['deaths']]; dc[t] = cur @ tab[:, ci['deaths']]
+        for k in ('missed', 'hosp', 'deaths'): ab[f'abs_{k}_nuevo'][t] = new @ tab[:, ci[k]]; ab[f'abs_{k}_actual'][t] = cur @ tab[:, ci[k]]
     ta = np.full(NY, tab[ix[TA], ci['deaths']])   # muertes de Tratar a todos (referencia sin falsos negativos)
-    return dict(cost=cost, new_cost=new_cost, cur_cost=cur_cost, **clin, mt_nuevo=dn - ta, mt_actual=dc - ta)
+    return dict(cost=cost, new_cost=new_cost, cur_cost=cur_cost, **clin, **ab, mt_nuevo=dn - ta, mt_actual=dc - ta)
 def cum(r, H): return {k: r[k][:H].sum() for k in r}
 
 # ------------------------------ escenarios ------------------------------
@@ -182,7 +187,9 @@ pd.DataFrame(ad).to_csv(os.path.join(OUT, 'bia_escenarios_adopcion.csv'), index=
 
 # ------------------------------ tornado por comparador (R6) ------------------------------
 fbase, _ = f_from_h(hbase, PCR, tab0)
-CUR_T = {'Actual->PCT (h=850 ILUSTRATIVO, residual PCR)': mix(PCR, fbase), 'PCR->PCT': mix(PCR, 0.0)}
+CUR_T = {'Rochester->PCT (central: Rochester puro)': mix(RO, 0.0), 'Actual->PCT (h=850 ILUSTRATIVO, residual PCR)': mix(PCR, fbase), 'PCR->PCT': mix(PCR, 0.0)}
+CUR_NM = {'Rochester->PCT (central: Rochester puro)': 'Rochester puro (central)', 'Actual->PCT (h=850 ILUSTRATIVO, residual PCR)': 'mezcla con residual PCR h=850 (ILUSTRATIVA; NO es Rochester)', 'PCR->PCT': 'residual PCR puro (NO es Rochester)'}
+CUR_FILE = {'Rochester->PCT (central: Rochester puro)': 'rochester', 'Actual->PCT (h=850 ILUSTRATIVO, residual PCR)': 'actual', 'PCR->PCT': 'pcr'}
 se1, sp1 = M.pooled[PCT]; se2, sp2 = M.pooled[PCR]
 TOR = [('Especificidad AAP+PCT (0,388-0,706)', 0.388, 0.706, lambda v: dict(acc={PCT: (se1, v)})), ('Especificidad AAP+PCR (0,305-0,576)', 0.305, 0.576, lambda v: dict(acc={PCR: (se2, v)})),
        ('Sensibilidad AAP+PCT (0,848-0,942)', 0.848, 0.942, lambda v: dict(acc={PCT: (v, sp1)})), ('Sensibilidad AAP+PCR (0,915-0,983)', 0.915, 0.983, lambda v: dict(acc={PCR: (v, sp2)})),
@@ -234,60 +241,136 @@ fmt = lambda d=0: FuncFormatter(lambda x, _: es(x, d))
 plt.rcParams.update({'font.size': 11, 'axes.spines.top': False, 'axes.spines.right': False})
 C1, C2, C3 = '#1b6ca8', '#d95f02', '#6a6a6a'
 for cname in CUR_T:
-    t = tor[tor.comparador == cname].sort_values('rango').reset_index(drop=True); b = t.base_dcost_cop[0] / 1e6
+    t = tor[tor.comparador == cname].sort_values('rango').reset_index(drop=True); b = -t.base_dcost_cop[0] / 1e6
     fig, ax = plt.subplots(figsize=(16, 9))
-    span = max(t.dcost_bajo.max(), t.dcost_alto.max(), t.base_dcost_cop.max()) / 1e6 - min(t.dcost_bajo.min(), t.dcost_alto.min(), t.base_dcost_cop.min()) / 1e6
+    span = max(t.dcost_bajo.max(), t.dcost_alto.max(), t.base_dcost_cop.max()) / 1e6 - min(t.dcost_bajo.min(), t.dcost_alto.min(), t.base_dcost_cop.min()) / 1e6   # (el signo no cambia la amplitud)
     for i, r in t.iterrows():
-        lo, hi = r.dcost_bajo / 1e6, r.dcost_alto / 1e6; hatch = '//' if r.es_umbral else None
+        lo, hi = -r.dcost_bajo / 1e6, -r.dcost_alto / 1e6; hatch = '//' if r.es_umbral else None
         ax.barh(i, lo - b, left=b, color=C1, height=.6, hatch=hatch); ax.barh(i, hi - b, left=b, color=C2, height=.6, hatch=hatch)
         if abs(hi - lo) < 0.06 * span: ax.text(max(lo, hi, b) + 0.01 * span, i, f'{es(lo,1)} | {es(hi,1)}', ha='left', va='center', fontsize=9)   # barras angostas: una sola etiqueta, sin solapes
         else:
             ax.text(min(lo, hi) - 0.01 * span, i, es(min(lo, hi), 1), ha='right', va='center', fontsize=9); ax.text(max(lo, hi) + 0.01 * span, i, es(max(lo, hi), 1), ha='left', va='center', fontsize=9)
     ax.axvline(b, color='k', lw=1); ax.set_yticks(range(len(t))); ax.set_yticklabels(t.parametro, fontsize=10); ax.xaxis.set_major_formatter(fmt(0)); ax.margins(x=.15)
     import textwrap
-    ax.set_xlabel('\n'.join(textwrap.wrap('Impacto presupuestal ACUMULADO a 3 anios por cohorte anual de 1000 lactantes elegibles (millones de COP de 2026; negativo = menor gasto, NO es ahorro neto: ver falsos negativos y muertes por tratamiento tardio en el titulo)', 120)))
-    bm = sc[(sc.horizonte.astype(str) == '3') & (sc.especificidad == 'combinadas (MS2)') & (sc.comparador == ('PCR->PCT' if cname == 'PCR->PCT' else LAB_ACT)) & (sc.calibracion == ('residual puro (h = h_R)' if cname == 'PCR->PCT' else 'h=850 (ilustrativo)'))].iloc[0]
-    ax.set_title('\n'.join(textwrap.wrap(f'Analisis univariado: {cname}, adopcion {args.adoption}. Caso base {es(b,1)} millones de COP CON {es(bm.dmissed,2)} falsos negativos adicionales por 1000 lactantes con fiebre sin foco, {es(bm.ddeaths,3)} muertes por tratamiento tardio y {es(bm.dhosp,0)} ingresos por 1000 (azul = valor bajo, naranja = valor alto; rayado = umbral)', 115)), loc='left', fontsize=11)
-    fig.tight_layout(); fig.savefig(os.path.join(OUT, 'fig_tornado_' + ('actual' if cname.startswith('Actual') else 'pcr') + '.png'), dpi=120); plt.close(fig)
+    ax.set_xlabel('\n'.join(textwrap.wrap('Impacto presupuestal ACUMULADO a 3 anios por cohorte anual de 1000 lactantes elegibles, referencia - AAP+PCT (millones de COP de 2026; positivo = AAP+PCT REDUCE el costo frente a la referencia; NO es ahorro neto: ver falsos negativos y muertes por tratamiento tardio en el titulo)', 120)))
+    _sel = {'PCR->PCT': ('PCR->PCT', 'residual puro (h = h_R)'), 'Rochester->PCT (central: Rochester puro)': (LAB_RO, 'residual puro Rochester')}.get(cname, (LAB_ACT, 'h=850 (ilustrativo)'))
+    bm = sc[(sc.horizonte.astype(str) == '3') & (sc.especificidad == 'combinadas (MS2)') & (sc.adopcion == args.adoption) & (sc.comparador == _sel[0]) & (sc.calibracion == _sel[1])].iloc[0]
+    ax.set_title('\n'.join(textwrap.wrap(f'Analisis univariado: referencia = {CUR_NM[cname]}, menos AAP+PCT; adopcion {args.adoption}, acumulado a 3 anios. Caso base: referencia - AAP+PCT = {es(b,1)} millones de COP, {es(-bm.dmissed,2)} falsos negativos, {es(-bm.ddeaths,3)} muertes por tratamiento tardio y {es(-bm.dhosp,0)} hospitalizaciones por 1000 lactantes con fiebre sin foco (positivo = AAP+PCT reduce; azul = valor bajo, naranja = valor alto; rayado = umbral)', 115)), loc='left', fontsize=11)
+    fig.tight_layout(); fig.savefig(os.path.join(OUT, 'fig_tornado_' + CUR_FILE[cname] + '.png'), dpi=120); plt.close(fig)
 sc['horizonte'] = sc.horizonte.astype(str)
 # consecuencias a 3 anios: Rochester = comparador CENTRAL (3 juegos de especificidad, IC95% del PSA de MS2 con especificidades combinadas); PCR, Step-by-Step, PECARN y Tratar a todos = sensibilidad
 def pure(k): v = np.zeros(len(S)); v[ix[k]] = 1.0; return v
-CASES = [('Rochester\ncombin.', 'combinadas (MS2)', RO, 'central'), ('Rochester\nREVISE II', 'REVISE II 29-60 d', RO, 'central'), ('Rochester\ncohortes indiv.', 'cohortes individuales (Velasco / Montreal)', RO, 'central'),
-         ('AAP+PCR\ncombin.', 'combinadas (MS2)', PCR, 'sensibilidad'), ('Step-by-Step\ncombin.', 'combinadas (MS2)', 'Step-by-Step', 'sensibilidad'), ('PECARN\ncombin.', 'combinadas (MS2)', 'PECARN', 'sensibilidad'), ('Tratar a todos\ncombin.', 'combinadas (MS2)', TA, 'sensibilidad')]
-CR = []
-for lab, spec, k, rol in CASES:
-    r = bia(BASE[spec], pure(k), ADOPT); m = metrics(r, 3); CR.append(dict(caso=lab.replace('\n', ' '), rol=rol, especificidad=spec, comparador=k, **m))
-pd.DataFrame(CR).to_csv(os.path.join(OUT, 'bia_consecuencias_3anios_Rochester_central.csv'), index=False)
-psa_r = [bia(t, pure(RO), ADOPT) for t in DRAWTABS]
-CI = {key: (np.percentile([x[key][:3].sum() for x in psa_r], 2.5), np.percentile([x[key][:3].sum() for x in psa_r], 97.5)) for key in ('cost', 'missed', 'hosp', 'deaths')}
-fig, axs = plt.subplots(2, 2, figsize=(16, 9)); axs = axs.ravel()
-for ax, (key, col, ttl, k_, dd) in zip(axs, [('cost', 'dcost_cop', 'Costo incremental acumulado\n(millones de COP por 1000 lactantes con fiebre sin foco al anio)', 1e6, 1),
-        ('missed', 'dmissed', 'Falsos negativos adicionales acumulados\n(por 1000 lactantes con fiebre sin foco al anio)', 1, 2),
-        ('hosp', 'dhosp', 'Ingresos adicionales acumulados\n(por 1000 lactantes con fiebre sin foco al anio)', 1, 1),
-        ('deaths', 'dmuertes', 'Muertes por tratamiento tardio adicionales acumuladas (AAP+PCT - comparador)\n(por 1000 lactantes con fiebre sin foco al anio)', 1, 3)]):
-    vals = np.array([(c['dcost_cop'] if key == 'cost' else c['dmissed'] if key == 'missed' else c['dhosp'] if key == 'hosp' else c['muertes_tardio_escenario_nuevo'] - c['muertes_tardio_escenario_actual']) for c in CR]) / k_
-    xs = np.arange(len(CR)) + np.where(np.arange(len(CR)) >= 3, .6, 0)
-    ax.bar(xs, vals, .6, color=[C1] * 3 + [C3] * 4)
-    ax.errorbar([xs[0]], [vals[0]], yerr=[[vals[0] - CI[key][0] / k_], [CI[key][1] / k_ - vals[0]]], fmt='none', ecolor='k', capsize=4)
+# ------------------------------ BASE ROCHESTER: Rochester - alternativa (motor generalizado) ------------------------------
+# Rochester (practica actual, SUPUESTO de opinion de experto) = referencia pura; cada alternativa es la estrategia 'nueva' (adopcion del protocolo o plena).
+# Todas las diferencias de esta tabla = Rochester - alternativa (positivo = la alternativa reduce), calculadas como diferencia de columnas ABSOLUTAS del motor
+# (no como la tabla AAP+PCT-comparador con el signo invertido).
+ALTS = [PCT, PCR, 'PECARN', 'Step-by-Step', TA]; ALT_LAB = {PCT: 'AAP+PCT', PCR: 'AAP+PCR', 'PECARN': 'PECARN', 'Step-by-Step': 'Step-by-Step', TA: 'Tratar a todos'}
+MORTS = {'MS2 original (mort 7,08%, bdd 0)': {}, 'recalibrada BIA (mort 4%, bdd 0)': {'mort': 0.04, 'bact_delay_death': 0.0}}
+def pure(k): v = np.zeros(len(S)); v[ix[k]] = 1.0; return v
+def ro_row(tab, adopt, H, alt):
+    r = bia(tab, pure(RO), adopt, new_k=alt); z = lambda k: r[k][:H].sum()
+    return dict(costo_cop_Rochester=z('cur_cost'), costo_cop_escenario_con_alternativa=z('new_cost'), costo_cop_Rochester_menos_alternativa=z('cur_cost') - z('new_cost'),
+                falsos_negativos_Rochester=z('abs_missed_actual'), falsos_negativos_escenario_con_alternativa=z('abs_missed_nuevo'), falsos_negativos_Rochester_menos_alternativa=z('abs_missed_actual') - z('abs_missed_nuevo'),
+                hospitalizaciones_Rochester=z('abs_hosp_actual'), hospitalizaciones_escenario_con_alternativa=z('abs_hosp_nuevo'), hospitalizaciones_Rochester_menos_alternativa=z('abs_hosp_actual') - z('abs_hosp_nuevo'),
+                muertes_tardio_Rochester=z('mt_actual'), muertes_tardio_escenario_con_alternativa=z('mt_nuevo'), muertes_tardio_Rochester_menos_alternativa=z('mt_actual') - z('mt_nuevo'))
+RB = []
+for mn, mp in MORTS.items():
+    for spec, acc in SPEC.items():
+        tabm = tab_from_run(p=mp, acc=acc)
+        for alt in ALTS:
+            if spec != 'combinadas (MS2)' and alt not in (PCT, PCR): continue      # las otras especificidades solo cambian AAP+PCT y AAP+PCR
+            for esc, ad, H in (('adopcion del protocolo (media), 1 anio', ADOPT, 1), ('adopcion del protocolo (media), 3 anios acumulado', ADOPT, 3), ('adopcion del protocolo (media), 5 anios acumulado', ADOPT, 5),
+                               ('adopcion plena, anio indice (sin rampa)', np.array(ADOPTS['plena']), 1)):
+                RB.append(dict(especificidad=spec, escenario_mortalidad=mn, rol='CENTRAL' if (spec == 'combinadas (MS2)' and mn.startswith('MS2')) else 'sensibilidad', alternativa=ALT_LAB[alt], escenario=esc, **ro_row(tabm, ad, H, alt)))
+RB = pd.DataFrame(RB)
+psa_ic = {alt: [bia(t, pure(RO), ADOPT, new_k=alt) for t in DRAWTABS] for alt in ALTS}
+def ic_of(alt, a_, b_):
+    x = np.array([p_[a_][:3].sum() - p_[b_][:3].sum() for p_ in psa_ic[alt]]); return np.percentile(x, 2.5), np.percentile(x, 97.5)
+CI = {}
+for alt in ALTS:
+    CI[alt] = dict(cost=ic_of(alt, 'cur_cost', 'new_cost'), fn=ic_of(alt, 'abs_missed_actual', 'abs_missed_nuevo'), hosp=ic_of(alt, 'abs_hosp_actual', 'abs_hosp_nuevo'), mt=ic_of(alt, 'mt_actual', 'mt_nuevo'))
+for key, nm in (('cost', 'costo_cop_Rochester_menos_alternativa'), ('fn', 'falsos_negativos_Rochester_menos_alternativa'), ('hosp', 'hospitalizaciones_Rochester_menos_alternativa'), ('mt', 'muertes_tardio_Rochester_menos_alternativa')):
+    for q, j in (('p2_5', 0), ('p97_5', 1)):
+        RB[f'IC95_PSA_{nm}_{q}'] = [CI[[k for k in ALTS if ALT_LAB[k] == r.alternativa][0]][key][j] if (r.especificidad == 'combinadas (MS2)' and r.escenario_mortalidad.startswith('MS2') and r.escenario.startswith('adopcion del protocolo (media), 3')) else np.nan for r in RB.itertuples()]
+# PSA recalibrado (mortalidad triangular 2,8-4-8%, bdd ~ Beta media 0,5%; flujo aparte semilla 20261209, igual que ms4_umbrales) y medianas PSA
+from scipy.stats import beta as _Beta
+_m = 0.005; _a = brentq(lambda a: _Beta.ppf(0.975, a, a * (1 - _m) / _m) - 0.02, 0.2, 20); _b = _a * (1 - _m) / _m
+_rng = np.random.default_rng(20261209); _mort = _rng.triangular(0.028, 0.04, 0.08, len(draws)); _bdd = _rng.beta(_a, _b, len(draws))
+_keys = ['prev', 'pmen', 'mort', 'seq', 'RRd', 'bact_delay_death', 'c_pct', 'fp_days', 'bact_days', 'men_los', 'men_icu', 'u_hosp', 'u_menrec', 'u_deaf', 'u_mild', 'u_sev', 'seq_cost_mult']
+RECTABS = []
+for i in range(len(draws)):
+    r_ = draws.iloc[i]; p_ = {k: r_[k] for k in _keys}; p_['mort'] = _mort[i]; p_['bact_delay_death'] = _bdd[i]
+    RECTABS.append(M.run_bia({**M.P, **p_}, {s_: (r_[f'se|{s_}'], r_[f'sp|{s_}']) for s_ in S}).loc[S, COLS].values.astype(float))
+psa_rec = {alt: [bia(t, pure(RO), ADOPT, new_k=alt) for t in RECTABS] for alt in ALTS}
+def mt_draws(P_, alt): return np.array([p_['mt_actual'][:3].sum() - p_['mt_nuevo'][:3].sum() for p_ in P_[alt]])
+CENT = lambda r: (r.especificidad == 'combinadas (MS2)' and r.escenario_mortalidad.startswith('MS2') and r.escenario.startswith('adopcion del protocolo (media), 3'))
+def _col(fn): return [fn([k for k in ALTS if ALT_LAB[k] == r.alternativa][0]) if CENT(r) else np.nan for r in RB.itertuples()]
+RB['muertes_tardio_Rochester_menos_alternativa_PSA_mediana'] = _col(lambda k: np.median(mt_draws(psa_ic, k)))
+RB['IC95_PSA_recalibrado_muertes_tardio_Rochester_menos_alternativa_p2_5'] = _col(lambda k: np.percentile(mt_draws(psa_rec, k), 2.5))
+RB['IC95_PSA_recalibrado_muertes_tardio_Rochester_menos_alternativa_p97_5'] = _col(lambda k: np.percentile(mt_draws(psa_rec, k), 97.5))
+RB['muertes_tardio_Rochester_menos_alternativa_PSA_recalibrado_mediana'] = _col(lambda k: np.median(mt_draws(psa_rec, k)))
+RB['P_Rochester_menos_alternativa_costo_positivo_PSA'] = _col(lambda k: np.mean([p_['cur_cost'][:3].sum() - p_['new_cost'][:3].sum() > 0 for p_ in psa_ic[k]]))
+RB.to_csv(os.path.join(OUT, 'bia_Rochester_menos_alternativa.csv'), index=False)
+# prueba de identidad con el motor generalizado: (Rochester - alt) calculado con alt como 'nueva' y Rochester como referencia es igual a -(alt - Rochester) calculado con Rochester como 'nueva' y alt como referencia
+IDT = []
+for spec, acc in SPEC.items():
+    tabm = tab_from_run(acc=acc)
+    for alt in ALTS:
+        for an, ad in (('media', ADOPT), ('plena', np.array(ADOPTS['plena']))):
+            r1 = bia(tabm, pure(RO), ad, new_k=alt); r2 = bia(tabm, pure(alt), ad, new_k=RO)    # r1 = alt - Rochester ; r2 = Rochester - alt (desde la referencia alt)
+            e = {k: abs(r1[k][:3].sum() + r2[k][:3].sum()) for k in ('cost', 'missed', 'hosp', 'deaths')}
+            e['mt'] = abs((r1['mt_nuevo'] - r1['mt_actual'])[:3].sum() + (r2['mt_nuevo'] - r2['mt_actual'])[:3].sum())
+            IDT.append(dict(especificidad=spec, alternativa=ALT_LAB[alt], adopcion=an, **{f'error_abs_{k}': v for k, v in e.items()}))
+pd.DataFrame(IDT).to_csv(os.path.join(OUT, 'bia_prueba_identidad.csv'), index=False)
+C = RB[(RB.rol == 'CENTRAL') & RB.escenario.str.contains('media\\), 3')].set_index('alternativa')
+fig, axs = plt.subplots(2, 2, figsize=(16, 9)); axs = axs.ravel(); xs = np.arange(len(ALTS)) * 1.7; ACUM = 'acumulado a 3 anios; cohortes anuales de 1000'
+RECI = {k: (np.percentile(mt_draws(psa_rec, k), 2.5), np.percentile(mt_draws(psa_rec, k), 97.5)) for k in ALTS}
+for ax, (key, col, ttl, k_, dd) in zip(axs, [('cost', 'costo_cop_Rochester_menos_alternativa', f'COSTO: Rochester - alternativa (millones de COP; {ACUM})\npositivo = la alternativa REDUCE el costo frente a Rochester', 1e6, 1),
+        ('fn', 'falsos_negativos_Rochester_menos_alternativa', f'FALSOS NEGATIVOS: Rochester - alternativa ({ACUM})\npositivo = la alternativa REDUCE los falsos negativos frente a Rochester', 1, 2),
+        ('hosp', 'hospitalizaciones_Rochester_menos_alternativa', f'HOSPITALIZACIONES: Rochester - alternativa ({ACUM})\npositivo = la alternativa REDUCE las hospitalizaciones frente a Rochester', 1, 1),
+        ('mt', 'muertes_tardio_Rochester_menos_alternativa', f'MUERTES POR TRATAMIENTO TARDIO: Rochester - alternativa ({ACUM})\npositivo = la alternativa REDUCE las muertes frente a Rochester', 1, 3)]):
+    vals = np.array([C.loc[ALT_LAB[k], col] for k in ALTS]) / k_
+    ax.bar(xs, vals, .6, color=[C1] + [C3] * 4)
+    lo = np.array([CI[k][key][0] for k in ALTS]); hi = np.array([CI[k][key][1] for k in ALTS])   # IC95% PSA (MS2) de Rochester - alternativa
+    off = -.08 if key == 'mt' else 0
+    ax.errorbar(xs + off, vals, yerr=[vals - lo / k_, hi / k_ - vals], fmt='none', ecolor='k', capsize=4, lw=1, label='IC95% PSA MS2 (original)')
+    if key == 'mt':
+        rl = np.array([RECI[k][0] for k in ALTS]); rh = np.array([RECI[k][1] for k in ALTS])
+        ax.errorbar(xs + .08, vals, yerr=[np.maximum(vals - rl, 0), np.maximum(rh - vals, 0)], fmt='none', ecolor=C2, capsize=4, lw=1.4, label='IC95% PSA recalibrado (mort 4%, bdd Beta)')
+        ax.legend(fontsize=8, loc='upper left')
     for i, (x, v) in enumerate(zip(xs, vals)):
-        if i == 0: ax.annotate(es(v, dd), (x - .32, v), xytext=(0, 0), textcoords='offset points', ha='right', va='center', fontsize=9)   # a la derecha de la barra, fuera del IC
-        else: ax.annotate(es(v, dd), (x, v), xytext=(0, 4 if v >= 0 else -4), textcoords='offset points', ha='center', va='bottom' if v >= 0 else 'top', fontsize=9)
-    ax.set_xticks(xs); ax.set_xticklabels([c[0] for c in CASES], fontsize=8); ax.axhline(0, color='k', lw=.8); ax.yaxis.set_major_formatter(fmt(dd)); ax.set_title(ttl, fontsize=10, pad=8); ax.margins(x=.08, y=.18)
-fig.suptitle('Consecuencias a 3 anios (adopcion media): comparador CENTRAL = Rochester (azul; SUPUESTO de opinion de experto, a validar con panel; 3 juegos de especificidad; linea = IC 95% del PSA de MS2, combinadas)\n'
-             'Sensibilidad = otros comparadores (gris, combinadas). Costo y consecuencias siempre juntos. Falso negativo = infeccion bacteriana invasiva clasificada como bajo riesgo en la primera consulta.', x=.01, ha='left', fontsize=11)
-fig.tight_layout(rect=(0, 0, 1, .92)); fig.savefig(os.path.join(OUT, 'fig_consecuencias_3anios.png'), dpi=120); plt.close(fig)
+        txt = f'{es(v, dd)}\n[{es(lo[i] / k_, dd)}; {es(hi[i] / k_, dd)}]'
+        ax.annotate(txt, (x + .33, v if key != 'mt' else 0.0), ha='left', va='center', fontsize=8)
+    ax.set_xticks(xs); ax.set_xticklabels([ALT_LAB[k] for k in ALTS], fontsize=9); ax.axhline(0, color='k', lw=.8); ax.yaxis.set_major_formatter(fmt(0 if key in ('cost', 'hosp') else dd)); ax.set_title(ttl, fontsize=9, pad=6); ax.margins(x=.15, y=.2)
+import textwrap as _tw
+fig.suptitle(_tw.fill('Base = Rochester (practica actual, SUPUESTO de opinion de experto), especificidades combinadas (MS2), adopcion media. Cada barra = Rochester - alternativa; entre corchetes y bigotes: IC 95% del PSA de MS2 (cruza 0 = signo no establecido).\n'
+             'Falso negativo = infeccion bacteriana invasiva clasificada como bajo riesgo en la primera consulta. Positivo = la alternativa reduce; negativo = la alternativa aumenta. Muertes: el caso base (bdd = 0) cae en el borde inferior del PSA original (bdd ~U(0;0,10), mediana 0,114 para AAP+PCT); en naranja el PSA recalibrado.', 230), x=.01, y=.995, ha='left', va='top', fontsize=9)
+fig.tight_layout(rect=(0, 0, 1, .93)); fig.savefig(os.path.join(OUT, 'fig_consecuencias_3anios.png'), dpi=120); plt.close(fig)
+# sensibilidad: AAP+PCT y AAP+PCR segun juego de especificidad (combinadas / REVISE II / cohortes individuales), mortalidad MS2 original
+SN = RB[(RB.escenario.str.contains('media\\), 3')) & RB.escenario_mortalidad.str.startswith('MS2') & RB.alternativa.isin(['AAP+PCT', 'AAP+PCR'])]
+fig, axs = plt.subplots(2, 2, figsize=(16, 9)); axs = axs.ravel(); SPL = list(SPEC); xs = np.arange(len(SPL)); wd = .38
+for ax, (col, ttl, k_, dd) in zip(axs, [('costo_cop_Rochester_menos_alternativa', 'COSTO: Rochester - alternativa (millones de COP; acumulado a 3 anios, cohortes anuales de 1000)\npositivo = la alternativa REDUCE el costo', 1e6, 1), ('falsos_negativos_Rochester_menos_alternativa', 'FALSOS NEGATIVOS: Rochester - alternativa (acumulado a 3 anios, cohortes anuales de 1000)\npositivo = la alternativa REDUCE los falsos negativos', 1, 2),
+        ('hospitalizaciones_Rochester_menos_alternativa', 'HOSPITALIZACIONES: Rochester - alternativa (acumulado a 3 anios, cohortes anuales de 1000)\npositivo = la alternativa REDUCE las hospitalizaciones', 1, 1), ('muertes_tardio_Rochester_menos_alternativa', 'MUERTES POR TRATAMIENTO TARDIO: Rochester - alternativa (acumulado a 3 anios, cohortes anuales de 1000)\npositivo = la alternativa REDUCE las muertes', 1, 3)]):
+    for j, (alt, c) in enumerate((('AAP+PCT', C1), ('AAP+PCR', C3))):
+        v = np.array([SN[(SN.especificidad == sp) & (SN.alternativa == alt)][col].iloc[0] for sp in SPL]) / k_
+        ax.bar(xs + (j - .5) * wd, v, wd, color=c, label=alt)
+        for x, vv in zip(xs + (j - .5) * wd, v): ax.annotate(es(vv, dd), (x, vv), xytext=(0, 4 if vv >= 0 else -4), textcoords='offset points', ha='center', va='bottom' if vv >= 0 else 'top', fontsize=9)
+    ax.set_xticks(xs); ax.set_xticklabels(['combinadas (MS2)', 'REVISE II 29-60 d', 'cohortes individuales'], fontsize=9); ax.axhline(0, color='k', lw=.8); ax.yaxis.set_major_formatter(fmt(dd)); ax.set_title(ttl, fontsize=9, pad=6); ax.margins(y=.25)
+axs[0].legend(fontsize=9)
+fig.suptitle('Sensibilidad a la especificidad (3 anios, adopcion media, base Rochester). Cada barra = Rochester - alternativa; positivo = la alternativa reduce frente a Rochester.', x=.01, ha='left', fontsize=11)
+fig.tight_layout(rect=(0, 0, 1, .95)); fig.savefig(os.path.join(OUT, 'fig_consecuencias_sensibilidad_especificidad.png'), dpi=120); plt.close(fig)
 # impacto anual por anio: costo, falsos negativos, ingresos y muertes por tratamiento tardio juntos (M4)
 fig, axs = plt.subplots(2, 2, figsize=(16, 9), sharex=True); A = pd.DataFrame(ann); A = A[A.especificidad == 'combinadas (MS2)']
-series = (('PCR->PCT', 'residual puro (h = h_R)', C3, '-', 'PCR a PCT'), (LAB_ACT, 'h=700 (ilustrativo)', C1, '--', 'actual h=700 (ilustr.)'), (LAB_ACT, 'h=850 (ilustrativo)', C1, '-', 'actual h=850 (ilustr.)'),
-          (LAB_ACT, [x for x in A.calibracion.unique() if x.startswith('h=1000')][0], C2, '-', 'actual h=1000 (cota teorica)'))
-for ax, (col, sc_, ttl) in zip(axs.ravel(), (('dcost_cop', 1e6, 'Costo incremental anual\n(millones de COP por 1000 al anio; negativo = menor gasto)'), ('dmissed', 1, 'Falsos negativos adicionales por 1000 lactantes con fiebre sin foco (cohorte del anio)'),
-                                              ('dhosp', 1, 'Ingresos adicionales por 1000 (cohorte del anio)'), ('ddeaths', 1, 'Muertes por tratamiento tardio adicionales por 1000 lactantes con fiebre sin foco (cohorte del anio)'))):
+series = ((LAB_RO, 'residual puro Rochester', 'k', '-', 'Rochester puro (central)'), ('PCR->PCT', 'residual puro (h = h_R)', C3, '-', 'residual PCR puro (NO es Rochester)'), (LAB_ACT, 'h=700 (ilustrativo)', C1, '--', 'mezcla residual PCR h=700 (ilustr.)'), (LAB_ACT, 'h=850 (ilustrativo)', C1, '-', 'mezcla residual PCR h=850 (ilustr.)'),
+          (LAB_ACT, [x for x in A.calibracion.unique() if x.startswith('h=1000')][0], C2, '-', 'mezcla residual PCR h=1000 (cota teorica)'))
+for ax, (col, sc_, ttl) in zip(axs.ravel(), (('dcost_cop', 1e6, 'COSTO anual: referencia - AAP+PCT (millones de COP por 1000)\npositivo = AAP+PCT REDUCE el costo'), ('dmissed', 1, 'FALSOS NEGATIVOS: referencia - AAP+PCT por 1000 lactantes con fiebre sin foco\npositivo = AAP+PCT REDUCE los falsos negativos (cohorte del anio)'),
+                                              ('dhosp', 1, 'HOSPITALIZACIONES: referencia - AAP+PCT por 1000\npositivo = AAP+PCT REDUCE las hospitalizaciones (cohorte del anio)'), ('ddeaths', 1, 'MUERTES POR TRATAMIENTO TARDIO: referencia - AAP+PCT por 1000\npositivo = AAP+PCT REDUCE las muertes (cohorte del anio)'))):
     for (lab, cal, c, ls, nm) in series:
-        d = A[(A.comparador == lab) & (A.calibracion == cal)]; ax.plot(d.anio, d[col] / sc_, marker='o', color=c, ls=ls, label=nm)
+        d = A[(A.comparador == lab) & (A.calibracion == cal)]; ax.plot(d.anio, -d[col] / sc_, marker='o', color=c, ls=ls, label=nm)
     ax.axhline(0, color='k', lw=.8); ax.yaxis.set_major_formatter(fmt({'dmissed': 2, 'ddeaths': 3}.get(col, 0))); ax.set_xticks(range(2027, 2032)); ax.set_title(ttl, fontsize=11)
-axs[0, 0].legend(fontsize=9)
-fig.suptitle(f'Impacto ANUAL por anio, adopcion {args.adoption}, especificidades combinadas (el costo de secuelas se arrastra entre cohortes). Costo y consecuencias siempre juntos', x=.01, ha='left', fontsize=12)
-fig.tight_layout(rect=(0, 0, 1, .95)); fig.savefig(os.path.join(OUT, 'fig_impacto_anual.png'), dpi=120); plt.close(fig)
+axs[0, 0].legend(fontsize=9, loc='upper left'); axs[0, 0].set_ylim(top=axs[0, 0].get_ylim()[1] * 1.45)
+fig.suptitle(_tw.fill(f'Impacto ANUAL por anio (cohorte de 1000 lactantes con fiebre sin foco), adopcion {args.adoption}, combinadas. Referencia - AAP+PCT: negra = Rochester puro (central); las demas = mezclas con residual PCR (ILUSTRATIVAS, no Rochester). Costo y consecuencias siempre juntos', 190), x=.01, ha='left', fontsize=11)
+fig.tight_layout(rect=(0, 0, 1, .93)); fig.savefig(os.path.join(OUT, 'fig_impacto_anual.png'), dpi=120); plt.close(fig)
 
 # ------------------------------ umbrales, mortalidad recalibrada, AVP (BIA_umbrales_protocolo.md) ------------------------------
 import ms4_umbrales as U

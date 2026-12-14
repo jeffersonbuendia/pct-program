@@ -84,5 +84,5 @@ for sp_, key, k, name, kw, pk in cells:
     a, b_ = ind(sp_, 'PCT', **kw), ind(sp_, key, **kw)
     acc = {U.RO: (.94, .445)} if key == 'RO94' else None; d = U.delta(U.table(name, pk, acc=acc), {k: 1.0})
     good = abs((a[0] - b_[0]) - d['dcost']) < 1e-3 * 1 and abs((a[1] - b_[1]) - d['dibi']) < 1e-9 and abs((a[2] - b_[2]) - d['ddeaths']) < 1e-9; ok &= good
-    print(f"[{'OK' if good else 'FALLA'}] celda independiente {name[:14]} vs {key}: costo {a[0]-b_[0]:,.1f} vs {d['dcost']:,.1f}; IBI {a[1]-b_[1]:.4f}; muertes {a[2]-b_[2]:.5f}")
+    print(f"[{'OK' if good else 'FALLA'}] celda independiente {name[:14]} vs {key}: costo {a[0]-b_[0]:,.1f} vs {d['dcost']:,.1f}; falsos negativos {a[1]-b_[1]:.4f}; muertes {a[2]-b_[2]:.5f}")
 print('VERIFICACION UMBRALES:', 'OK' if ok else 'FALLA'); sys.exit(0 if ok else 1)

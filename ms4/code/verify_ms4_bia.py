@@ -45,12 +45,23 @@ ok = True
 for spec, f, H, lab, cal in cells:
     c, m, h = cum_H(spec, f, H); r = sc[(sc.especificidad == nm[spec]) & (sc.comparador == lab) & (sc.calibracion == cal) & (sc.horizonte.astype(str) == str(H)) & (sc.adopcion == 'media')].iloc[0]
     good = all(abs(a - b) <= 1e-6 * max(1, abs(b)) for a, b in ((c, r.dcost_cop), (m, r.dmissed), (h, r.dhosp))); ok &= good
-    print(f"[{'OK' if good else 'FALLA'}] {nm[spec][:12]} {lab[:22]} {cal[:20]} H{H}: costo {c:,.1f} vs {r.dcost_cop:,.1f}; IBI {m:.4f} vs {r.dmissed:.4f}; ingresos {h:.3f} vs {r.dhosp:.3f}")
+    print(f"[{'OK' if good else 'FALLA'}] {nm[spec][:12]} {lab[:22]} {cal[:20]} H{H}: costo {c:,.1f} vs {r.dcost_cop:,.1f}; falsos negativos {m:.4f} vs {r.dmissed:.4f}; hospitalizaciones {h:.3f} vs {r.dhosp:.3f}")
+# Base Rochester (motor generalizado): celdas independientes de Rochester - alternativa, adopcion plena, anio indice
+OUTD = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'outputs', 'bia')
+RBt = pd.read_csv(os.path.join(OUTD, 'bia_Rochester_menos_alternativa.csv')); RBt = RBt[(RBt.especificidad == 'combinadas (MS2)') & RBt.escenario_mortalidad.str.startswith('MS2') & RBt.escenario.str.startswith('adopcion plena')].set_index('alternativa')
+s0 = S('comb'); s0['RO'] = strat([cbc, ua, bc], .816, .445)
+for alt, nmk in (('AAP+PCT', 'PCT'), ('AAP+PCR', 'PCR'), ('Tratar a todos', 'TA')):
+    a_, r_ = s0[nmk], s0['RO']; dc = a_['c'] - r_['c']; dw = a_['w'] - r_['w']
+    c_ = -1000 * (dc + dw * seq_year(0)); m_ = r_['miss'] - a_['miss']; h_ = r_['hosp'] - a_['hosp']; row = RBt.loc[alt]
+    good = abs(c_ - row.costo_cop_Rochester_menos_alternativa) <= 1e-6 * abs(c_) and abs(m_ - row.falsos_negativos_Rochester_menos_alternativa) <= 1e-6 and abs(h_ - row.hospitalizaciones_Rochester_menos_alternativa) <= 1e-6; ok &= good
+    print(f"[{'OK' if good else 'FALLA'}] Rochester - {alt} plena: costo {c_/1e6:,.2f} M vs {row.costo_cop_Rochester_menos_alternativa/1e6:,.2f} M; falsos negativos {m_:.4f} vs {row.falsos_negativos_Rochester_menos_alternativa:.4f}; hospitalizaciones {h_:.3f} vs {row.hospitalizaciones_Rochester_menos_alternativa:.3f}")
+ID = pd.read_csv(os.path.join(OUTD, 'bia_prueba_identidad.csv')); mx = ID.filter(like='error_abs').max().max(); good = mx < 1e-6; ok &= good
+print(f"[{'OK' if good else 'FALLA'}] identidad Rochester - alt = -(alt - Rochester) con el motor generalizado ({len(ID)} casos): error maximo {mx:.2e}")
 # poblacion y total nacional (SUPUESTO): N = 453901 x tasa/1000 x proporcion, sin otro factor de termino
 nat = ms4_alias.read_old(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'outputs', 'bia', 'bia_nacional_rango_SUPUESTO.csv'))
 for k, rate, pr in (('bajo', 6, .67), ('base', 11.5, .77), ('alto', 17, .88)):
     N = 453901 * rate / 1000 * pr; c, m, h = cum_H('comb', 0.0, 3)
     r = nat[(nat.comparador == 'PCR->PCT') & (nat.horizonte == 3)].iloc[0]
     good = abs(c * N / 1000 / 1e6 - r[f'dcost_{k}_cop_millones']) < 1e-6 and abs(m * N / 1000 - r[f'dmissed_{k}']) < 1e-6; ok &= good
-    print(f"[{'OK' if good else 'FALLA'}] nacional {k}: N={N:,.0f}; PCR->PCT H3 {c*N/1000/1e6:,.1f} millones COP vs {r[f'dcost_{k}_cop_millones']:,.1f}; IBI {m*N/1000:.2f} vs {r[f'dmissed_{k}']:.2f}")
+    print(f"[{'OK' if good else 'FALLA'}] nacional {k}: N={N:,.0f}; PCR->PCT H3 {c*N/1000/1e6:,.1f} millones COP vs {r[f'dcost_{k}_cop_millones']:,.1f}; falsos negativos {m*N/1000:.2f} vs {r[f'dmissed_{k}']:.2f}")
 print('VERIFICACION:', 'OK' if ok else 'FALLA')
