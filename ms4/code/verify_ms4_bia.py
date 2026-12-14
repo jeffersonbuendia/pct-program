@@ -37,7 +37,7 @@ def cum_H(spec, f, H, ad=(.2, .4, .5, .55, .6)):
         miss += a * (s['PCT']['miss'] - cur('miss')); hosp += a * (s['PCT']['hosp'] - cur('hosp'))
     return cost, miss, hosp
 def f_of(spec, h): hr = S(spec)['PCR']['hosp']; return (h - hr) / (1000 - hr)   # f recalculado con las especificidades del juego (B1)
-LA = 'Actual->PCT (residual PCR, ILUSTRATIVO)'
+LA = 'Mezcla actual->PCT (residual PCR, ILUSTRATIVO)'
 cells = [('comb', 0.0, 3, 'PCR->PCT', 'residual puro (h = h_R)'), ('comb', f_of('comb', 850), 5, LA, 'h=850 (ilustrativo)'), ('rev', f_of('rev', 700), 3, LA, 'h=700 (ilustrativo)'),
          ('ind', f_of('ind', 700), 3, LA, 'h=700 (ilustrativo)'), ('ind', 0.0, 5, 'PCR->PCT', 'residual puro (h = h_R)')]
 nm = {'comb': 'combinadas (MS2)', 'rev': 'REVISE II 29-60 d', 'ind': 'cohortes individuales (Velasco / Montreal)'}
@@ -46,17 +46,28 @@ for spec, f, H, lab, cal in cells:
     c, m, h = cum_H(spec, f, H); r = sc[(sc.especificidad == nm[spec]) & (sc.comparador == lab) & (sc.calibracion == cal) & (sc.horizonte.astype(str) == str(H)) & (sc.adopcion == 'media')].iloc[0]
     good = all(abs(a - b) <= 1e-6 * max(1, abs(b)) for a, b in ((c, r.dcost_cop), (m, r.dmissed), (h, r.dhosp))); ok &= good
     print(f"[{'OK' if good else 'FALLA'}] {nm[spec][:12]} {lab[:22]} {cal[:20]} H{H}: costo {c:,.1f} vs {r.dcost_cop:,.1f}; falsos negativos {m:.4f} vs {r.dmissed:.4f}; hospitalizaciones {h:.3f} vs {r.dhosp:.3f}")
-# Base Rochester (motor generalizado): celdas independientes de Rochester - alternativa, adopcion plena, anio indice
+# Base TRATAR A TODOS (motor generalizado): Tratar a todos - alternativa, recalculo independiente de Rochester, AAP+PCR y AAP+PCT (adopcion plena anio indice y 3 anios media)
 OUTD = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'outputs', 'bia')
-RBt = pd.read_csv(os.path.join(OUTD, 'bia_Rochester_menos_alternativa.csv')); RBt = RBt[(RBt.especificidad == 'combinadas (MS2)') & RBt.escenario_mortalidad.str.startswith('MS2') & RBt.escenario.str.startswith('adopcion plena')].set_index('alternativa')
+RBt = pd.read_csv(os.path.join(OUTD, 'bia_TratarATodos_menos_alternativa.csv')); RBt['h'] = RBt.horizonte_anios.astype(str)
+RBt = RBt[(RBt.especificidad == 'combinadas (MS2)') & RBt.escenario_mortalidad.str.startswith('MS2')]
 s0 = S('comb'); s0['RO'] = strat([cbc, ua, bc], .816, .445)
-for alt, nmk in (('AAP+PCT', 'PCT'), ('AAP+PCR', 'PCR'), ('Tratar a todos', 'TA')):
-    a_, r_ = s0[nmk], s0['RO']; dc = a_['c'] - r_['c']; dw = a_['w'] - r_['w']
-    c_ = -1000 * (dc + dw * seq_year(0)); m_ = r_['miss'] - a_['miss']; h_ = r_['hosp'] - a_['hosp']; row = RBt.loc[alt]
-    good = abs(c_ - row.costo_cop_Rochester_menos_alternativa) <= 1e-6 * abs(c_) and abs(m_ - row.falsos_negativos_Rochester_menos_alternativa) <= 1e-6 and abs(h_ - row.hospitalizaciones_Rochester_menos_alternativa) <= 1e-6; ok &= good
-    print(f"[{'OK' if good else 'FALLA'}] Rochester - {alt} plena: costo {c_/1e6:,.2f} M vs {row.costo_cop_Rochester_menos_alternativa/1e6:,.2f} M; falsos negativos {m_:.4f} vs {row.falsos_negativos_Rochester_menos_alternativa:.4f}; hospitalizaciones {h_:.3f} vs {row.hospitalizaciones_Rochester_menos_alternativa:.3f}")
-ID = pd.read_csv(os.path.join(OUTD, 'bia_prueba_identidad.csv')); mx = ID.filter(like='error_abs').max().max(); good = mx < 1e-6; ok &= good
-print(f"[{'OK' if good else 'FALLA'}] identidad Rochester - alt = -(alt - Rochester) con el motor generalizado ({len(ID)} casos): error maximo {mx:.2e}")
+def dth(se): tp, fn = prev * se, prev * (1 - se); return 1000 * (tp * pm * mt + fn * pm * md)
+SE_ = {'PCT': .905, 'PCR': .962, 'RO': .816, 'TA': 1.0}
+for k_ in s0: s0[k_]['death'] = dth(SE_[k_])
+def cumTA(alt, H, ad):
+    cost = fn = hosp = mtd = 0.0
+    for t in range(H):
+        a = ad[t]; dc = s0[alt]['c'] - s0['TA']['c']; dw = s0[alt]['w'] - s0['TA']['w']
+        cost += -1000 * a * (dc + dw * sum(seq_year(j) for j in range(H - t))); fn += a * (s0['TA']['miss'] - s0[alt]['miss']); hosp += a * (s0['TA']['hosp'] - s0[alt]['hosp']); mtd += a * (s0['TA']['death'] - s0[alt]['death'])
+    return cost, fn, hosp, mtd
+LE0 = sum((np.prod(1 - Q[:t]) + np.prod(1 - Q[:t + 1])) / 2 for t in range(len(Q)))
+for alt, nmk in (('AAP+PCT', 'PCT'), ('AAP+PCR', 'PCR'), ('Rochester', 'RO')):
+    for lab_, adn, H in (('plena anio indice', 'plena (sin rampa)', 1), ('media 3 anios', 'media', 3)):
+        ad_ = (1., 1., 1., 1., 1.) if adn.startswith('plena') else (.2, .4, .5, .55, .6)
+        c_, f_, h_, m_ = cumTA(nmk, H, ad_); row = RBt[(RBt.alternativa == alt) & (RBt.adopcion == adn) & (RBt.h == ('anio indice' if adn.startswith('plena') else '3'))].iloc[0]
+        good = abs(c_ - row.costo_cop_TratarATodos_menos_alternativa) <= 1e-6 * abs(c_) and abs(f_ - row.falsos_negativos_TratarATodos_menos_alternativa) <= 1e-6 and abs(h_ - row.hospitalizaciones_TratarATodos_menos_alternativa) <= 1e-6 and abs(m_ - row.muertes_tardio_TratarATodos_menos_alternativa) <= 1e-8
+        good &= abs(m_ * LE0 - row.AVP_TratarATodos_menos_alternativa_0pct) <= 1e-6 and abs(c_ / -f_ - row.cop_evitado_por_falso_negativo_adicional) <= 1e-6 * abs(c_ / f_) and abs(c_ / -m_ - row.cop_evitado_por_muerte_tardio_adicional) <= 1e-6 * abs(c_ / m_); ok &= good
+        print(f"[{'OK' if good else 'FALLA'}] Tratar a todos - {alt} {lab_}: costo {c_/1e6:,.2f} M vs {row.costo_cop_TratarATodos_menos_alternativa/1e6:,.2f} M; falsos negativos {f_:.4f} vs {row.falsos_negativos_TratarATodos_menos_alternativa:.4f}; hospitalizaciones {h_:.3f} vs {row.hospitalizaciones_TratarATodos_menos_alternativa:.3f}; muertes tardio {m_:.5f} vs {row.muertes_tardio_TratarATodos_menos_alternativa:.5f}; COP por falso negativo adicional y por muerte tardio adicional y AVP (0%) coinciden")
 # poblacion y total nacional (SUPUESTO): N = 453901 x tasa/1000 x proporcion, sin otro factor de termino
 nat = ms4_alias.read_old(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'outputs', 'bia', 'bia_nacional_rango_SUPUESTO.csv'))
 for k, rate, pr in (('bajo', 6, .67), ('base', 11.5, .77), ('alto', 17, .88)):

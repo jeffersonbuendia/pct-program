@@ -1,0 +1,37 @@
+especificidad,escenario_mortalidad,estrategia,costo_por_1000,muertes_tardio_por_1000,falsos_negativos_por_1000,en_frontera
+combinadas (MS2),"MS2 original (mort 7,08%, bdd 0)",Step-by-Step,1971198097.801629,0.029808038999999953,2.0749999999999993,False
+combinadas (MS2),"MS2 original (mort 7,08%, bdd 0)",PECARN,1998948724.8218985,0.01975231500000002,1.3750000000000013,True
+combinadas (MS2),"MS2 original (mort 7,08%, bdd 0)",AAP+PCT,1873107828.007228,0.034117635000000035,2.3749999999999996,True
+combinadas (MS2),"MS2 original (mort 7,08%, bdd 0)",AAP+PCR,2066376818.9056334,0.013647054000000047,0.9500000000000008,True
+combinadas (MS2),"MS2 original (mort 7,08%, bdd 0)",Rochester,1974256786.4070854,0.06608047200000006,4.600000000000001,False
+combinadas (MS2),"MS2 original (mort 7,08%, bdd 0)",Tratar a todos,3038979150.7545705,0.0,0.0,True
+combinadas (MS2),"recalibrada BIA (mort 4%, bdd 0)",Step-by-Step,1972023402.4268851,0.01684069999999996,2.0749999999999993,False
+combinadas (MS2),"recalibrada BIA (mort 4%, bdd 0)",PECARN,1999718524.5724375,0.011159500000000017,1.3750000000000013,True
+combinadas (MS2),"recalibrada BIA (mort 4%, bdd 0)",AAP+PCT,1873956920.4359343,0.0192755,2.3749999999999996,True
+combinadas (MS2),"recalibrada BIA (mort 4%, bdd 0)",AAP+PCR,2067112919.2679517,0.0077102,0.9500000000000008,True
+combinadas (MS2),"recalibrada BIA (mort 4%, bdd 0)",Rochester,1975282305.0447137,0.03733360000000002,4.600000000000001,False
+combinadas (MS2),"recalibrada BIA (mort 4%, bdd 0)",Tratar a todos,3039639923.07263,0.0,0.0,True
+REVISE II 29-60 d,"MS2 original (mort 7,08%, bdd 0)",Step-by-Step,1971198097.801629,0.029808038999999953,2.0749999999999993,False
+REVISE II 29-60 d,"MS2 original (mort 7,08%, bdd 0)",PECARN,1998948724.8218985,0.01975231500000002,1.3750000000000013,True
+REVISE II 29-60 d,"MS2 original (mort 7,08%, bdd 0)",AAP+PCT,1674309150.1487677,0.027362514285714234,1.9047619047619038,True
+REVISE II 29-60 d,"MS2 original (mort 7,08%, bdd 0)",AAP+PCR,2232388357.2051725,0.01521749999999994,1.0593220338983051,True
+REVISE II 29-60 d,"MS2 original (mort 7,08%, bdd 0)",Rochester,1974256786.4070854,0.06608047200000006,4.600000000000001,False
+REVISE II 29-60 d,"MS2 original (mort 7,08%, bdd 0)",Tratar a todos,3038979150.7545705,0.0,0.0,True
+REVISE II 29-60 d,"recalibrada BIA (mort 4%, bdd 0)",Step-by-Step,1972023402.4268851,0.01684069999999996,2.0749999999999993,False
+REVISE II 29-60 d,"recalibrada BIA (mort 4%, bdd 0)",PECARN,1999718524.5724375,0.011159500000000017,1.3750000000000013,True
+REVISE II 29-60 d,"recalibrada BIA (mort 4%, bdd 0)",AAP+PCT,1675120956.1395266,0.015459047619047595,1.9047619047619038,True
+REVISE II 29-60 d,"recalibrada BIA (mort 4%, bdd 0)",AAP+PCR,2233133126.004341,0.00859745762711861,1.0593220338983051,True
+REVISE II 29-60 d,"recalibrada BIA (mort 4%, bdd 0)",Rochester,1975282305.0447137,0.03733360000000002,4.600000000000001,False
+REVISE II 29-60 d,"recalibrada BIA (mort 4%, bdd 0)",Tratar a todos,3039639923.07263,0.0,0.0,True
+cohortes individuales (Velasco / Montreal),"MS2 original (mort 7,08%, bdd 0)",Step-by-Step,1971198097.801629,0.029808038999999953,2.0749999999999993,False
+cohortes individuales (Velasco / Montreal),"MS2 original (mort 7,08%, bdd 0)",PECARN,1998948724.8218985,0.01975231500000002,1.3750000000000013,False
+cohortes individuales (Velasco / Montreal),"MS2 original (mort 7,08%, bdd 0)",AAP+PCT,2079483657.3566668,0.04410405263157896,3.0701754385964923,False
+cohortes individuales (Velasco / Montreal),"MS2 original (mort 7,08%, bdd 0)",AAP+PCR,1891309335.762449,0.004604269230769176,0.3205128205128194,True
+cohortes individuales (Velasco / Montreal),"MS2 original (mort 7,08%, bdd 0)",Rochester,1974256786.4070854,0.06608047200000006,4.600000000000001,False
+cohortes individuales (Velasco / Montreal),"MS2 original (mort 7,08%, bdd 0)",Tratar a todos,3038979150.7545705,0.0,0.0,True
+cohortes individuales (Velasco / Montreal),"recalibrada BIA (mort 4%, bdd 0)",Step-by-Step,1972023402.4268851,0.01684069999999996,2.0749999999999993,False
+cohortes individuales (Velasco / Montreal),"recalibrada BIA (mort 4%, bdd 0)",PECARN,1999718524.5724375,0.011159500000000017,1.3750000000000013,False
+cohortes individuales (Velasco / Montreal),"recalibrada BIA (mort 4%, bdd 0)",AAP+PCT,2080387872.1076956,0.024917543859649116,3.0701754385964923,False
+cohortes individuales (Velasco / Montreal),"recalibrada BIA (mort 4%, bdd 0)",AAP+PCR,1891995522.4004338,0.0026012820512820445,0.3205128205128194,True
+cohortes individuales (Velasco / Montreal),"recalibrada BIA (mort 4%, bdd 0)",Rochester,1975282305.0447137,0.03733360000000002,4.600000000000001,False
+cohortes individuales (Velasco / Montreal),"recalibrada BIA (mort 4%, bdd 0)",Tratar a todos,3039639923.07263,0.0,0.0,True

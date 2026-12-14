@@ -1,0 +1,67 @@
+"""Verificacion INDEPENDIENTE (R m4): recalcula 5 celdas de bia_escenarios.csv sin importar el modelo (tarifas SOAT 2026,
+arbol, tabla de vida Gompertz-Makeham y secuelas con supervivencia reimplementados aqui). Tolerancia 1e-6 relativa."""
+import os, sys, numpy as np, pandas as pd
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import ms4_alias
+from scipy.optimize import brentq
+sc = ms4_alias.read_old(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'outputs', 'bia', 'bia_escenarios.csv'))
+ed, val, daily, ic, ward, icu, lp, bc, cbc, crp, ua, us, eeg, abr, fu, th, ped, aud, imp = 90100, 67700, 91600, 87400, 383500, 2269200, 292800, 108300, 37900, 77000, 124100, 185300, 110800, 277400, 79100, 35100, 79100, 55200, 57800
+vial, prev, pm, mt, sqt, RRd = 15000, 0.025, 0.2029, 0.0708, 0.11, 2.0
+md, sqd = min(mt * RRd, .9), min(sqt * RRd, .9)
+def qx():
+    def f(c):
+        q = np.array([0.012] + [1 - np.exp(-(0.0005 + c * np.exp(0.085 * x))) for x in range(1, 100)]); l = np.cumprod(np.r_[1, 1 - q[:-1]]); return (l * (1 - q / 2)).sum() - 76.6, q
+    return f(brentq(lambda c: f(c)[0], 1e-7, 1e-2))[1]
+Q = qx()
+deaf = 96 * th + abr + 2 * aud + 2 * imp + 2 * ic; mild = 144 * th + 3 * ic + 4 * ped; sev = 288 * th + 6 * ic + 6 * ped + eeg + 5 * (ward + daily) + val
+def seq_year(t):   # costo medico anual esperado por lactante con secuela en el anio t, con supervivencia a mitad de ciclo
+    return sum(c / 3 * (np.prod(1 - Q[:t]) + np.prod(1 - Q[:t + 1])) / 2 for c in (deaf, mild, sev))
+c_fp = val + lp + 4 * (ward + daily) + 12 * vial + cbc + crp
+c_b = val + lp + 7 * (ward + daily) + 21 * vial + bc + 2 * (cbc + crp) + ic
+c_m = 20 * ward + icu + 21 * daily + ed + val + 3 * ic + 2 * lp + 3 * bc + 4 * cbc + 4 * crp + ua + 2 * us + eeg + abr + 63 * vial
+ret = ed + cbc + crp + bc + ua
+def strat(tests, se, sp):
+    tp, fn, fp, tn = prev * se, prev * (1 - se), (1 - prev) * (1 - sp), (1 - prev) * sp
+    c = ed + sum(tests) + fp * c_fp + tn * fu + tp * ((1 - pm) * c_b + pm * c_m) + fn * (fu + ret + (1 - pm) * (c_b + 2 * (ward + daily)) + pm * (c_m + 2 * (ward + daily)))
+    w = tp * pm * (1 - mt) * sqt + fn * pm * (1 - md) * sqd
+    return dict(c=c, w=w, miss=fn * 1000, hosp=(tp + fp) * 1000)
+def S(spec):
+    p = {'comb': ((0.905, 0.552), (0.962, 0.4355)), 'rev': ((97 / 105, 4225 / 6665), (113 / 118, 872 / 2377)), 'ind': ((50 / 57, 704 / 1507), (77 / 78, 989 / 1949))}[spec]
+    return dict(PCT=strat([cbc, ua, bc, 162000], *p[0]), PCR=strat([cbc, ua, bc, crp], *p[1]), TA=strat([cbc, ua, bc], 1.0, 0.0))
+def cum_H(spec, f, H, ad=(.2, .4, .5, .55, .6)):
+    s = S(spec); cur = lambda k: f * s['TA'][k] + (1 - f) * s['PCR'][k]
+    cost = miss = hosp = 0.0
+    for t in range(H):
+        a = ad[t]; dc = a * (s['PCT']['c'] - cur('c')); dw = a * (s['PCT']['w'] - cur('w'))
+        cost += 1000 * (dc + sum(dw * seq_year(j) for j in range(H - t)))     # secuelas t..H-1
+        miss += a * (s['PCT']['miss'] - cur('miss')); hosp += a * (s['PCT']['hosp'] - cur('hosp'))
+    return cost, miss, hosp
+def f_of(spec, h): hr = S(spec)['PCR']['hosp']; return (h - hr) / (1000 - hr)   # f recalculado con las especificidades del juego (B1)
+LA = 'Actual->PCT (residual PCR, ILUSTRATIVO)'
+cells = [('comb', 0.0, 3, 'PCR->PCT', 'residual puro (h = h_R)'), ('comb', f_of('comb', 850), 5, LA, 'h=850 (ilustrativo)'), ('rev', f_of('rev', 700), 3, LA, 'h=700 (ilustrativo)'),
+         ('ind', f_of('ind', 700), 3, LA, 'h=700 (ilustrativo)'), ('ind', 0.0, 5, 'PCR->PCT', 'residual puro (h = h_R)')]
+nm = {'comb': 'combinadas (MS2)', 'rev': 'REVISE II 29-60 d', 'ind': 'cohortes individuales (Velasco / Montreal)'}
+ok = True
+for spec, f, H, lab, cal in cells:
+    c, m, h = cum_H(spec, f, H); r = sc[(sc.especificidad == nm[spec]) & (sc.comparador == lab) & (sc.calibracion == cal) & (sc.horizonte.astype(str) == str(H)) & (sc.adopcion == 'media')].iloc[0]
+    good = all(abs(a - b) <= 1e-6 * max(1, abs(b)) for a, b in ((c, r.dcost_cop), (m, r.dmissed), (h, r.dhosp))); ok &= good
+    print(f"[{'OK' if good else 'FALLA'}] {nm[spec][:12]} {lab[:22]} {cal[:20]} H{H}: costo {c:,.1f} vs {r.dcost_cop:,.1f}; falsos negativos {m:.4f} vs {r.dmissed:.4f}; hospitalizaciones {h:.3f} vs {r.dhosp:.3f}")
+# Base Rochester (motor generalizado): celdas independientes de Rochester - alternativa, adopcion plena, anio indice
+OUTD = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'outputs', 'bia')
+RBt = pd.read_csv(os.path.join(OUTD, 'bia_Rochester_menos_alternativa.csv')); RBt = RBt[(RBt.especificidad == 'combinadas (MS2)') & RBt.escenario_mortalidad.str.startswith('MS2') & RBt.escenario.str.startswith('adopcion plena')].set_index('alternativa')
+s0 = S('comb'); s0['RO'] = strat([cbc, ua, bc], .816, .445)
+for alt, nmk in (('AAP+PCT', 'PCT'), ('AAP+PCR', 'PCR'), ('Tratar a todos', 'TA')):
+    a_, r_ = s0[nmk], s0['RO']; dc = a_['c'] - r_['c']; dw = a_['w'] - r_['w']
+    c_ = -1000 * (dc + dw * seq_year(0)); m_ = r_['miss'] - a_['miss']; h_ = r_['hosp'] - a_['hosp']; row = RBt.loc[alt]
+    good = abs(c_ - row.costo_cop_Rochester_menos_alternativa) <= 1e-6 * abs(c_) and abs(m_ - row.falsos_negativos_Rochester_menos_alternativa) <= 1e-6 and abs(h_ - row.hospitalizaciones_Rochester_menos_alternativa) <= 1e-6; ok &= good
+    print(f"[{'OK' if good else 'FALLA'}] Rochester - {alt} plena: costo {c_/1e6:,.2f} M vs {row.costo_cop_Rochester_menos_alternativa/1e6:,.2f} M; falsos negativos {m_:.4f} vs {row.falsos_negativos_Rochester_menos_alternativa:.4f}; hospitalizaciones {h_:.3f} vs {row.hospitalizaciones_Rochester_menos_alternativa:.3f}")
+ID = pd.read_csv(os.path.join(OUTD, 'bia_prueba_identidad.csv')); mx = ID.filter(like='error_abs').max().max(); good = mx < 1e-6; ok &= good
+print(f"[{'OK' if good else 'FALLA'}] identidad Rochester - alt = -(alt - Rochester) con el motor generalizado ({len(ID)} casos): error maximo {mx:.2e}")
+# poblacion y total nacional (SUPUESTO): N = 453901 x tasa/1000 x proporcion, sin otro factor de termino
+nat = ms4_alias.read_old(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'outputs', 'bia', 'bia_nacional_rango_SUPUESTO.csv'))
+for k, rate, pr in (('bajo', 6, .67), ('base', 11.5, .77), ('alto', 17, .88)):
+    N = 453901 * rate / 1000 * pr; c, m, h = cum_H('comb', 0.0, 3)
+    r = nat[(nat.comparador == 'PCR->PCT') & (nat.horizonte == 3)].iloc[0]
+    good = abs(c * N / 1000 / 1e6 - r[f'dcost_{k}_cop_millones']) < 1e-6 and abs(m * N / 1000 - r[f'dmissed_{k}']) < 1e-6; ok &= good
+    print(f"[{'OK' if good else 'FALLA'}] nacional {k}: N={N:,.0f}; PCR->PCT H3 {c*N/1000/1e6:,.1f} millones COP vs {r[f'dcost_{k}_cop_millones']:,.1f}; falsos negativos {m*N/1000:.2f} vs {r[f'dmissed_{k}']:.2f}")
+print('VERIFICACION:', 'OK' if ok else 'FALLA')

@@ -8,9 +8,9 @@ import pandas as pd
 RULES = [('dmissed', 'd_falsos_negativos'), ('dibi', 'd_falsos_negativos'), ('IBI_perdidas', 'falsos_negativos'), ('missed', 'falsos_negativos'), ('muertes_por_1000', 'muertes_tardio_por_1000'),
          ('P_menos_muertes', 'P_menos_muertes_tardio'), ('IC_muertes', 'IC_muertes_tardio'), ('cop_ahorrado_por_IBI_adicional', 'cop_ahorrado_por_falso_negativo_adicional'),
          ('muerte_adicional', 'muerte_tardio_adicional'), ('muerte_evitada', 'muerte_tardio_evitada'), ('davp', 'd_AVP_tardio'), ('c5_muertes_nacionales', 'c5_muertes_tardio_nacionales'),
-         ('reduce_IBI_y_muertes', 'reduce_falsos_negativos_y_muertes_tardio'), ('dhosp', 'd_hospitalizaciones'), ('dingresos', 'd_hospitalizaciones'), ('ingreso_evitado', 'hospitalizacion_evitada'), ('ingresos', 'hospitalizaciones'), ('cop_ahorrado_por', 'cop_menos_gasto_por')]
+         ('reduce_IBI_y_muertes', 'reduce_falsos_negativos_y_muertes_tardio'), ('dhosp', 'd_hospitalizaciones'), ('dingresos', 'd_hospitalizaciones'), ('ingreso_evitado', 'hospitalizacion_evitada'), ('ingresos', 'hospitalizaciones'), ('cop_ahorrado_por', 'cop_menos_gasto_por'), ('muertes_tardio_escenario_nuevo', 'muertes_tardio_escenario_con_PCT'), ('muertes_tardio_escenario_actual', 'muertes_tardio_escenario_referencia')]
 TXT = [('mas IBI y mas muertes', 'mas falsos negativos y mas muertes por tratamiento tardio'), ('muertes esperadas', 'muertes por tratamiento tardio esperadas'), ('Muertes esperadas', 'Muertes por tratamiento tardio esperadas'),
-       ('dMuertes', 'dMuertes_tardio'), ('IBI perdidas', 'falsos negativos'), ('ingresos', 'hospitalizaciones'), ('menos muertes', 'menos muertes por tratamiento tardio'), ('mas muertes', 'mas muertes por tratamiento tardio')]
+       ('dMuertes', 'dMuertes_tardio'), ('IBI perdidas', 'falsos negativos'), ('ingresos', 'hospitalizaciones'), ('menos muertes', 'menos muertes por tratamiento tardio'), ('mas muertes', 'mas muertes por tratamiento tardio'), ('AAP con ', 'AAP+')]
 def new_col(c, fname):
     if 'ddeaths' in c: c = c.replace('ddeaths', 'd_muertes_tardio')
     for a, b in RULES: c = c.replace(a, b)
@@ -46,7 +46,7 @@ def install(OUT):
             return orig(d, path_or_buf, *a, **k)
         return orig(self, path_or_buf, *a, **k)
     pd.DataFrame.to_csv = to_csv
-INV = [('cop_menos_gasto_por', 'cop_ahorrado_por'), (r'(?<![A-Za-z])d_muertes_tardio', 'ddeaths'), ('d_hospitalizaciones_total', 'dhosp_total'), ('d_hospitalizaciones', 'dhosp'), ('cop_ahorrado_por_hospitalizacion_evitada', 'cop_ahorrado_por_ingreso_evitado'), ('d_falsos_negativos', 'dmissed'), ('falsos_negativos_por_1000', 'IBI_perdidas_por_1000'), ('muertes_tardio_por_1000', 'muertes_por_1000'),
+INV = [('muertes_tardio_escenario_con_PCT', 'muertes_tardio_escenario_nuevo'), ('muertes_tardio_escenario_referencia', 'muertes_tardio_escenario_actual'), ('cop_menos_gasto_por', 'cop_ahorrado_por'), (r'(?<![A-Za-z])d_muertes_tardio', 'ddeaths'), ('d_hospitalizaciones_total', 'dhosp_total'), ('d_hospitalizaciones', 'dhosp'), ('cop_ahorrado_por_hospitalizacion_evitada', 'cop_ahorrado_por_ingreso_evitado'), ('d_falsos_negativos', 'dmissed'), ('falsos_negativos_por_1000', 'IBI_perdidas_por_1000'), ('muertes_tardio_por_1000', 'muertes_por_1000'),
        ('P_menos_muertes_tardio', 'P_menos_muertes'), ('IC_muertes_tardio', 'IC_muertes'), ('cop_ahorrado_por_falso_negativo_adicional', 'cop_ahorrado_por_IBI_adicional'),
        ('muerte_tardio_adicional', 'muerte_adicional'), ('muerte_tardio_evitada', 'muerte_evitada'), ('d_AVP_tardio', 'davp')]
 def read_old(path, **k):

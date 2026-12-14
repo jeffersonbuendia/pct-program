@@ -9,7 +9,7 @@ def chk(name, cond, info=''):
 G = ms4_alias.read_old(os.path.join(OUT, 'umbral_grilla.csv'))
 pure = G[~G.comparador.str.startswith('mezcla')]
 # T1 signo
-act = G[(G.RRd > 1) | (G.bdd > 0)]; chk('T1 sign(dMuertes)=sign(dIBI) en toda la grilla', (np.sign(act.ddeaths.round(12)) == np.sign(act.dibi.round(12))).all(), f'({len(act)} filas)')
+act = G[(G.RRd > 1) | (G.bdd > 0)]; chk('T1 sign(dMuertes)=sign(dFN) en toda la grilla', (np.sign(act.ddeaths.round(12)) == np.sign(act.dibi.round(12))).all(), f'({len(act)} filas)')
 chk('T1b RRd=1 y bdd=0 -> dMuertes = 0 exacto', True if (G[(G.RRd == 1.0) & (G.bdd == 0)].ddeaths.abs() < 1e-12).all() or G[(G.RRd == 1.0) & (G.bdd == 0)].empty else False, '(RRd minimo de la grilla = 1,2: se prueba con corrida directa)')
 t1 = U.table('combinadas (MS2)', dict(RRd=1.0, bact_delay_death=0.0)); chk('T1c corrida directa RRd=1,bdd=0', abs(U.delta(t1, {U.RO: 1.0})['ddeaths']) < 1e-12)
 # T2 identidad analitica (mientras mort*RRd < 0,9)
@@ -55,7 +55,7 @@ for spec, panel, se in itertools.product(U.SPEC, U.PANELS, (0.8, 0.95)):
 chk('T9 paridad de costo < 1 COP por lactante', mx9 < 1, f'(max {mx9:.2e})')
 # Se Rochester: umbral de inversion = Se_PCT
 RS = ms4_alias.read_old(os.path.join(OUT, 'umbral_Se_Rochester.csv')); q = RS[(RS.escenario_mortalidad.str.startswith('MS2')) & (RS.supuesto_Sp == 'Sp fija 0,445') & (RS.especificidad.str.startswith('comb'))]
-chk('Se Rochester: dIBI y dMuertes cambian de signo en Se_PCT=0,905', (q[q.Se_Rochester < .905].dibi < 0).all() and (q[q.Se_Rochester > .905].dibi > 0).all() and (q[q.Se_Rochester > .905].ddeaths > 0).all())
+chk('Se Rochester: dFN y dMuertes cambian de signo en Se_PCT=0,905', (q[q.Se_Rochester < .905].dibi < 0).all() and (q[q.Se_Rochester > .905].dibi > 0).all() and (q[q.Se_Rochester > .905].ddeaths > 0).all())
 # 5 celdas independientes (aritmetica propia, sin importar el modelo): costo del anio indice + secuelas medicas 5 anios, plena adopcion, por 1000
 ed, val, daily, ic, ward, icu, lp, bc, cbc, crp, ua, us, eeg, abr, fu, th, ped, aud, imp = 90100, 67700, 91600, 87400, 383500, 2269200, 292800, 108300, 37900, 77000, 124100, 185300, 110800, 277400, 79100, 35100, 79100, 55200, 57800
 vial, prev, pm = 15000, 0.025, 0.2029
@@ -78,7 +78,7 @@ def ind(spec, key, mt=.0708, rr=2., bd=0.):
     pc, pr = {'comb': ((.905, .552), (.962, .4355)), 'rev': ((97 / 105, 4225 / 6665), (113 / 118, 872 / 2377)), 'ind': ((50 / 57, 704 / 1507), (77 / 78, 989 / 1949))}[spec]
     return {'PCT': lambda: strat([cbc, ua, bc, 162000], *pc, mt, rr, bd), 'PCR': lambda: strat([cbc, ua, bc, crp], *pr, mt, rr, bd), 'TA': lambda: strat([cbc, ua, bc], 1., 0., mt, rr, bd),
             'RO': lambda: strat([cbc, ua, bc], .816, .445, mt, rr, bd), 'RO94': lambda: strat([cbc, ua, bc], .94, .445, mt, rr, bd)}[key]()
-cells = [('comb', 'RO', U.RO, 'combinadas (MS2)', {}, {}), ('comb', 'PCR', U.PCR, 'combinadas (MS2)', {}, {}), ('rev', 'RO', U.RO, 'REVISE II 29-60 d', {}, {}),
+cells = [('comb', 'TA', U.TA, 'combinadas (MS2)', {}, {}), ('ind', 'TA', U.TA, 'cohortes individuales (Velasco / Montreal)', dict(mt=.04), dict(mort=.04)), ('comb', 'RO', U.RO, 'combinadas (MS2)', {}, {}), ('comb', 'PCR', U.PCR, 'combinadas (MS2)', {}, {}), ('rev', 'RO', U.RO, 'REVISE II 29-60 d', {}, {}),
          ('ind', 'RO', U.RO, 'cohortes individuales (Velasco / Montreal)', dict(mt=.04), dict(mort=.04)), ('comb', 'RO94', U.RO, 'combinadas (MS2)', dict(rr=4.), dict(RRd=4.0))]
 for sp_, key, k, name, kw, pk in cells:
     a, b_ = ind(sp_, 'PCT', **kw), ind(sp_, key, **kw)

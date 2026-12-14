@@ -175,7 +175,7 @@ def main(ctx):
         ax.axvspan(0.722, 0.884, color='#dddddd', alpha=.5, lw=0)
     axs[0].legend(fontsize=9, loc='lower left')
     import textwrap
-    fig.suptitle('\n'.join(textwrap.wrap('Se de Rochester frente a AAP+PCT (lineas punteadas = Se de AAP+PCT de cada juego). A la derecha de la linea la conclusion se INVIERTE (AAP+PCT tiene mas falsos negativos y mas muertes por tratamiento tardio). Banda gris = IC 95% de 0,816 (cohorte unica Gomez 2016). Adopcion plena, RRd 2, letalidad 7,08%.', 150)), x=.01, ha='left', fontsize=12)
+    fig.suptitle('\n'.join(textwrap.wrap('ANALISIS SECUNDARIO POR PARES (Rochester - AAP+PCT). Se de Rochester frente a AAP+PCT (lineas punteadas = Se de AAP+PCT de cada juego). A la derecha de la linea la conclusion se INVIERTE (AAP+PCT tiene mas falsos negativos y mas muertes por tratamiento tardio). Banda gris = IC 95% de 0,816 (cohorte unica Gomez 2016). Adopcion plena, RRd 2, letalidad 7,08%.', 150)), x=.01, ha='left', fontsize=12)
     fig.tight_layout(rect=(0, 0, 1, .93)); fig.savefig(os.path.join(OUT, 'fig_Se_Rochester.png'), dpi=120); plt.close(fig)
     # --- (3) PSA: original (bdd ~ U(0;0,10), mort 7,08%) y recalibrado BIA (mort triangular 2,8-4-8%, bdd ~ Beta media 0,5%, p97,5 ~2%) ---
     draws, DRAWTABS, ci = ctx['draws'], ctx['DRAWTABS'], ctx['ci']
@@ -225,7 +225,7 @@ def main(ctx):
                 c5 = abs(d['ddeaths']) / 1000 * nat_mid * 3 < 0.5                 # 5. |dMuertes| nacional (3 anios, N base, adopcion plena) < 0,5
                 NC.append(dict(especificidad=spec, escenario_mortalidad=mn, comparador=nm, **{k: d[k] for k in ('dcost', 'dibi', 'muertes_tardio_PCT', 'muertes_tardio_comparador', 'ddeaths', 'davp_0', 'cuadrante')}, P_ambas=ps.P_ambas if comb else np.nan, IC95_ddeaths_p2_5=ps.ddeaths_p2_5 if comb else np.nan, IC95_ddeaths_p97_5=ps.ddeaths_p97_5 if comb else np.nan, nota_PSA='' if comb else 'PSA solo con especificidades combinadas: NA',
                                c1_h_desconocido_cruza_hstar=c1, c2_cohortes_PCT_no_domina_Rochester=c2, c3_RRd1_bdd0=c3, c4_Pambas_menor_0_8_o_IC_cruza_0=c4, c5_muertes_nacionales_menor_0_5=c5, puede_concluir=not (c1 or c2 or c3 or c4 or c5)))
-    pd.DataFrame(FR).to_csv(os.path.join(OUT, 'umbral_frontera_costo_muertes.csv'), index=False); NC = pd.DataFrame(NC); NC.to_csv(os.path.join(OUT, 'umbral_no_concluir.csv'), index=False)
+    pd.DataFrame(FR).assign(estrategia=lambda d: d.estrategia.str.replace('AAP con ', 'AAP+')).to_csv(os.path.join(OUT, 'umbral_frontera_costo_muertes.csv'), index=False); NC = pd.DataFrame(NC); NC.to_csv(os.path.join(OUT, 'umbral_no_concluir.csv'), index=False)
     # --- nacional (SUPUESTO): N bajo/base/alto x delta por 1000; adopcion plena (anio indice) y media (acumulado 3 y 5 anios) ---
     bia, tab_np, ADOPT = ctx['bia'], ctx['BASE_FOR'], ctx['ADOPT']; NAT = []
     for spec in SPEC:
