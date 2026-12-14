@@ -1,0 +1,6 @@
+﻿Alternative,"Cost avoided per additional false negative, COP million [95% PSA interval]","Cost avoided per additional expected death, median, COP million [95% PSA interval]","Additional expected deaths per COP 1,000 million avoided, median [95% PSA interval]","Cost avoided per additional life-year lost (0% discount), median, COP million [95% PSA interval]"
+Rochester,231.9 [96.2; 538.7],"4,494.7 [1,413.8; 25,871.6]",0.222 [0.038; 0.707],58.7 [18.5; 337.7]
+Step-by-Step,"515.0 [166.5; 1,584.8]","10,271.1 [2,507.2; 66,251.8]",0.097 [0.015; 0.399],134.1 [32.7; 864.9]
+PECARN,"756.8 [235.7; 3,541.5]","16,235.8 [3,745.8; 129,016.4]",0.062 [0.008; 0.267],"212.0 [48.9; 1,684.3]"
+AAP+CRP,"1,024.2 [361.9; 3,587.5]","21,194.7 [5,296.8; 141,140.8]",0.047 [0.007; 0.189],"276.7 [69.1; 1,842.6]"
+AAP+PCT,"491.3 [196.3; 1,254.4]","9,414.6 [2,799.8; 57,861.4]",0.106 [0.017; 0.357],122.9 [36.6; 755.4]

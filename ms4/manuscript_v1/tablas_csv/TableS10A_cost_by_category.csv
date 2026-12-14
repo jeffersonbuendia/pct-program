@@ -1,0 +1,8 @@
+﻿Strategy,Initial visit and screening tests (COP million),Hospital bed-days (COP million),Antibiotics (COP million),Lumbar punctures (COP million),"Other diagnostics, consultations and follow-up (COP million)",Medical sequelae (first 5 years) (COP million),Total (COP million),Share of bed-days
+Treat-all,360.4,"1,979.3",186.6,294.3,198.5,19.9,"3,039.0",65%
+Rochester,360.4,"1,159.2",108.5,167.2,155.9,23.0,"1,974.3",59%
+Step-by-Step,599.4,975.2,91.3,139.3,144.7,21.3,"1,971.2",49%
+PECARN,522.4,"1,056.1",99.0,151.8,148.8,20.9,"1,998.9",53%
+AAP+CRP,437.4,"1,173.3",110.1,170.0,155.0,20.6,"2,066.4",57%
+AAP+PCT,522.4,958.8,89.7,136.7,144.0,21.5,"1,873.1",51%
+Treat-all minus AAP+PCT,−162.0,"1,020.5",96.9,157.6,54.5,−1.6,"1,165.9",—

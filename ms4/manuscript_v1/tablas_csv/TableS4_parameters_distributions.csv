@@ -1,0 +1,17 @@
+﻿Parameter,Base value,Distribution in the probabilistic analysis,Source or status
+"IBI prevalence, 29-60 days",0.025,"Beta(27, 1055)","Velasco (35): 27 of 1,082 infants aged 29-60 days, through the cost-utility analysis (22); one-way range 0.015-0.040 (range of the cost-utility analysis)"
+Proportion of IBI with meningitis,0.2029,"Beta(71, 279)",Pruitt (3)
+Case fatality of promptly treated meningitis,0.0708,"Beta(8, 105)","Ouchenir (4), 8 of 113 (the percentage is calculated, not printed in the article)"
+"Case fatality, recalibrated scenario (this analysis only)",0.04,"Triangular(0.028, 0.04, 0.08)",Assumption of this analysis
+Major sequelae after meningitis,0.11,"Beta(34.3, 272.3)","Edmond (43), through the cost-utility analysis (22)"
+Relative risk of death and sequelae with delayed treatment,2.0,"Log-normal, median 2.0, 95% range 1-4","Assumption of the cost-utility analysis (22); adult cohorts (44,45) are indirect context only"
+"Probability of death, bacteremia treated with delay (bdd)",0 (deterministic),"Uniform(0, 0.10) in the PSA, mean 0.05","Assumption without a source (22). Recalibrated: Beta(0.82, 163.5), mean 0.005 (this analysis only)"
+"Sensitivity and specificity, by strategy",Table 1,"Beta(Se x n_pos, (1 - Se) x n_pos) and Beta(Sp x n_neg, (1 - Sp) x n_neg), with the pooled counts of Table 1 as n",Pooled cohorts (Table 1); the counts ignore heterogeneity between studies
+PCT price (COP),"162,000","Uniform, +/-40%",Market price in two laboratories (22)
+"Length of stay, false-positive admission (days)",4,"Gamma, mean 4, CV 0.375",Cost-utility analysis (22)
+"Length of stay, bacteremia (days)",7,"Uniform(6.5, 10)",Cost-utility analysis (22)
+"Length of stay, meningitis (days); intensive care days",21; 1,"Uniform(14, 28); Uniform(0, 10), capped at the stay",Oliveira (42) and the cost-utility analysis (22)
+Multiplier of the annual cost of sequelae,1.0,"Uniform(0.75, 1.25)",Cost-utility analysis (22)
+Ward bed tariff (COP per day),"383,500",Fixed in the PSA; +/-25% in the one-way analysis,Range specific to this analysis
+Utilities and willingness-to-pay threshold,Not used,Not applicable,The cost-utility outcomes (QALYs) are not part of the budget impact analysis
+Life expectancy at entry (years),76.6,Fixed (undiscounted); 29.5 at 3% and 19.5 at 5% discounting,"Life table of the cost-utility analysis (22), calibrated to the 2025 life expectancy [AUTHOR TO COMPLETE: DANE citation]"

@@ -1,0 +1,29 @@
+﻿Item,Topic,Location in manuscript,Comment
+1,Title,Title page; Abstract,Title identifies a budget impact analysis and the AAP+PCT pathway; the comparator (treat-all) is named in the Abstract and Methods
+2,Abstract,Abstract,Structured abstract
+3,Background and objectives,Introduction,
+4,Health economic analysis plan,Methods: Design and reporting,Protocol dated 13 December 2026 [AUTHOR TO COMPLETE: protocol availability]
+5,Study population,Methods: Population,
+6,Setting and location,"Methods: Perspective, setting, horizon and currency","Colombia, SGSSS"
+7,Comparators,"Methods: Strategies, comparator and adoption",Treat-all as upper-bound comparator
+8,Perspective,"Methods: Perspective, setting, horizon and currency",Third-party payer
+9,Time horizon,"Methods: Perspective, setting, horizon and currency","1, 3 and 5 years"
+10,Discount rate,"Methods: Perspective, setting, horizon and currency",No discounting (convention to be confirmed against the ISPOR report)
+11,Selection of outcomes,Methods: Outcomes,"Cost, false negatives, hospitalizations, expected deaths"
+12,Measurement of outcomes,Methods: Design and reporting; Outcomes,Model-based; no primary data
+13,Valuation of outcomes,Not applicable,No preference-based valuation in a budget impact analysis; life-years lost reported as exploratory
+14,Measurement and valuation of resources and costs,Methods: Costs and model inputs; Table S3; Table S4,"Unit costs (SOAT 2026), episode costs and distributions are reported; SOAT codes [AUTHOR TO COMPLETE]"
+15,"Currency, price date and conversion",Methods: Costs and model inputs; Table 1,"COP 2026; COP 3,468.37 per USD"
+16,Rationale and description of model,Methods: Model structure; Figure S1,Cohort calculator on the decision tree and Markov model of the cost-utility analysis (22); diagram in Figure S1
+17,Analytics and assumptions,Methods: Costs and model inputs; Discussion; Table S4,Assumptions listed with their distributions; overtreatment harm omitted; bdd and relative risk of delay are assumptions; population assumed
+18,Characterizing heterogeneity,Not assessed,"Heterogeneity between subgroups was not assessed; accuracy sets and adoption scenarios address uncertainty, not heterogeneity"
+19,Characterizing distributional effects,Not assessed,Stated as a limitation
+20,Characterizing uncertainty,Methods: Uncertainty and scenarios,"PSA 3,000 draws, one-way, scenarios"
+21,Approach to engagement with patients and others affected,Not applicable,Model-based study without participants
+22,Study parameters,Table 1; Table S3; Table S4; Table S5; Table S7,"Unit costs, distributions, accuracy inputs and one-way ranges"
+23,Summary of main results,"Results: Main result; Table 2, Figure 1",
+24,Effect of uncertainty,"Results: Main result; What drives the cost reduction; Table 2, Table 3, Figure 3, Table S7",
+25,Effect of engagement on findings,Not applicable,
+26,"Study findings, limitations, generalizability and current knowledge",Discussion,
+27,Source of funding,Declarations,No funding
+28,Conflicts of interest,Declarations,[AUTHOR TO CONFIRM]
