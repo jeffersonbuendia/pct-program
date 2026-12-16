@@ -1,0 +1,13 @@
+panel,alt,valor,p2_5,p97_5
+"Gasto menor, millones COP (negativo = gasta más)",AAP+PCT,110.18283490752792,-54.48322798760283,343.65331424402643
+"Gasto menor, millones COP (negativo = gasta más)",AAP+PCR,-103.10539330478476,-180.31285933435709,-40.66686830457139
+"Gasto menor, millones COP (negativo = gasta más)",PECARN,-28.728002973918915,-147.12079881555564,134.89100506917842
+"Gasto menor, millones COP (negativo = gasta más)",Step-by-Step,2.137782718094826,-157.38342740840895,229.13043260868452
+Hospitalizaciones evitadas (negativo = más),AAP+PCT,112.30999999999996,86.42850315660573,137.53812869753972
+Hospitalizaciones evitadas (negativo = más),AAP+PCR,-14.203750000000356,-40.606336069200005,10.881767135432678
+Hospitalizaciones evitadas (negativo = más),PECARN,54.36749999999984,24.96934433270649,83.44288047388841
+Hospitalizaciones evitadas (negativo = más),Step-by-Step,102.32749999999989,72.10940233493588,133.04013998468542
+Falsos negativos evitados (menos que Rochester),AAP+PCT,2.4475000000000016,0.0899636346096697,5.613850761695599
+Falsos negativos evitados (menos que Rochester),AAP+PCR,4.015000000000001,1.7209242697183038,7.280189521657257
+Falsos negativos evitados (menos que Rochester),PECARN,3.5474999999999994,0.91078741403021,6.923344844771538
+Falsos negativos evitados (menos que Rochester),Step-by-Step,2.7775000000000016,0.1626458272136889,6.073735576130384
