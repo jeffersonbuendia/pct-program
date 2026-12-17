@@ -49,8 +49,8 @@ ax.set_xlim(0,100); ax.set_ylim(-0.5,1.9); ax.set_yticks([]); ax.set_xlabel('%')
 ax=axs[1]; ax.set_title('Regla con PCT frente a PCT sola',loc='left',fontsize=18)
 for y,(v,lo,hi,c,l) in zip([1,0],[(8.36,2.66,26.22,OR,'Sensibilidad'),(0.11,0.06,0.20,BL,'Especificidad')]):
     ax.plot([lo,hi],[y,y],color=c,lw=3); ax.scatter(v,y,s=130,color=c,zorder=3)
-    ax.text(0.01,y+0.2,f"{l}: OR {es(v,2 if v<1 else 1)} ({es(lo,2 if lo<1 else 1)}-{es(hi,2 if hi<1 else 1)})",ha='left',fontsize=18,va='bottom',transform=ax.get_yaxis_transform())
-ax.set_xscale('log'); ax.axvline(1,color=DK,lw=1.2); ax.set_xlim(0.03,120); ax.set_ylim(-0.5,1.9); ax.set_yticks([]); ax.set_xticks([0.1,1,10]); ax.set_xticklabels(['0,1','1','10']); ax.set_xlabel('OR (escala logarítmica)'); ax.spines['left'].set_visible(False)
+    ax.text(0.01,y+0.2,f"{l}: OR {es(v,2 if v<1 else 1)} ({es(lo,2 if lo<1 else 1)}-{es(hi,2 if hi<1 else 1)})",ha='left',fontsize=18,va='bottom',transform=ax.get_yaxis_transform(),bbox=dict(fc='white',ec='none',pad=1.5),zorder=4)
+ax.set_xscale('log'); ax.axvline(1,color=DK,lw=0.8,ls=(0,(2,3)),zorder=0); ax.set_xlim(0.03,120); ax.set_ylim(-0.5,1.9); ax.set_yticks([]); ax.set_xticks([0.1,1,10]); ax.set_xticklabels(['0,1','1','10']); ax.set_xlabel('OR (escala logarítmica)'); ax.spines['left'].set_visible(False)
 plt.tight_layout(w_pad=2); plt.savefig(OUT+'R3_pct_sola.png',dpi=200); plt.close()
 # ---------- R4 edad
 rows=[('PECARN\n≤28 d','PECARN, <=28 days, IBI'),('AAP con PCT\n8-21 d','AAP with PCT, 8-21 d, IBI'),('AAP con PCT\n22-28 d','AAP with PCT, 22-28 d, IBI'),('AAP con PCT\n29-60 d','AAP with PCT, 29-60 d, IBI')]
