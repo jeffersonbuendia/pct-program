@@ -1,0 +1,26 @@
+﻿Alternative,Year,"Treat-all minus alternative | Cost, thousand 2026 USD",Treat-all minus alternative | False negatives,Treat-all minus alternative | Hospitalizations,"Treat-all minus alternative | Expected deaths, deterministic (bdd = 0)"
+Rochester,2027,61.5,−0.92,87.7,−0.0132
+Rochester,2028,123.0,−1.84,175.4,−0.0264
+Rochester,2029,153.7,−2.30,219.2,−0.0330
+Rochester,2030,169.0,−2.53,241.2,−0.0363
+Rochester,2031,184.3,−2.76,263.1,−0.0396
+Step-by-Step,2027,61.6,−0.41,106.3,−0.0060
+Step-by-Step,2028,123.3,−0.83,212.6,−0.0119
+Step-by-Step,2029,154.0,−1.04,265.8,−0.0149
+Step-by-Step,2030,169.4,−1.14,292.3,−0.0164
+Step-by-Step,2031,184.8,−1.24,318.9,−0.0179
+PECARN,2027,60.0,−0.28,97.6,−0.0040
+PECARN,2028,120.0,−0.55,195.2,−0.0079
+PECARN,2029,150.0,−0.69,244.0,−0.0099
+PECARN,2030,165.0,−0.76,268.3,−0.0109
+PECARN,2031,180.0,−0.83,292.7,−0.0119
+AAP+CRP,2027,56.1,−0.19,85.1,−0.0027
+AAP+CRP,2028,112.2,−0.38,170.2,−0.0055
+AAP+CRP,2029,140.3,−0.48,212.8,−0.0068
+AAP+CRP,2030,154.3,−0.52,234.1,−0.0075
+AAP+CRP,2031,168.3,−0.57,255.3,−0.0082
+AAP+PCT,2027,67.3,−0.47,108.1,−0.0068
+AAP+PCT,2028,134.6,−0.95,216.2,−0.0136
+AAP+PCT,2029,168.2,−1.19,270.3,−0.0171
+AAP+PCT,2030,185.0,−1.31,297.3,−0.0188
+AAP+PCT,2031,201.8,−1.42,324.3,−0.0205

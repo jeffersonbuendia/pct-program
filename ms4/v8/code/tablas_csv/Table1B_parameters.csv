@@ -1,0 +1,16 @@
+﻿Parameter,Value,Comment
+Perspective,"Third-party payer (Colombian health system, SGSSS)",Decision of the analysis
+Target population,"Febrile infants aged 29-60 days without a source, well appearing, eligible for the AAP 2021 pathway",Same population as the cost-utility analysis (22)
+Cohort,"1,000 eligible infants entering each calendar year; results per 1,000 infants per annual cohort, cumulated over the horizon",Model convention; independent of national population
+National population,"ASSUMPTION: 1,825 / 4,019 / 6,790 eligible infants per year (low / base / high), constant over the horizon","453,901 births (2024) x assumed rate of emergency visits for fever at 29-60 days of 6 / 11.5 / 17 per 1,000 births (11.5 from a New York population study; no Colombian data) x assumed eligible fraction 0.67 / 0.77 / 0.88"
+Comparator,"Treat-all: every infant admitted and given antibiotics (h = 1,000 per 1,000; 0 false negatives)","Upper bound of resource use, not a description of current practice"
+Alternatives,"Rochester, Step-by-Step, PECARN, AAP+CRP, AAP+PCT",Each assessed against Treat-all
+Adoption of the alternative,Medium: 20 / 40 / 50 / 55 / 60% in years 1-5 (base case); slow: 10 / 20 / 30 / 35 / 40%; rapid: 40 / 60 / 70 / 75 / 80%; full: 100% (index year); remainder follows Treat-all,Protocol; year 4 interpolated
+Time horizon,"1, 3 (main) and 5 years (2027-2031)",Cumulative across annual cohorts
+Discounting; currency,"None; US dollars, 2026 prices (costs in thousand US dollars)","Costs in thousand 2026 US dollars (COP 3,468.37 per US$); rate inherited from the cost-utility analysis (22) without a primary source"
+Diagnostic-accuracy sets (sensitivity and specificity),"Pooled (base case); REVISE II 29-60 d; individual cohorts (Velasco for AAP+PCT, Montreal for AAP+CRP). Each set changes both sensitivity and specificity of AAP+PCT and AAP+CRP",Scenario analysis; values in Table S5
+IBI prevalence,"2.5% (27 of 1,082 infants aged 29-60 days), Beta(27, 1055); one-way range 1.5 to 4.0%",Velasco (35) via the cost-utility analysis (22); higher than the bacteremia estimates of refs. 1 and 2 (see Methods)
+Length of stay (base case),"False-positive admission 4 days (gamma, CV 0.375); bacteremia 7 days (uniform 6.5-10); meningitis 21 days with 1 intensive care day (uniform 14-28)",Table S3; Table S4
+Mortality scenario,"Original: meningitis case fatality 7.08% (Beta(8, 105)); probability of death after delayed treatment of bacteremia (bdd) sampled as uniform 0 to 0.10 (mean 0.05) in the probabilistic analysis and fixed at 0 in the deterministic run; relative risk of delay 2.0 (log-normal, 95% range 1-4). Recalibrated: case fatality triangular 2.8-4-8%, bdd Beta with mean 0.5%","bdd is an assumption without a source and is the main driver of the probabilistic death estimate; its effect on deaths is shown in the one-way analysis (bdd 0, 0.005, 0.05 and 0.10). Recalibration applies to this analysis only"
+PCT price,USD 46.71 per test; range +/-40% (USD 28.02-65.39),"Market price, inherited from the cost-utility analysis (22)"
+Probabilistic analysis,"3,000 draws; seed 20261208 (20261209 for the recalibrated scenario); 95% interval = 2.5th-97.5th percentiles",Reflects clinical and economic input uncertainty of the cost-utility model (22) only; Beta sample sizes ignore heterogeneity between studies. Distributions in Table S4

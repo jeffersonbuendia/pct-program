@@ -1,0 +1,12 @@
+﻿Scenario,"Treat-all minus alternative | Cost, thousand 2026 USD","Treat-all minus alternative | False negatives, per 1,000 febrile infants without a source",Treat-all minus alternative | Hospitalizations at first visit,"Treat-all minus alternative | Expected deaths from delayed treatment, deterministic (bdd = 0)","Treat-all minus alternative | Expected deaths from delayed treatment, probabilistic median"
+"Base case: medium adoption, 3 years, pooled accuracy estimates, original mortality",370.1,−2.61,594.6,−0.0375,−0.131
+"Slow adoption, 3 years",201.9,−1.42,324.3,−0.0205,−0.071
+"Rapid adoption, 3 years",571.9,−4.04,919.0,−0.0580,−0.202
+Full adoption (index year),336.5,−2.38,540.6,−0.0341,−0.119
+Horizon 1 year,67.3,−0.47,108.1,−0.0068,−0.024
+Horizon 5 years,756.8,−5.34,"1,216.3",−0.0768,−0.268
+Accuracy set: REVISE II 29-60 d (Se and Sp),433.1,−2.10,682.0,−0.0301,—
+Accuracy set: individual cohorts (Se and Sp),304.7,−3.38,504.4,−0.0485,—
+Recalibrated mortality (case fatality 4%),370.1,−2.61,594.6,−0.0212,−0.033
+PCT price 40% lower (USD 28.02),390.6,−2.61,594.6,−0.0375,−0.131
+PCT price 40% higher (USD 65.39),349.5,−2.61,594.6,−0.0375,−0.131

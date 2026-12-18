@@ -1,0 +1,8 @@
+﻿Strategy,Initial visit and screening tests (thousand 2026 USD),Hospital bed-days (thousand 2026 USD),Antibiotics (thousand 2026 USD),Lumbar punctures (thousand 2026 USD),"Other diagnostics, consultations and follow-up (thousand 2026 USD)",Medical sequelae (first 5 years) (thousand 2026 USD),Total (thousand 2026 USD),Share of bed-days
+Treat-all,103.9,570.7,53.8,84.8,57.2,5.7,876.2,65%
+Rochester,103.9,334.2,31.3,48.2,45.0,6.6,569.2,59%
+Step-by-Step,172.8,281.2,26.3,40.2,41.7,6.2,568.3,49%
+PECARN,150.6,304.5,28.5,43.8,42.9,6.0,576.3,53%
+AAP+CRP,126.1,338.3,31.8,49.0,44.7,5.9,595.8,57%
+AAP+PCT,150.6,276.4,25.9,39.4,41.5,6.2,540.1,51%
+Treat-all minus AAP+PCT,−46.7,294.2,27.9,45.4,15.7,−0.5,336.1,—

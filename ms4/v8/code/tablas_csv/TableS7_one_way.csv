@@ -1,0 +1,17 @@
+﻿Parameter,Low value,High value,"Treat-all minus alternative | Cost at low, thousand 2026 USD","Treat-all minus alternative | Cost at high, thousand 2026 USD",Treat-all minus alternative | False negatives at low,Treat-all minus alternative | False negatives at high,Treat-all minus alternative | Hospitalizations at low,Treat-all minus alternative | Hospitalizations at high,Treat-all minus alternative | Expected deaths at low (bdd = 0),Treat-all minus alternative | Expected deaths at high (bdd = 0)
+AAP+PCT specificity,0.388,0.706,244.5,488.0,−2.61,−2.61,418.7,759.8,−0.0375,−0.0375
+AAP+PCT sensitivity,0.848,0.942,369.3,370.6,−4.18,−1.60,596.2,593.6,−0.0600,−0.0229
+PCT price +/-40% (USD),28.02,65.39,390.6,349.5,−2.61,−2.61,594.6,594.6,−0.0375,−0.0375
+"Length of stay, false-positive admission (days)",2.0,6.0,192.5,547.6,−2.61,−2.61,594.6,594.6,−0.0375,−0.0375
+"Length of stay, bacteremia (days)",6.5,10.0,370.1,370.1,−2.61,−2.61,594.6,594.6,−0.0375,−0.0375
+"Length of stay, meningitis (days)",14.0,28.0,370.1,370.1,−2.61,−2.61,594.6,594.6,−0.0375,−0.0375
+IBI prevalence,0.015,0.040,374.9,362.8,−1.57,−4.18,599.7,587.1,−0.0225,−0.0600
+Meningitis case fatality,0.035,0.140,370.1,370.1,−2.61,−2.61,594.6,594.6,−0.0186,−0.0742
+Sequelae after meningitis,0.050,0.200,370.2,369.9,−2.61,−2.61,594.6,594.6,−0.0375,−0.0375
+Meningitis among IBI,0.150,0.250,370.1,370.1,−2.61,−2.61,594.6,594.6,−0.0277,−0.0462
+Relative risk of death and sequelae with delay,1.0,4.0,370.3,369.8,−2.61,−2.61,594.6,594.6,0.0000,−0.1126
+Annual sequelae cost (multiplier),0.750,1.25,370.1,370.0,−2.61,−2.61,594.6,594.6,−0.0375,−0.0375
+Bed tariff +/-25% (USD per day; range not from the cost-utility analysis),82.93,138.21,304.8,435.4,−2.61,−2.61,594.6,594.6,−0.0375,−0.0375
+"Break-even price (threshold, not an uncertainty range)","162,000","336,536",370.1,314.7,−2.61,−2.61,594.6,594.6,−0.0375,−0.0375
+"Probability of death after delayed treatment of bacteremia, bdd (0 and upper end of the range sampled in the probabilistic analysis)",0.000,0.100,370.1,370.1,−2.61,−2.61,594.6,594.6,−0.0375,−0.2458
+bdd (recalibrated mean 0.005 and mean of the original probabilistic range 0.05),0.005,0.050,370.1,370.1,−2.61,−2.61,594.6,594.6,−0.0479,−0.1417

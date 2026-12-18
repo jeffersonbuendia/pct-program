@@ -1,0 +1,12 @@
+﻿Scenario,Alternative,"Treat-all minus alternative | Cost, thousand 2026 USD",Treat-all minus alternative | False negatives,Treat-all minus alternative | Hospitalizations,"Treat-all minus alternative | Expected deaths, deterministic (bdd = 0)","Treat-all minus alternative | Expected deaths, median [95% PSA interval]"
+Accuracy set: REVISE II,AAP+PCT,433.1,−2.10,682.0,−0.0301,—
+Accuracy set: REVISE II,AAP+CRP,256.0,−1.17,394.6,−0.0167,—
+Accuracy set: individual cohorts,AAP+PCT,304.7,−3.38,504.4,−0.0485,—
+Accuracy set: individual cohorts,AAP+CRP,364.0,−0.35,544.6,−0.0051,—
+"Accuracy set: individual cohorts, AAP+CRP sensitivity 38/38 (published Montreal count)",AAP+CRP,364.2,0.00,544.2,0.0000,—
+"Accuracy set: individual cohorts, AAP+CRP sensitivity 38/39 (continuity correction)",AAP+CRP,363.9,−0.71,544.9,−0.0101,—
+Recalibrated mortality (case fatality 4%),Rochester,338.3 [170.9; 582.6],−5.06,482.3,−0.0411,−0.065 [−0.216; −0.007]
+Recalibrated mortality (case fatality 4%),Step-by-Step,338.9 [134.8; 639.5],−2.28,584.7,−0.0185,−0.028 [−0.106; −0.003]
+Recalibrated mortality (case fatality 4%),PECARN,330.0 [142.8; 601.9],−1.51,536.7,−0.0123,−0.017 [−0.073; −0.001]
+Recalibrated mortality (case fatality 4%),AAP+CRP,308.6 [146.3; 548.2],−1.05,468.1,−0.0085,−0.012 [−0.051; −0.001]
+Recalibrated mortality (case fatality 4%),AAP+PCT,370.1 [162.3; 668.5],−2.61,594.6,−0.0212,−0.033 [−0.111; −0.003]

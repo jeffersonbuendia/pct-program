@@ -1,0 +1,6 @@
+﻿Alternative,"Treat-all minus alternative | Cost, thousand 2026 USD [95% PSA interval]","Treat-all minus alternative | False negatives, per 1,000 febrile infants without a source [95% PSA interval]",Treat-all minus alternative | Hospitalizations at first visit [95% PSA interval],"Treat-all minus alternative | Expected deaths from delayed treatment, median [95% PSA interval]","Treat-all minus alternative | Expected deaths from delayed treatment, deterministic (bdd = 0)"
+Rochester,338.3 [170.9; 582.7],−5.06 [−8.49; −2.72],482.3 [459.2; 505.9],−0.258 [−0.663; −0.047],−0.0727
+Step-by-Step,338.9 [134.8; 639.5],−2.28 [−4.40; −0.87],584.7 [563.7; 604.9],−0.109 [−0.324; −0.018],−0.0328
+PECARN,330.0 [142.8; 602.0],−1.51 [−3.52; −0.36],536.7 [517.5; 555.2],−0.069 [−0.240; −0.009],−0.0217
+AAP+CRP,308.6 [146.3; 548.2],−1.05 [−2.17; −0.35],468.1 [456.6; 479.9],−0.049 [−0.161; −0.008],−0.0150
+AAP+PCT,370.1 [162.3; 668.5],−2.61 [−4.40; −1.31],594.6 [582.1; 606.9],−0.131 [−0.349; −0.023],−0.0375

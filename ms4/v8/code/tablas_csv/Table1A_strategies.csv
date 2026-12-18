@@ -1,0 +1,7 @@
+﻿Strategy,Laboratory components,Sensitivity [95% CI],Specificity [95% CI],Infants with / without IBI (n),Accuracy source (pooled base case),"Alternative accuracy sets, Se / Sp (counts)"
+AAP+PCT,"CBC, urinalysis, blood culture, PCT",0.905 [0.850; 0.941],0.552 [0.541; 0.563],"162 / 8,172",Velasco (8-60 d) (35) and Yankova/REVISE II (29-60 d) (40),"REVISE II 0.924 / 0.634 (97/105; 4,225/6,665); individual cohorts 0.877 / 0.467 (50/57; 704/1,507)"
+AAP+CRP,"CBC, urinalysis, blood culture, CRP",0.962 [0.919; 0.983],0.436 [0.425; 0.446],"156 / 9,080","Burstein/Montreal (8-60 d) (9) and Yankova/REVISE II (29-60 d) (40); the CRP pathway of that study used a neutrophil threshold of 4,000 per mm3","REVISE II 0.958 / 0.367 (113/118; 2,616/7,131); individual cohorts 0.987 / 0.507 (77/78; 989/1,949)"
+PECARN,"CBC, urinalysis, blood culture, PCT",0.945 [0.867; 0.978],0.499 [0.482; 0.516],"73 / 3,323","Pooled validation cohorts: Velasco (35), Burstein/Montreal (9), Aronson (61-90 d) (38), Orfanos (39)",Same as pooled
+Step-by-Step,"CBC, urinalysis, blood culture, PCT, CRP",0.917 [0.839; 0.959],0.543 [0.524; 0.561],"85 / 2,771",Pooled Velasco (35) and Eraslan (36),Same as pooled
+Rochester,"CBC, urinalysis, blood culture",0.816 [0.722; 0.883],0.445 [0.424; 0.466],"87 / 2,098","Single cohort, Gomez (6)",Same as pooled
+Treat-all,"CBC, urinalysis, blood culture; lumbar puncture, admission and antibiotics for every infant",1.000 (by definition),0.000 (by definition),—,Reference strategy (upper bound of resource use),—

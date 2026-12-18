@@ -1,0 +1,533 @@
+﻿documento,tabla_o_figura,celda_o_panel,valor_COP_original,valor_USD_nuevo,unidad_nueva
+TF,Table 1 B,Discounting; currency | Value,"None; Colombian pesos, 2026 prices","None; US dollars, 2026 prices (costs in thousand US dollars)",see cell
+TF,Table 1 B,Discounting; currency | Comment,"USD at COP 3,468.37 per USD, rate inherited from the cost-utility analysis (22) without a primary source","Costs in thousand 2026 US dollars (COP 3,468.37 per US$); rate inherited from the cost-utility analysis (22) without a primary source",see cell
+TF,Table 1 B,PCT price | Value,"COP 162,000 (USD 46.7) per test; range +/-40% (COP 97,200-226,800)",USD 46.71 per test; range +/-40% (USD 28.02-65.39),2026 USD
+TF,Table 2,column header,"Cost, COP million [95% PSA interval]","Cost, thousand 2026 USD [95% PSA interval]",header relabeled (no value)
+TF,Table 2,"Rochester | Cost, COP million [95% PSA interval]","1,173.4",338.3,thousand 2026 USD
+TF,Table 2,"Rochester | Cost, COP million [95% PSA interval]",592.9,170.9,thousand 2026 USD
+TF,Table 2,"Rochester | Cost, COP million [95% PSA interval]","2,020.9",582.7,thousand 2026 USD
+TF,Table 2,"Step-by-Step | Cost, COP million [95% PSA interval]","1,175.6",338.9,thousand 2026 USD
+TF,Table 2,"Step-by-Step | Cost, COP million [95% PSA interval]",467.5,134.8,thousand 2026 USD
+TF,Table 2,"Step-by-Step | Cost, COP million [95% PSA interval]","2,217.9",639.5,thousand 2026 USD
+TF,Table 2,"PECARN | Cost, COP million [95% PSA interval]","1,144.7",330.0,thousand 2026 USD
+TF,Table 2,"PECARN | Cost, COP million [95% PSA interval]",495.3,142.8,thousand 2026 USD
+TF,Table 2,"PECARN | Cost, COP million [95% PSA interval]","2,087.9",602.0,thousand 2026 USD
+TF,Table 2,"AAP+CRP | Cost, COP million [95% PSA interval]","1,070.3",308.6,thousand 2026 USD
+TF,Table 2,"AAP+CRP | Cost, COP million [95% PSA interval]",507.4,146.3,thousand 2026 USD
+TF,Table 2,"AAP+CRP | Cost, COP million [95% PSA interval]","1,901.3",548.2,thousand 2026 USD
+TF,Table 2,"AAP+PCT | Cost, COP million [95% PSA interval]","1,283.6",370.1,thousand 2026 USD
+TF,Table 2,"AAP+PCT | Cost, COP million [95% PSA interval]",562.9,162.3,thousand 2026 USD
+TF,Table 2,"AAP+PCT | Cost, COP million [95% PSA interval]","2,318.5",668.5,thousand 2026 USD
+TF,Table 3 A,column header,"Cost avoided per additional false negative, COP million [95% PSA interval]","Cost avoided per additional false negative, thousand 2026 USD [95% PSA interval]",header relabeled (no value)
+TF,Table 3 A,column header,"Cost avoided per additional expected death, median, COP million [95% PSA interval]","Cost avoided per additional expected death, median, thousand 2026 USD [95% PSA interval]",header relabeled (no value)
+TF,Table 3 A,column header,"Additional expected deaths per COP 1,000 million avoided, median [95% PSA interval]","Additional expected deaths per USD 288.3 thousand avoided, median [95% PSA interval]",header relabeled (no value)
+TF,Table 3 A,column header,"Cost avoided per additional life-year lost (0% discount), median, COP million [95% PSA interval]","Cost avoided per additional life-year lost (0% discount), median, thousand 2026 USD [95% PSA interval]",header relabeled (no value)
+TF,Table 3 A,"Rochester | Cost avoided per additional false negative, COP million [95%",231.9,66.9,thousand 2026 USD
+TF,Table 3 A,"Rochester | Cost avoided per additional false negative, COP million [95%",96.2,27.7,thousand 2026 USD
+TF,Table 3 A,"Rochester | Cost avoided per additional false negative, COP million [95%",538.7,155.3,thousand 2026 USD
+TF,Table 3 A,"Rochester | Cost avoided per additional expected death, median, COP mill","4,494.7","1,295.9",thousand 2026 USD
+TF,Table 3 A,"Rochester | Cost avoided per additional expected death, median, COP mill","1,413.8",407.6,thousand 2026 USD
+TF,Table 3 A,"Rochester | Cost avoided per additional expected death, median, COP mill","25,871.6","7,459.3",thousand 2026 USD
+TF,Table 3 A,"Rochester | Cost avoided per additional life-year lost (0% discount), me",58.7,16.9,thousand 2026 USD
+TF,Table 3 A,"Rochester | Cost avoided per additional life-year lost (0% discount), me",18.5,5.3,thousand 2026 USD
+TF,Table 3 A,"Rochester | Cost avoided per additional life-year lost (0% discount), me",337.7,97.4,thousand 2026 USD
+TF,Table 3 A,"Step-by-Step | Cost avoided per additional false negative, COP million [95%",515.0,148.5,thousand 2026 USD
+TF,Table 3 A,"Step-by-Step | Cost avoided per additional false negative, COP million [95%",166.5,48.0,thousand 2026 USD
+TF,Table 3 A,"Step-by-Step | Cost avoided per additional false negative, COP million [95%","1,584.8",456.9,thousand 2026 USD
+TF,Table 3 A,"Step-by-Step | Cost avoided per additional expected death, median, COP mill","10,271.1","2,961.4",thousand 2026 USD
+TF,Table 3 A,"Step-by-Step | Cost avoided per additional expected death, median, COP mill","2,507.2",722.9,thousand 2026 USD
+TF,Table 3 A,"Step-by-Step | Cost avoided per additional expected death, median, COP mill","66,251.8","19,101.7",thousand 2026 USD
+TF,Table 3 A,"Step-by-Step | Cost avoided per additional life-year lost (0% discount), me",134.1,38.7,thousand 2026 USD
+TF,Table 3 A,"Step-by-Step | Cost avoided per additional life-year lost (0% discount), me",32.7,9.4,thousand 2026 USD
+TF,Table 3 A,"Step-by-Step | Cost avoided per additional life-year lost (0% discount), me",864.9,249.4,thousand 2026 USD
+TF,Table 3 A,"PECARN | Cost avoided per additional false negative, COP million [95%",756.8,218.2,thousand 2026 USD
+TF,Table 3 A,"PECARN | Cost avoided per additional false negative, COP million [95%",235.7,68.0,thousand 2026 USD
+TF,Table 3 A,"PECARN | Cost avoided per additional false negative, COP million [95%","3,541.5","1,021.1",thousand 2026 USD
+TF,Table 3 A,"PECARN | Cost avoided per additional expected death, median, COP mill","16,235.8","4,681.1",thousand 2026 USD
+TF,Table 3 A,"PECARN | Cost avoided per additional expected death, median, COP mill","3,745.8","1,080.0",thousand 2026 USD
+TF,Table 3 A,"PECARN | Cost avoided per additional expected death, median, COP mill","129,016.4","37,198.0",thousand 2026 USD
+TF,Table 3 A,"PECARN | Cost avoided per additional life-year lost (0% discount), me",212.0,61.1,thousand 2026 USD
+TF,Table 3 A,"PECARN | Cost avoided per additional life-year lost (0% discount), me",48.9,14.1,thousand 2026 USD
+TF,Table 3 A,"PECARN | Cost avoided per additional life-year lost (0% discount), me","1,684.3",485.6,thousand 2026 USD
+TF,Table 3 A,"AAP+CRP | Cost avoided per additional false negative, COP million [95%","1,024.2",295.3,thousand 2026 USD
+TF,Table 3 A,"AAP+CRP | Cost avoided per additional false negative, COP million [95%",361.9,104.3,thousand 2026 USD
+TF,Table 3 A,"AAP+CRP | Cost avoided per additional false negative, COP million [95%","3,587.5","1,034.4",thousand 2026 USD
+TF,Table 3 A,"AAP+CRP | Cost avoided per additional expected death, median, COP mill","21,194.7","6,110.9",thousand 2026 USD
+TF,Table 3 A,"AAP+CRP | Cost avoided per additional expected death, median, COP mill","5,296.8","1,527.2",thousand 2026 USD
+TF,Table 3 A,"AAP+CRP | Cost avoided per additional expected death, median, COP mill","141,140.8","40,693.7",thousand 2026 USD
+TF,Table 3 A,"AAP+CRP | Cost avoided per additional life-year lost (0% discount), me",276.7,79.8,thousand 2026 USD
+TF,Table 3 A,"AAP+CRP | Cost avoided per additional life-year lost (0% discount), me",69.1,19.9,thousand 2026 USD
+TF,Table 3 A,"AAP+CRP | Cost avoided per additional life-year lost (0% discount), me","1,842.6",531.2,thousand 2026 USD
+TF,Table 3 A,"AAP+PCT | Cost avoided per additional false negative, COP million [95%",491.3,141.7,thousand 2026 USD
+TF,Table 3 A,"AAP+PCT | Cost avoided per additional false negative, COP million [95%",196.3,56.6,thousand 2026 USD
+TF,Table 3 A,"AAP+PCT | Cost avoided per additional false negative, COP million [95%","1,254.4",361.7,thousand 2026 USD
+TF,Table 3 A,"AAP+PCT | Cost avoided per additional expected death, median, COP mill","9,414.6","2,714.4",thousand 2026 USD
+TF,Table 3 A,"AAP+PCT | Cost avoided per additional expected death, median, COP mill","2,799.8",807.2,thousand 2026 USD
+TF,Table 3 A,"AAP+PCT | Cost avoided per additional expected death, median, COP mill","57,861.4","16,682.6",thousand 2026 USD
+TF,Table 3 A,"AAP+PCT | Cost avoided per additional life-year lost (0% discount), me",122.9,35.4,thousand 2026 USD
+TF,Table 3 A,"AAP+PCT | Cost avoided per additional life-year lost (0% discount), me",36.6,10.5,thousand 2026 USD
+TF,Table 3 A,"AAP+PCT | Cost avoided per additional life-year lost (0% discount), me",755.4,217.8,thousand 2026 USD
+TF,Table 3 B,column header,"Cost, COP million","Cost, thousand 2026 USD",header relabeled (no value)
+TF,Table 3 B,"Base case: medium adoption, 3 years, pooled accura | Cost, COP million","1,283.6",370.1,thousand 2026 USD
+TF,Table 3 B,"Slow adoption, 3 years | Cost, COP million",700.2,201.9,thousand 2026 USD
+TF,Table 3 B,"Rapid adoption, 3 years | Cost, COP million","1,983.7",571.9,thousand 2026 USD
+TF,Table 3 B,"Full adoption (index year) | Cost, COP million","1,167.2",336.5,thousand 2026 USD
+TF,Table 3 B,"Horizon 1 year | Cost, COP million",233.4,67.3,thousand 2026 USD
+TF,Table 3 B,"Horizon 5 years | Cost, COP million","2,625.0",756.8,thousand 2026 USD
+TF,Table 3 B,"Accuracy set: REVISE II 29-60 d (Se and Sp) | Cost, COP million","1,502.1",433.1,thousand 2026 USD
+TF,Table 3 B,"Accuracy set: individual cohorts (Se and Sp) | Cost, COP million","1,056.9",304.7,thousand 2026 USD
+TF,Table 3 B,"Recalibrated mortality (case fatality 4%) | Cost, COP million","1,283.5",370.1,thousand 2026 USD
+TF,Table 3 B,"PCT price 40% lower (COP 97,200) | Scenario","PCT price 40% lower (COP 97,200)",PCT price 40% lower (USD 28.02),2026 USD
+TF,Table 3 B,"PCT price 40% lower (COP 97,200) | Cost, COP million","1,354.9",390.6,thousand 2026 USD
+TF,Table 3 B,"PCT price 40% higher (COP 226,800) | Scenario","PCT price 40% higher (COP 226,800)",PCT price 40% higher (USD 65.39),2026 USD
+TF,Table 3 B,"PCT price 40% higher (COP 226,800) | Cost, COP million","1,212.3",349.5,thousand 2026 USD
+TF,Table 2,note text,"COP 9,081.1 million","USD 2,618.3 thousand",thousand 2026 USD
+TF,Table 3 A,note text,"COP 1,000 million",USD 288.3 thousand,thousand 2026 USD
+TF,Table 3 A,note text,"COP 1,000 million",USD 288.3 thousand,thousand 2026 USD
+TF,Table 3 A,note text,COP 446.5 million,USD 128.7 thousand,thousand 2026 USD
+TF,Table 3 B,note text,"COP 1,328,920",USD 383.15.,2026 USD
+TF,Table 3,table caption,"COP 1,000 million",USD 288.3 thousand,"ratio denominator (1,000 million COP = USD 288.3 thousand)"
+TF,Figure 1,figure caption,(none),"Costs in thousand 2026 US dollars (COP 3,468.37 per US$).",exchange-rate note added; axes relabeled
+TF,Figure 2,figure caption,(none),"Costs in thousand 2026 US dollars (COP 3,468.37 per US$).",exchange-rate note added; axes relabeled
+TF,Figure 3,figure caption,(none),"Costs in thousand 2026 US dollars (COP 3,468.37 per US$).",exchange-rate note added; axes relabeled
+SUPP,Table S2,15 | Comment,"COP 2026; COP 3,468.37 per USD","2026 US dollars; costs in thousand 2026 US dollars (COP 3,468.37 per US$)",see cell
+SUPP,Table S3 A,Emergency department visit | COP 2026,"90,100",25.98,column removed; USD value in retained column
+SUPP,Table S3 A,Clinical evaluation fee | COP 2026,"67,700",19.52,column removed; USD value in retained column
+SUPP,Table S3 A,Daily hospital care fee (per day) | COP 2026,"91,600",26.41,column removed; USD value in retained column
+SUPP,Table S3 A,Specialist consultation | COP 2026,"87,400",25.20,column removed; USD value in retained column
+SUPP,Table S3 A,Ward bed (per day) | COP 2026,"383,500",110.57,column removed; USD value in retained column
+SUPP,Table S3 A,Intensive care bed (per day) | COP 2026,"2,269,200",654.26,column removed; USD value in retained column
+SUPP,Table S3 A,Lumbar puncture | COP 2026,"292,800",84.42,column removed; USD value in retained column
+SUPP,Table S3 A,Blood culture | COP 2026,"108,300",31.23,column removed; USD value in retained column
+SUPP,Table S3 A,Complete blood count | COP 2026,"37,900",10.93,column removed; USD value in retained column
+SUPP,Table S3 A,C-reactive protein | COP 2026,"77,000",22.20,column removed; USD value in retained column
+SUPP,Table S3 A,Urinalysis and urine culture | COP 2026,"124,100",35.78,column removed; USD value in retained column
+SUPP,Table S3 A,Ultrasound | COP 2026,"185,300",53.43,column removed; USD value in retained column
+SUPP,Table S3 A,Electroencephalogram | COP 2026,"110,800",31.95,column removed; USD value in retained column
+SUPP,Table S3 A,Auditory brainstem response | COP 2026,"277,400",79.98,column removed; USD value in retained column
+SUPP,Table S3 A,Therapy session | COP 2026,"35,100",10.12,column removed; USD value in retained column
+SUPP,Table S3 A,Pediatric specialist visit | COP 2026,"79,100",22.81,column removed; USD value in retained column
+SUPP,Table S3 A,Follow-up visit | COP 2026,"79,100",22.81,column removed; USD value in retained column
+SUPP,Table S3 A,Audiology study | COP 2026,"55,200",15.92,column removed; USD value in retained column
+SUPP,Table S3 A,Hearing-device item | COP 2026,"57,800",16.66,column removed; USD value in retained column
+SUPP,Table S3 A,"Procalcitonin test (market price, not SOAT) | COP 2026","162,000",46.71,column removed; USD value in retained column
+SUPP,Table S3 A,Antibiotic vial (per vial; 3 vials per day) | COP 2026,"15,000",4.32,column removed; USD value in retained column
+SUPP,Table S3 B,"False-positive episode: lumbar puncture, 4 days of | COP 2026","2,555,800",736.89,column removed; USD value in retained column
+SUPP,Table S3 B,Bacteremia treated at the first visit: 7 days of a | COP 2026,"4,426,700","1,276.31",column removed; USD value in retained column
+SUPP,Table S3 B,Meningitis episode: 21 days (1 intensive care day) | COP 2026,"15,480,800","4,463.42",column removed; USD value in retained column
+SUPP,Table S3 B,Return visit of a false negative (emergency visit  | COP 2026,"437,400",126.11,column removed; USD value in retained column
+SUPP,Table S3 B,Extra admission of a false negative (2 additional  | COP 2026,"950,200",273.96,column removed; USD value in retained column
+SUPP,Table S3 B,"Annual medical cost of sequelae, hearing loss | COP 2026","4,047,800","1,167.06",column removed; USD value in retained column
+SUPP,Table S3 B,"Annual medical cost of sequelae, mild | COP 2026","5,633,000","1,624.11",column removed; USD value in retained column
+SUPP,Table S3 B,"Annual medical cost of sequelae, severe (non-medic | COP 2026","13,661,800","3,938.97",column removed; USD value in retained column
+SUPP,Table S3 C,AAP+PCT | COP thousand,"1,921.7",554,column removed; USD value in retained column
+SUPP,Table S3 C,AAP+CRP | COP thousand,"2,112.8",609,column removed; USD value in retained column
+SUPP,Table S3 C,PECARN | COP thousand,"2,046.0",590,column removed; USD value in retained column
+SUPP,Table S3 C,Step-by-Step | COP thousand,"2,019.3",582,column removed; USD value in retained column
+SUPP,Table S3 C,Rochester | COP thousand,"2,026.2",584,column removed; USD value in retained column
+SUPP,Table S3 C,Treat-all | COP thousand,"3,083.9",889,column removed; USD value in retained column
+SUPP,Table S4,PCT price (COP) | Parameter,PCT price (COP),PCT price (USD),2026 USD
+SUPP,Table S4,PCT price (COP) | Base value,"162,000",46.71,see cell
+SUPP,Table S4,Ward bed tariff (COP per day) | Parameter,Ward bed tariff (COP per day),Ward bed tariff (USD per day),2026 USD
+SUPP,Table S4,Ward bed tariff (COP per day) | Base value,"383,500",110.57,see cell
+SUPP,Table S6,column header,"Cost, COP million [95% PSA interval]","Cost, thousand 2026 USD [95% PSA interval]",header relabeled (no value)
+SUPP,Table S6,"AAP+PCT | Cost, COP million [95% PSA interval]",110.2,31.8,thousand 2026 USD
+SUPP,Table S6,"AAP+PCT | Cost, COP million [95% PSA interval]",−54.5,−15.7,thousand 2026 USD
+SUPP,Table S6,"AAP+PCT | Cost, COP million [95% PSA interval]",343.7,99.1,thousand 2026 USD
+SUPP,Table S6,"AAP+CRP | Cost, COP million [95% PSA interval]",−103.1,−29.7,thousand 2026 USD
+SUPP,Table S6,"AAP+CRP | Cost, COP million [95% PSA interval]",−180.3,−52.0,thousand 2026 USD
+SUPP,Table S6,"AAP+CRP | Cost, COP million [95% PSA interval]",−40.7,−11.7,thousand 2026 USD
+SUPP,Table S6,"PECARN | Cost, COP million [95% PSA interval]",−28.7,−8.3,thousand 2026 USD
+SUPP,Table S6,"PECARN | Cost, COP million [95% PSA interval]",−147.1,−42.4,thousand 2026 USD
+SUPP,Table S6,"PECARN | Cost, COP million [95% PSA interval]",134.9,38.9,thousand 2026 USD
+SUPP,Table S6,"Step-by-Step | Cost, COP million [95% PSA interval]",2.1,0.6,thousand 2026 USD
+SUPP,Table S6,"Step-by-Step | Cost, COP million [95% PSA interval]",−157.4,−45.4,thousand 2026 USD
+SUPP,Table S6,"Step-by-Step | Cost, COP million [95% PSA interval]",229.1,66.1,thousand 2026 USD
+SUPP,Table S6,"Treat-all | Cost, COP million [95% PSA interval]","−1,173.4",−338.3,thousand 2026 USD
+SUPP,Table S6,"Treat-all | Cost, COP million [95% PSA interval]","−2,020.9",−582.7,thousand 2026 USD
+SUPP,Table S6,"Treat-all | Cost, COP million [95% PSA interval]",−592.9,−170.9,thousand 2026 USD
+SUPP,Table S7,column header,"Cost at low, COP million","Cost at low, thousand 2026 USD",header relabeled (no value)
+SUPP,Table S7,column header,"Cost at high, COP million","Cost at high, thousand 2026 USD",header relabeled (no value)
+SUPP,Table S7,"AAP+PCT specificity | Cost at low, COP million",848.0,244.5,thousand 2026 USD
+SUPP,Table S7,"AAP+PCT specificity | Cost at high, COP million","1,692.7",488.0,thousand 2026 USD
+SUPP,Table S7,"AAP+PCT sensitivity | Cost at low, COP million","1,280.9",369.3,thousand 2026 USD
+SUPP,Table S7,"AAP+PCT sensitivity | Cost at high, COP million","1,285.3",370.6,thousand 2026 USD
+SUPP,Table S7,PCT price +/-40% (COP) | Parameter,PCT price +/-40% (COP),PCT price +/-40% (USD),2026 USD
+SUPP,Table S7,PCT price +/-40% (COP) | Low value,"97,200",28.02,see cell
+SUPP,Table S7,PCT price +/-40% (COP) | High value,"226,800",65.39,see cell
+SUPP,Table S7,"PCT price +/-40% (COP) | Cost at low, COP million","1,354.9",390.6,thousand 2026 USD
+SUPP,Table S7,"PCT price +/-40% (COP) | Cost at high, COP million","1,212.3",349.5,thousand 2026 USD
+SUPP,Table S7,"Length of stay, false-positive admission (days) | Cost at low, COP million",667.8,192.5,thousand 2026 USD
+SUPP,Table S7,"Length of stay, false-positive admission (days) | Cost at high, COP million","1,899.4",547.6,thousand 2026 USD
+SUPP,Table S7,"Length of stay, bacteremia (days) | Cost at low, COP million","1,283.6",370.1,thousand 2026 USD
+SUPP,Table S7,"Length of stay, bacteremia (days) | Cost at high, COP million","1,283.6",370.1,thousand 2026 USD
+SUPP,Table S7,"Length of stay, meningitis (days) | Cost at low, COP million","1,283.6",370.1,thousand 2026 USD
+SUPP,Table S7,"Length of stay, meningitis (days) | Cost at high, COP million","1,283.6",370.1,thousand 2026 USD
+SUPP,Table S7,"IBI prevalence | Cost at low, COP million","1,300.4",374.9,thousand 2026 USD
+SUPP,Table S7,"IBI prevalence | Cost at high, COP million","1,258.4",362.8,thousand 2026 USD
+SUPP,Table S7,"Meningitis case fatality | Cost at low, COP million","1,283.5",370.1,thousand 2026 USD
+SUPP,Table S7,"Meningitis case fatality | Cost at high, COP million","1,283.8",370.1,thousand 2026 USD
+SUPP,Table S7,"Sequelae after meningitis | Cost at low, COP million","1,283.9",370.2,thousand 2026 USD
+SUPP,Table S7,"Sequelae after meningitis | Cost at high, COP million","1,283.1",369.9,thousand 2026 USD
+SUPP,Table S7,"Meningitis among IBI | Cost at low, COP million","1,283.8",370.1,thousand 2026 USD
+SUPP,Table S7,"Meningitis among IBI | Cost at high, COP million","1,283.5",370.1,thousand 2026 USD
+SUPP,Table S7,"Relative risk of death and sequelae with delay | Cost at low, COP million","1,284.2",370.3,thousand 2026 USD
+SUPP,Table S7,"Relative risk of death and sequelae with delay | Cost at high, COP million","1,282.7",369.8,thousand 2026 USD
+SUPP,Table S7,"Annual sequelae cost (multiplier) | Cost at low, COP million","1,283.8",370.1,thousand 2026 USD
+SUPP,Table S7,"Annual sequelae cost (multiplier) | Cost at high, COP million","1,283.5",370.0,thousand 2026 USD
+SUPP,Table S7,Bed tariff +/-25% (COP per day; range not from the | Parameter,Bed tariff +/-25% (COP per day; range not from the cost-utility analysis),Bed tariff +/-25% (USD per day; range not from the cost-utility analysis),2026 USD
+SUPP,Table S7,Bed tariff +/-25% (COP per day; range not from the | Low value,"287,625",82.93,see cell
+SUPP,Table S7,Bed tariff +/-25% (COP per day; range not from the | High value,"479,375",138.21,see cell
+SUPP,Table S7,"Bed tariff +/-25% (COP per day; range not from the | Cost at low, COP million","1,057.1",304.8,thousand 2026 USD
+SUPP,Table S7,"Bed tariff +/-25% (COP per day; range not from the | Cost at high, COP million","1,510.2",435.4,thousand 2026 USD
+SUPP,Table S7,"Break-even price (threshold, not an uncertainty ra | Cost at low, COP million","1,283.6",370.1,thousand 2026 USD
+SUPP,Table S7,"Break-even price (threshold, not an uncertainty ra | Cost at high, COP million","1,091.6",314.7,thousand 2026 USD
+SUPP,Table S7,"Probability of death after delayed treatment of ba | Cost at low, COP million","1,283.6",370.1,thousand 2026 USD
+SUPP,Table S7,"Probability of death after delayed treatment of ba | Cost at high, COP million","1,283.6",370.1,thousand 2026 USD
+SUPP,Table S7,"bdd (recalibrated mean 0.005 and mean of the origi | Cost at low, COP million","1,283.6",370.1,thousand 2026 USD
+SUPP,Table S7,"bdd (recalibrated mean 0.005 and mean of the origi | Cost at high, COP million","1,283.6",370.1,thousand 2026 USD
+SUPP,Table S8,column header,"Cost, COP million","Cost, thousand 2026 USD",header relabeled (no value)
+SUPP,Table S8,"Rochester | Cost, COP million",213.4,61.5,thousand 2026 USD
+SUPP,Table S8,"Rochester | Cost, COP million",426.8,123.0,thousand 2026 USD
+SUPP,Table S8,"Rochester | Cost, COP million",533.2,153.7,thousand 2026 USD
+SUPP,Table S8,"Rochester | Cost, COP million",586.3,169.0,thousand 2026 USD
+SUPP,Table S8,"Rochester | Cost, COP million",639.3,184.3,thousand 2026 USD
+SUPP,Table S8,"Step-by-Step | Cost, COP million",213.8,61.6,thousand 2026 USD
+SUPP,Table S8,"Step-by-Step | Cost, COP million",427.5,123.3,thousand 2026 USD
+SUPP,Table S8,"Step-by-Step | Cost, COP million",534.3,154.0,thousand 2026 USD
+SUPP,Table S8,"Step-by-Step | Cost, COP million",587.6,169.4,thousand 2026 USD
+SUPP,Table S8,"Step-by-Step | Cost, COP million",640.9,184.8,thousand 2026 USD
+SUPP,Table S8,"PECARN | Cost, COP million",208.2,60.0,thousand 2026 USD
+SUPP,Table S8,"PECARN | Cost, COP million",416.3,120.0,thousand 2026 USD
+SUPP,Table S8,"PECARN | Cost, COP million",520.3,150.0,thousand 2026 USD
+SUPP,Table S8,"PECARN | Cost, COP million",572.2,165.0,thousand 2026 USD
+SUPP,Table S8,"PECARN | Cost, COP million",624.2,180.0,thousand 2026 USD
+SUPP,Table S8,"AAP+CRP | Cost, COP million",194.6,56.1,thousand 2026 USD
+SUPP,Table S8,"AAP+CRP | Cost, COP million",389.2,112.2,thousand 2026 USD
+SUPP,Table S8,"AAP+CRP | Cost, COP million",486.5,140.3,thousand 2026 USD
+SUPP,Table S8,"AAP+CRP | Cost, COP million",535.1,154.3,thousand 2026 USD
+SUPP,Table S8,"AAP+CRP | Cost, COP million",583.7,168.3,thousand 2026 USD
+SUPP,Table S8,"AAP+PCT | Cost, COP million",233.4,67.3,thousand 2026 USD
+SUPP,Table S8,"AAP+PCT | Cost, COP million",466.8,134.6,thousand 2026 USD
+SUPP,Table S8,"AAP+PCT | Cost, COP million",583.4,168.2,thousand 2026 USD
+SUPP,Table S8,"AAP+PCT | Cost, COP million",641.6,185.0,thousand 2026 USD
+SUPP,Table S8,"AAP+PCT | Cost, COP million",699.8,201.8,thousand 2026 USD
+SUPP,Table S9,column header,"Cost, COP million [95% PSA interval]","Cost, thousand 2026 USD [95% PSA interval]",header relabeled (no value)
+SUPP,Table S9,"Rochester | Cost, COP million [95% PSA interval]",106.7,30.8,thousand 2026 USD
+SUPP,Table S9,"Rochester | Cost, COP million [95% PSA interval]",53.9,15.5,thousand 2026 USD
+SUPP,Table S9,"Rochester | Cost, COP million [95% PSA interval]",183.8,53.0,thousand 2026 USD
+SUPP,Table S9,"Rochester | Cost, COP million [95% PSA interval]",640.1,184.5,thousand 2026 USD
+SUPP,Table S9,"Rochester | Cost, COP million [95% PSA interval]",323.4,93.2,thousand 2026 USD
+SUPP,Table S9,"Rochester | Cost, COP million [95% PSA interval]","1,102.3",317.8,thousand 2026 USD
+SUPP,Table S9,"Rochester | Cost, COP million [95% PSA interval]","1,439.5",415.0,thousand 2026 USD
+SUPP,Table S9,"Rochester | Cost, COP million [95% PSA interval]",727.7,209.8,thousand 2026 USD
+SUPP,Table S9,"Rochester | Cost, COP million [95% PSA interval]","2,479.2",714.8,thousand 2026 USD
+SUPP,Table S9,"Rochester | Cost, COP million [95% PSA interval]",213.4,61.5,thousand 2026 USD
+SUPP,Table S9,"Rochester | Cost, COP million [95% PSA interval]",107.9,31.1,thousand 2026 USD
+SUPP,Table S9,"Rochester | Cost, COP million [95% PSA interval]",367.6,106.0,thousand 2026 USD
+SUPP,Table S9,"Rochester | Cost, COP million [95% PSA interval]","1,173.4",338.3,thousand 2026 USD
+SUPP,Table S9,"Rochester | Cost, COP million [95% PSA interval]",592.9,170.9,thousand 2026 USD
+SUPP,Table S9,"Rochester | Cost, COP million [95% PSA interval]","2,020.9",582.7,thousand 2026 USD
+SUPP,Table S9,"Rochester | Cost, COP million [95% PSA interval]","2,399.0",691.7,thousand 2026 USD
+SUPP,Table S9,"Rochester | Cost, COP million [95% PSA interval]","1,212.8",349.7,thousand 2026 USD
+SUPP,Table S9,"Rochester | Cost, COP million [95% PSA interval]","4,131.7","1,191.3",thousand 2026 USD
+SUPP,Table S9,"Rochester | Cost, COP million [95% PSA interval]",426.9,123.1,thousand 2026 USD
+SUPP,Table S9,"Rochester | Cost, COP million [95% PSA interval]",215.7,62.2,thousand 2026 USD
+SUPP,Table S9,"Rochester | Cost, COP million [95% PSA interval]",735.2,212.0,thousand 2026 USD
+SUPP,Table S9,"Rochester | Cost, COP million [95% PSA interval]","1,813.4",522.8,thousand 2026 USD
+SUPP,Table S9,"Rochester | Cost, COP million [95% PSA interval]",916.3,264.2,thousand 2026 USD
+SUPP,Table S9,"Rochester | Cost, COP million [95% PSA interval]","3,123.0",900.4,thousand 2026 USD
+SUPP,Table S9,"Rochester | Cost, COP million [95% PSA interval]","3,465.0",999.0,thousand 2026 USD
+SUPP,Table S9,"Rochester | Cost, COP million [95% PSA interval]","1,751.8",505.1,thousand 2026 USD
+SUPP,Table S9,"Rochester | Cost, COP million [95% PSA interval]","5,967.7","1,720.6",thousand 2026 USD
+SUPP,Table S9,"Rochester | Cost, COP million [95% PSA interval]","1,067.2",307.7,thousand 2026 USD
+SUPP,Table S9,"Rochester | Cost, COP million [95% PSA interval]",539.3,155.5,thousand 2026 USD
+SUPP,Table S9,"Rochester | Cost, COP million [95% PSA interval]","1,837.9",529.9,thousand 2026 USD
+SUPP,Table S9,"Step-by-Step | Cost, COP million [95% PSA interval]",106.9,30.8,thousand 2026 USD
+SUPP,Table S9,"Step-by-Step | Cost, COP million [95% PSA interval]",42.5,12.3,thousand 2026 USD
+SUPP,Table S9,"Step-by-Step | Cost, COP million [95% PSA interval]",201.6,58.1,thousand 2026 USD
+SUPP,Table S9,"Step-by-Step | Cost, COP million [95% PSA interval]",641.2,184.9,thousand 2026 USD
+SUPP,Table S9,"Step-by-Step | Cost, COP million [95% PSA interval]",255.0,73.5,thousand 2026 USD
+SUPP,Table S9,"Step-by-Step | Cost, COP million [95% PSA interval]","1,209.8",348.8,thousand 2026 USD
+SUPP,Table S9,"Step-by-Step | Cost, COP million [95% PSA interval]","1,442.5",415.9,thousand 2026 USD
+SUPP,Table S9,"Step-by-Step | Cost, COP million [95% PSA interval]",573.7,165.4,thousand 2026 USD
+SUPP,Table S9,"Step-by-Step | Cost, COP million [95% PSA interval]","2,721.8",784.8,thousand 2026 USD
+SUPP,Table S9,"Step-by-Step | Cost, COP million [95% PSA interval]",213.8,61.6,thousand 2026 USD
+SUPP,Table S9,"Step-by-Step | Cost, COP million [95% PSA interval]",85.0,24.5,thousand 2026 USD
+SUPP,Table S9,"Step-by-Step | Cost, COP million [95% PSA interval]",403.3,116.3,thousand 2026 USD
+SUPP,Table S9,"Step-by-Step | Cost, COP million [95% PSA interval]","1,175.6",338.9,thousand 2026 USD
+SUPP,Table S9,"Step-by-Step | Cost, COP million [95% PSA interval]",467.5,134.8,thousand 2026 USD
+SUPP,Table S9,"Step-by-Step | Cost, COP million [95% PSA interval]","2,217.9",639.5,thousand 2026 USD
+SUPP,Table S9,"Step-by-Step | Cost, COP million [95% PSA interval]","2,404.0",693.1,thousand 2026 USD
+SUPP,Table S9,"Step-by-Step | Cost, COP million [95% PSA interval]",956.2,275.7,thousand 2026 USD
+SUPP,Table S9,"Step-by-Step | Cost, COP million [95% PSA interval]","4,536.3","1,307.9",thousand 2026 USD
+SUPP,Table S9,"Step-by-Step | Cost, COP million [95% PSA interval]",427.6,123.3,thousand 2026 USD
+SUPP,Table S9,"Step-by-Step | Cost, COP million [95% PSA interval]",170.0,49.0,thousand 2026 USD
+SUPP,Table S9,"Step-by-Step | Cost, COP million [95% PSA interval]",806.5,232.5,thousand 2026 USD
+SUPP,Table S9,"Step-by-Step | Cost, COP million [95% PSA interval]","1,816.7",523.8,thousand 2026 USD
+SUPP,Table S9,"Step-by-Step | Cost, COP million [95% PSA interval]",722.5,208.3,thousand 2026 USD
+SUPP,Table S9,"Step-by-Step | Cost, COP million [95% PSA interval]","3,427.6",988.3,thousand 2026 USD
+SUPP,Table S9,"Step-by-Step | Cost, COP million [95% PSA interval]","3,472.4","1,001.2",thousand 2026 USD
+SUPP,Table S9,"Step-by-Step | Cost, COP million [95% PSA interval]","1,381.2",398.2,thousand 2026 USD
+SUPP,Table S9,"Step-by-Step | Cost, COP million [95% PSA interval]","6,552.4","1,889.2",thousand 2026 USD
+SUPP,Table S9,"Step-by-Step | Cost, COP million [95% PSA interval]","1,068.9",308.2,thousand 2026 USD
+SUPP,Table S9,"Step-by-Step | Cost, COP million [95% PSA interval]",425.0,122.5,thousand 2026 USD
+SUPP,Table S9,"Step-by-Step | Cost, COP million [95% PSA interval]","2,016.4",581.4,thousand 2026 USD
+SUPP,Table S9,"PECARN | Cost, COP million [95% PSA interval]",104.1,30.0,thousand 2026 USD
+SUPP,Table S9,"PECARN | Cost, COP million [95% PSA interval]",45.0,13.0,thousand 2026 USD
+SUPP,Table S9,"PECARN | Cost, COP million [95% PSA interval]",189.8,54.7,thousand 2026 USD
+SUPP,Table S9,"PECARN | Cost, COP million [95% PSA interval]",624.4,180.0,thousand 2026 USD
+SUPP,Table S9,"PECARN | Cost, COP million [95% PSA interval]",270.2,77.9,thousand 2026 USD
+SUPP,Table S9,"PECARN | Cost, COP million [95% PSA interval]","1,138.9",328.4,thousand 2026 USD
+SUPP,Table S9,"PECARN | Cost, COP million [95% PSA interval]","1,404.7",405.0,thousand 2026 USD
+SUPP,Table S9,"PECARN | Cost, COP million [95% PSA interval]",607.6,175.2,thousand 2026 USD
+SUPP,Table S9,"PECARN | Cost, COP million [95% PSA interval]","2,562.2",738.7,thousand 2026 USD
+SUPP,Table S9,"PECARN | Cost, COP million [95% PSA interval]",208.2,60.0,thousand 2026 USD
+SUPP,Table S9,"PECARN | Cost, COP million [95% PSA interval]",90.1,26.0,thousand 2026 USD
+SUPP,Table S9,"PECARN | Cost, COP million [95% PSA interval]",379.7,109.5,thousand 2026 USD
+SUPP,Table S9,"PECARN | Cost, COP million [95% PSA interval]","1,144.7",330.0,thousand 2026 USD
+SUPP,Table S9,"PECARN | Cost, COP million [95% PSA interval]",495.3,142.8,thousand 2026 USD
+SUPP,Table S9,"PECARN | Cost, COP million [95% PSA interval]","2,087.9",602.0,thousand 2026 USD
+SUPP,Table S9,"PECARN | Cost, COP million [95% PSA interval]","2,341.1",675.0,thousand 2026 USD
+SUPP,Table S9,"PECARN | Cost, COP million [95% PSA interval]","1,012.5",291.9,thousand 2026 USD
+SUPP,Table S9,"PECARN | Cost, COP million [95% PSA interval]","4,270.2","1,231.2",thousand 2026 USD
+SUPP,Table S9,"PECARN | Cost, COP million [95% PSA interval]",416.3,120.0,thousand 2026 USD
+SUPP,Table S9,"PECARN | Cost, COP million [95% PSA interval]",180.2,52.0,thousand 2026 USD
+SUPP,Table S9,"PECARN | Cost, COP million [95% PSA interval]",759.3,218.9,thousand 2026 USD
+SUPP,Table S9,"PECARN | Cost, COP million [95% PSA interval]","1,769.1",510.1,thousand 2026 USD
+SUPP,Table S9,"PECARN | Cost, COP million [95% PSA interval]",765.4,220.7,thousand 2026 USD
+SUPP,Table S9,"PECARN | Cost, COP million [95% PSA interval]","3,226.8",930.3,thousand 2026 USD
+SUPP,Table S9,"PECARN | Cost, COP million [95% PSA interval]","3,381.5",974.9,thousand 2026 USD
+SUPP,Table S9,"PECARN | Cost, COP million [95% PSA interval]","1,462.4",421.6,thousand 2026 USD
+SUPP,Table S9,"PECARN | Cost, COP million [95% PSA interval]","6,168.0","1,778.4",thousand 2026 USD
+SUPP,Table S9,"PECARN | Cost, COP million [95% PSA interval]","1,040.8",300.1,thousand 2026 USD
+SUPP,Table S9,"PECARN | Cost, COP million [95% PSA interval]",450.5,129.9,thousand 2026 USD
+SUPP,Table S9,"PECARN | Cost, COP million [95% PSA interval]","1,898.3",547.3,thousand 2026 USD
+SUPP,Table S9,"AAP+CRP | Cost, COP million [95% PSA interval]",97.3,28.1,thousand 2026 USD
+SUPP,Table S9,"AAP+CRP | Cost, COP million [95% PSA interval]",46.1,13.3,thousand 2026 USD
+SUPP,Table S9,"AAP+CRP | Cost, COP million [95% PSA interval]",172.8,49.8,thousand 2026 USD
+SUPP,Table S9,"AAP+CRP | Cost, COP million [95% PSA interval]",583.8,168.3,thousand 2026 USD
+SUPP,Table S9,"AAP+CRP | Cost, COP million [95% PSA interval]",276.8,79.8,thousand 2026 USD
+SUPP,Table S9,"AAP+CRP | Cost, COP million [95% PSA interval]","1,037.1",299.0,thousand 2026 USD
+SUPP,Table S9,"AAP+CRP | Cost, COP million [95% PSA interval]","1,313.5",378.7,thousand 2026 USD
+SUPP,Table S9,"AAP+CRP | Cost, COP million [95% PSA interval]",622.4,179.5,thousand 2026 USD
+SUPP,Table S9,"AAP+CRP | Cost, COP million [95% PSA interval]","2,333.4",672.8,thousand 2026 USD
+SUPP,Table S9,"AAP+CRP | Cost, COP million [95% PSA interval]",194.6,56.1,thousand 2026 USD
+SUPP,Table S9,"AAP+CRP | Cost, COP million [95% PSA interval]",92.3,26.6,thousand 2026 USD
+SUPP,Table S9,"AAP+CRP | Cost, COP million [95% PSA interval]",345.7,99.7,thousand 2026 USD
+SUPP,Table S9,"AAP+CRP | Cost, COP million [95% PSA interval]","1,070.3",308.6,thousand 2026 USD
+SUPP,Table S9,"AAP+CRP | Cost, COP million [95% PSA interval]",507.4,146.3,thousand 2026 USD
+SUPP,Table S9,"AAP+CRP | Cost, COP million [95% PSA interval]","1,901.3",548.2,thousand 2026 USD
+SUPP,Table S9,"AAP+CRP | Cost, COP million [95% PSA interval]","2,189.1",631.1,thousand 2026 USD
+SUPP,Table S9,"AAP+CRP | Cost, COP million [95% PSA interval]","1,037.3",299.1,thousand 2026 USD
+SUPP,Table S9,"AAP+CRP | Cost, COP million [95% PSA interval]","3,888.9","1,121.3",thousand 2026 USD
+SUPP,Table S9,"AAP+CRP | Cost, COP million [95% PSA interval]",389.2,112.2,thousand 2026 USD
+SUPP,Table S9,"AAP+CRP | Cost, COP million [95% PSA interval]",184.6,53.2,thousand 2026 USD
+SUPP,Table S9,"AAP+CRP | Cost, COP million [95% PSA interval]",691.4,199.3,thousand 2026 USD
+SUPP,Table S9,"AAP+CRP | Cost, COP million [95% PSA interval]","1,654.1",476.9,thousand 2026 USD
+SUPP,Table S9,"AAP+CRP | Cost, COP million [95% PSA interval]",784.1,226.1,thousand 2026 USD
+SUPP,Table S9,"AAP+CRP | Cost, COP million [95% PSA interval]","2,938.4",847.2,thousand 2026 USD
+SUPP,Table S9,"AAP+CRP | Cost, COP million [95% PSA interval]","3,161.9",911.6,thousand 2026 USD
+SUPP,Table S9,"AAP+CRP | Cost, COP million [95% PSA interval]","1,498.3",432.0,thousand 2026 USD
+SUPP,Table S9,"AAP+CRP | Cost, COP million [95% PSA interval]","5,617.3","1,619.6",thousand 2026 USD
+SUPP,Table S9,"AAP+CRP | Cost, COP million [95% PSA interval]",973.1,280.6,thousand 2026 USD
+SUPP,Table S9,"AAP+CRP | Cost, COP million [95% PSA interval]",461.5,133.1,thousand 2026 USD
+SUPP,Table S9,"AAP+CRP | Cost, COP million [95% PSA interval]","1,728.5",498.4,thousand 2026 USD
+SUPP,Table S9,"AAP+PCT | Cost, COP million [95% PSA interval]",116.7,33.7,thousand 2026 USD
+SUPP,Table S9,"AAP+PCT | Cost, COP million [95% PSA interval]",51.2,14.8,thousand 2026 USD
+SUPP,Table S9,"AAP+PCT | Cost, COP million [95% PSA interval]",210.8,60.8,thousand 2026 USD
+SUPP,Table S9,"AAP+PCT | Cost, COP million [95% PSA interval]",700.2,201.9,thousand 2026 USD
+SUPP,Table S9,"AAP+PCT | Cost, COP million [95% PSA interval]",307.0,88.5,thousand 2026 USD
+SUPP,Table S9,"AAP+PCT | Cost, COP million [95% PSA interval]","1,264.7",364.6,thousand 2026 USD
+SUPP,Table S9,"AAP+PCT | Cost, COP million [95% PSA interval]","1,575.0",454.1,thousand 2026 USD
+SUPP,Table S9,"AAP+PCT | Cost, COP million [95% PSA interval]",690.3,199.0,thousand 2026 USD
+SUPP,Table S9,"AAP+PCT | Cost, COP million [95% PSA interval]","2,845.1",820.3,thousand 2026 USD
+SUPP,Table S9,"AAP+PCT | Cost, COP million [95% PSA interval]",233.4,67.3,thousand 2026 USD
+SUPP,Table S9,"AAP+PCT | Cost, COP million [95% PSA interval]",102.4,29.5,thousand 2026 USD
+SUPP,Table S9,"AAP+PCT | Cost, COP million [95% PSA interval]",421.6,121.6,thousand 2026 USD
+SUPP,Table S9,"AAP+PCT | Cost, COP million [95% PSA interval]","1,283.6",370.1,thousand 2026 USD
+SUPP,Table S9,"AAP+PCT | Cost, COP million [95% PSA interval]",562.9,162.3,thousand 2026 USD
+SUPP,Table S9,"AAP+PCT | Cost, COP million [95% PSA interval]","2,318.5",668.5,thousand 2026 USD
+SUPP,Table S9,"AAP+PCT | Cost, COP million [95% PSA interval]","2,625.0",756.8,thousand 2026 USD
+SUPP,Table S9,"AAP+PCT | Cost, COP million [95% PSA interval]","1,150.4",331.7,thousand 2026 USD
+SUPP,Table S9,"AAP+PCT | Cost, COP million [95% PSA interval]","4,741.8","1,367.2",thousand 2026 USD
+SUPP,Table S9,"AAP+PCT | Cost, COP million [95% PSA interval]",466.9,134.6,thousand 2026 USD
+SUPP,Table S9,"AAP+PCT | Cost, COP million [95% PSA interval]",204.8,59.1,thousand 2026 USD
+SUPP,Table S9,"AAP+PCT | Cost, COP million [95% PSA interval]",843.2,243.1,thousand 2026 USD
+SUPP,Table S9,"AAP+PCT | Cost, COP million [95% PSA interval]","1,983.7",571.9,thousand 2026 USD
+SUPP,Table S9,"AAP+PCT | Cost, COP million [95% PSA interval]",869.8,250.8,thousand 2026 USD
+SUPP,Table S9,"AAP+PCT | Cost, COP million [95% PSA interval]","3,583.1","1,033.1",thousand 2026 USD
+SUPP,Table S9,"AAP+PCT | Cost, COP million [95% PSA interval]","3,791.5","1,093.2",thousand 2026 USD
+SUPP,Table S9,"AAP+PCT | Cost, COP million [95% PSA interval]","1,661.4",479.0,thousand 2026 USD
+SUPP,Table S9,"AAP+PCT | Cost, COP million [95% PSA interval]","6,849.1","1,974.7",thousand 2026 USD
+SUPP,Table S9,"AAP+PCT | Cost, COP million [95% PSA interval]","1,167.2",336.5,thousand 2026 USD
+SUPP,Table S9,"AAP+PCT | Cost, COP million [95% PSA interval]",512.1,147.6,thousand 2026 USD
+SUPP,Table S9,"AAP+PCT | Cost, COP million [95% PSA interval]","2,108.0",607.8,thousand 2026 USD
+SUPP,Table S10 A,column header,Initial visit and screening tests (COP million),Initial visit and screening tests (thousand 2026 USD),header relabeled (no value)
+SUPP,Table S10 A,column header,Hospital bed-days (COP million),Hospital bed-days (thousand 2026 USD),header relabeled (no value)
+SUPP,Table S10 A,column header,Antibiotics (COP million),Antibiotics (thousand 2026 USD),header relabeled (no value)
+SUPP,Table S10 A,column header,Lumbar punctures (COP million),Lumbar punctures (thousand 2026 USD),header relabeled (no value)
+SUPP,Table S10 A,column header,"Other diagnostics, consultations and follow-up (COP million)","Other diagnostics, consultations and follow-up (thousand 2026 USD)",header relabeled (no value)
+SUPP,Table S10 A,column header,Medical sequelae (first 5 years) (COP million),Medical sequelae (first 5 years) (thousand 2026 USD),header relabeled (no value)
+SUPP,Table S10 A,column header,Total (COP million),Total (thousand 2026 USD),header relabeled (no value)
+SUPP,Table S10 A,Treat-all | Initial visit and screening tests (COP million),360.4,103.9,thousand 2026 USD
+SUPP,Table S10 A,Treat-all | Hospital bed-days (COP million),"1,979.3",570.7,thousand 2026 USD
+SUPP,Table S10 A,Treat-all | Antibiotics (COP million),186.6,53.8,thousand 2026 USD
+SUPP,Table S10 A,Treat-all | Lumbar punctures (COP million),294.3,84.8,thousand 2026 USD
+SUPP,Table S10 A,"Treat-all | Other diagnostics, consultations and follow-up (COP million)",198.5,57.2,thousand 2026 USD
+SUPP,Table S10 A,Treat-all | Medical sequelae (first 5 years) (COP million),19.9,5.7,thousand 2026 USD
+SUPP,Table S10 A,Treat-all | Total (COP million),"3,039.0",876.2,thousand 2026 USD
+SUPP,Table S10 A,Rochester | Initial visit and screening tests (COP million),360.4,103.9,thousand 2026 USD
+SUPP,Table S10 A,Rochester | Hospital bed-days (COP million),"1,159.2",334.2,thousand 2026 USD
+SUPP,Table S10 A,Rochester | Antibiotics (COP million),108.5,31.3,thousand 2026 USD
+SUPP,Table S10 A,Rochester | Lumbar punctures (COP million),167.2,48.2,thousand 2026 USD
+SUPP,Table S10 A,"Rochester | Other diagnostics, consultations and follow-up (COP million)",155.9,45.0,thousand 2026 USD
+SUPP,Table S10 A,Rochester | Medical sequelae (first 5 years) (COP million),23.0,6.6,thousand 2026 USD
+SUPP,Table S10 A,Rochester | Total (COP million),"1,974.3",569.2,thousand 2026 USD
+SUPP,Table S10 A,Step-by-Step | Initial visit and screening tests (COP million),599.4,172.8,thousand 2026 USD
+SUPP,Table S10 A,Step-by-Step | Hospital bed-days (COP million),975.2,281.2,thousand 2026 USD
+SUPP,Table S10 A,Step-by-Step | Antibiotics (COP million),91.3,26.3,thousand 2026 USD
+SUPP,Table S10 A,Step-by-Step | Lumbar punctures (COP million),139.3,40.2,thousand 2026 USD
+SUPP,Table S10 A,"Step-by-Step | Other diagnostics, consultations and follow-up (COP million)",144.7,41.7,thousand 2026 USD
+SUPP,Table S10 A,Step-by-Step | Medical sequelae (first 5 years) (COP million),21.3,6.2,thousand 2026 USD
+SUPP,Table S10 A,Step-by-Step | Total (COP million),"1,971.2",568.3,thousand 2026 USD
+SUPP,Table S10 A,PECARN | Initial visit and screening tests (COP million),522.4,150.6,thousand 2026 USD
+SUPP,Table S10 A,PECARN | Hospital bed-days (COP million),"1,056.1",304.5,thousand 2026 USD
+SUPP,Table S10 A,PECARN | Antibiotics (COP million),99.0,28.5,thousand 2026 USD
+SUPP,Table S10 A,PECARN | Lumbar punctures (COP million),151.8,43.8,thousand 2026 USD
+SUPP,Table S10 A,"PECARN | Other diagnostics, consultations and follow-up (COP million)",148.8,42.9,thousand 2026 USD
+SUPP,Table S10 A,PECARN | Medical sequelae (first 5 years) (COP million),20.9,6.0,thousand 2026 USD
+SUPP,Table S10 A,PECARN | Total (COP million),"1,998.9",576.3,thousand 2026 USD
+SUPP,Table S10 A,AAP+CRP | Initial visit and screening tests (COP million),437.4,126.1,thousand 2026 USD
+SUPP,Table S10 A,AAP+CRP | Hospital bed-days (COP million),"1,173.3",338.3,thousand 2026 USD
+SUPP,Table S10 A,AAP+CRP | Antibiotics (COP million),110.1,31.8,thousand 2026 USD
+SUPP,Table S10 A,AAP+CRP | Lumbar punctures (COP million),170.0,49.0,thousand 2026 USD
+SUPP,Table S10 A,"AAP+CRP | Other diagnostics, consultations and follow-up (COP million)",155.0,44.7,thousand 2026 USD
+SUPP,Table S10 A,AAP+CRP | Medical sequelae (first 5 years) (COP million),20.6,5.9,thousand 2026 USD
+SUPP,Table S10 A,AAP+CRP | Total (COP million),"2,066.4",595.8,thousand 2026 USD
+SUPP,Table S10 A,AAP+PCT | Initial visit and screening tests (COP million),522.4,150.6,thousand 2026 USD
+SUPP,Table S10 A,AAP+PCT | Hospital bed-days (COP million),958.8,276.4,thousand 2026 USD
+SUPP,Table S10 A,AAP+PCT | Antibiotics (COP million),89.7,25.9,thousand 2026 USD
+SUPP,Table S10 A,AAP+PCT | Lumbar punctures (COP million),136.7,39.4,thousand 2026 USD
+SUPP,Table S10 A,"AAP+PCT | Other diagnostics, consultations and follow-up (COP million)",144.0,41.5,thousand 2026 USD
+SUPP,Table S10 A,AAP+PCT | Medical sequelae (first 5 years) (COP million),21.5,6.2,thousand 2026 USD
+SUPP,Table S10 A,AAP+PCT | Total (COP million),"1,873.1",540.1,thousand 2026 USD
+SUPP,Table S10 A,Treat-all minus AAP+PCT | Initial visit and screening tests (COP million),−162.0,−46.7,thousand 2026 USD
+SUPP,Table S10 A,Treat-all minus AAP+PCT | Hospital bed-days (COP million),"1,020.5",294.2,thousand 2026 USD
+SUPP,Table S10 A,Treat-all minus AAP+PCT | Antibiotics (COP million),96.9,27.9,thousand 2026 USD
+SUPP,Table S10 A,Treat-all minus AAP+PCT | Lumbar punctures (COP million),157.6,45.4,thousand 2026 USD
+SUPP,Table S10 A,"Treat-all minus AAP+PCT | Other diagnostics, consultations and follow-up (COP million)",54.5,15.7,thousand 2026 USD
+SUPP,Table S10 A,Treat-all minus AAP+PCT | Medical sequelae (first 5 years) (COP million),−1.6,−0.5,thousand 2026 USD
+SUPP,Table S10 A,Treat-all minus AAP+PCT | Total (COP million),"1,165.9",336.1,thousand 2026 USD
+SUPP,Table S10 B,column header,"Treat-all total, COP million","Treat-all total, thousand 2026 USD",header relabeled (no value)
+SUPP,Table S10 B,column header,"With transition to AAP+PCT, COP million","With transition to AAP+PCT, thousand 2026 USD",header relabeled (no value)
+SUPP,Table S10 B,column header,"Difference (Treat-all minus AAP+PCT), COP million","Difference (Treat-all minus AAP+PCT), thousand 2026 USD",header relabeled (no value)
+SUPP,Table S10 B,"Slow | Treat-all total, COP million","3,023.1",871.6,thousand 2026 USD
+SUPP,Table S10 B,"Slow | With transition to AAP+PCT, COP million","2,906.3",838.0,thousand 2026 USD
+SUPP,Table S10 B,"Slow | Difference (Treat-all minus AAP+PCT), COP million",116.7,33.7,thousand 2026 USD
+SUPP,Table S10 B,"Slow | Treat-all total, COP million","9,081.1","2,618.3",thousand 2026 USD
+SUPP,Table S10 B,"Slow | With transition to AAP+PCT, COP million","8,381.0","2,416.4",thousand 2026 USD
+SUPP,Table S10 B,"Slow | Difference (Treat-all minus AAP+PCT), COP million",700.2,201.9,thousand 2026 USD
+SUPP,Table S10 B,"Slow | Treat-all total, COP million","15,155.1","4,369.5",thousand 2026 USD
+SUPP,Table S10 B,"Slow | With transition to AAP+PCT, COP million","13,580.1","3,915.4",thousand 2026 USD
+SUPP,Table S10 B,"Slow | Difference (Treat-all minus AAP+PCT), COP million","1,575.0",454.1,thousand 2026 USD
+SUPP,Table S10 B,"Medium | Treat-all total, COP million","3,023.1",871.6,thousand 2026 USD
+SUPP,Table S10 B,"Medium | With transition to AAP+PCT, COP million","2,789.6",804.3,thousand 2026 USD
+SUPP,Table S10 B,"Medium | Difference (Treat-all minus AAP+PCT), COP million",233.4,67.3,thousand 2026 USD
+SUPP,Table S10 B,"Medium | Treat-all total, COP million","9,081.1","2,618.3",thousand 2026 USD
+SUPP,Table S10 B,"Medium | With transition to AAP+PCT, COP million","7,797.5","2,248.2",thousand 2026 USD
+SUPP,Table S10 B,"Medium | Difference (Treat-all minus AAP+PCT), COP million","1,283.6",370.1,thousand 2026 USD
+SUPP,Table S10 B,"Medium | Treat-all total, COP million","15,155.1","4,369.5",thousand 2026 USD
+SUPP,Table S10 B,"Medium | With transition to AAP+PCT, COP million","12,530.1","3,612.7",thousand 2026 USD
+SUPP,Table S10 B,"Medium | Difference (Treat-all minus AAP+PCT), COP million","2,625.0",756.8,thousand 2026 USD
+SUPP,Table S10 B,"Rapid | Treat-all total, COP million","3,023.1",871.6,thousand 2026 USD
+SUPP,Table S10 B,"Rapid | With transition to AAP+PCT, COP million","2,556.2",737.0,thousand 2026 USD
+SUPP,Table S10 B,"Rapid | Difference (Treat-all minus AAP+PCT), COP million",466.9,134.6,thousand 2026 USD
+SUPP,Table S10 B,"Rapid | Treat-all total, COP million","9,081.1","2,618.3",thousand 2026 USD
+SUPP,Table S10 B,"Rapid | With transition to AAP+PCT, COP million","7,097.4","2,046.3",thousand 2026 USD
+SUPP,Table S10 B,"Rapid | Difference (Treat-all minus AAP+PCT), COP million","1,983.7",571.9,thousand 2026 USD
+SUPP,Table S10 B,"Rapid | Treat-all total, COP million","15,155.1","4,369.5",thousand 2026 USD
+SUPP,Table S10 B,"Rapid | With transition to AAP+PCT, COP million","11,363.6","3,276.4",thousand 2026 USD
+SUPP,Table S10 B,"Rapid | Difference (Treat-all minus AAP+PCT), COP million","3,791.5","1,093.2",thousand 2026 USD
+SUPP,Table S10 B,"Full | Treat-all total, COP million","3,023.1",871.6,thousand 2026 USD
+SUPP,Table S10 B,"Full | With transition to AAP+PCT, COP million","1,855.9",535.1,thousand 2026 USD
+SUPP,Table S10 B,"Full | Difference (Treat-all minus AAP+PCT), COP million","1,167.2",336.5,thousand 2026 USD
+SUPP,Table S10 C,column header,"Treat-all total, COP million","Treat-all total, thousand 2026 USD",header relabeled (no value)
+SUPP,Table S10 C,column header,"With transition to the alternative, COP million","With transition to the alternative, thousand 2026 USD",header relabeled (no value)
+SUPP,Table S10 C,column header,"Difference, COP million","Difference, thousand 2026 USD",header relabeled (no value)
+SUPP,Table S10 C,"Rochester | Treat-all total, COP million","9,081.1","2,618.3",thousand 2026 USD
+SUPP,Table S10 C,"Rochester | With transition to the alternative, COP million","7,907.7","2,279.9",thousand 2026 USD
+SUPP,Table S10 C,"Rochester | Difference, COP million","1,173.4",338.3,thousand 2026 USD
+SUPP,Table S10 C,"Step-by-Step | Treat-all total, COP million","9,081.1","2,618.3",thousand 2026 USD
+SUPP,Table S10 C,"Step-by-Step | With transition to the alternative, COP million","7,905.5","2,279.3",thousand 2026 USD
+SUPP,Table S10 C,"Step-by-Step | Difference, COP million","1,175.6",338.9,thousand 2026 USD
+SUPP,Table S10 C,"PECARN | Treat-all total, COP million","9,081.1","2,618.3",thousand 2026 USD
+SUPP,Table S10 C,"PECARN | With transition to the alternative, COP million","7,936.4","2,288.2",thousand 2026 USD
+SUPP,Table S10 C,"PECARN | Difference, COP million","1,144.7",330.0,thousand 2026 USD
+SUPP,Table S10 C,"AAP+CRP | Treat-all total, COP million","9,081.1","2,618.3",thousand 2026 USD
+SUPP,Table S10 C,"AAP+CRP | With transition to the alternative, COP million","8,010.8","2,309.7",thousand 2026 USD
+SUPP,Table S10 C,"AAP+CRP | Difference, COP million","1,070.3",308.6,thousand 2026 USD
+SUPP,Table S10 C,"AAP+PCT | Treat-all total, COP million","9,081.1","2,618.3",thousand 2026 USD
+SUPP,Table S10 C,"AAP+PCT | With transition to the alternative, COP million","7,797.5","2,248.2",thousand 2026 USD
+SUPP,Table S10 C,"AAP+PCT | Difference, COP million","1,283.6",370.1,thousand 2026 USD
+SUPP,Table S11,28.0 | PCT price (COP thousand),97.1,,column removed; USD value in retained column
+SUPP,Table S11,46.7 | PCT price (COP thousand),162.0,,column removed; USD value in retained column
+SUPP,Table S11,60.0 | PCT price (COP thousand),208.1,,column removed; USD value in retained column
+SUPP,Table S11,80.0 | PCT price (COP thousand),277.5,,column removed; USD value in retained column
+SUPP,Table S11,97.0 | PCT price (COP thousand),336.5,,column removed; USD value in retained column
+SUPP,Table S11,120.0 | PCT price (COP thousand),416.2,,column removed; USD value in retained column
+SUPP,Table S11,383.2 | PCT price (COP thousand),"1,328.9",Break-even with Treat-all,column removed; USD value in retained column
+SUPP,Table S12,column header,"Cost, COP million","Cost, thousand 2026 USD",header relabeled (no value)
+SUPP,Table S12,"Accuracy set: REVISE II | Cost, COP million","1,502.1",433.1,thousand 2026 USD
+SUPP,Table S12,"Accuracy set: REVISE II | Cost, COP million",887.8,256.0,thousand 2026 USD
+SUPP,Table S12,"Accuracy set: individual cohorts | Cost, COP million","1,056.9",304.7,thousand 2026 USD
+SUPP,Table S12,"Accuracy set: individual cohorts | Cost, COP million","1,262.6",364.0,thousand 2026 USD
+SUPP,Table S12,"Accuracy set: individual cohorts, AAP+CRP sensitiv | Cost, COP million","1,263.2",364.2,thousand 2026 USD
+SUPP,Table S12,"Accuracy set: individual cohorts, AAP+CRP sensitiv | Cost, COP million","1,262.0",363.9,thousand 2026 USD
+SUPP,Table S12,"Recalibrated mortality (case fatality 4%) | Cost, COP million","1,173.3",338.3,thousand 2026 USD
+SUPP,Table S12,"Recalibrated mortality (case fatality 4%) | Cost, COP million",592.9,170.9,thousand 2026 USD
+SUPP,Table S12,"Recalibrated mortality (case fatality 4%) | Cost, COP million","2,020.7",582.6,thousand 2026 USD
+SUPP,Table S12,"Recalibrated mortality (case fatality 4%) | Cost, COP million","1,175.5",338.9,thousand 2026 USD
+SUPP,Table S12,"Recalibrated mortality (case fatality 4%) | Cost, COP million",467.5,134.8,thousand 2026 USD
+SUPP,Table S12,"Recalibrated mortality (case fatality 4%) | Cost, COP million","2,217.9",639.5,thousand 2026 USD
+SUPP,Table S12,"Recalibrated mortality (case fatality 4%) | Cost, COP million","1,144.7",330.0,thousand 2026 USD
+SUPP,Table S12,"Recalibrated mortality (case fatality 4%) | Cost, COP million",495.2,142.8,thousand 2026 USD
+SUPP,Table S12,"Recalibrated mortality (case fatality 4%) | Cost, COP million","2,087.7",601.9,thousand 2026 USD
+SUPP,Table S12,"Recalibrated mortality (case fatality 4%) | Cost, COP million","1,070.3",308.6,thousand 2026 USD
+SUPP,Table S12,"Recalibrated mortality (case fatality 4%) | Cost, COP million",507.4,146.3,thousand 2026 USD
+SUPP,Table S12,"Recalibrated mortality (case fatality 4%) | Cost, COP million","1,901.3",548.2,thousand 2026 USD
+SUPP,Table S12,"Recalibrated mortality (case fatality 4%) | Cost, COP million","1,283.5",370.1,thousand 2026 USD
+SUPP,Table S12,"Recalibrated mortality (case fatality 4%) | Cost, COP million",562.8,162.3,thousand 2026 USD
+SUPP,Table S12,"Recalibrated mortality (case fatality 4%) | Cost, COP million","2,318.6",668.5,thousand 2026 USD
+SUPP,Table S13,column header,"Cost, COP million","Cost, thousand 2026 USD",header relabeled (no value)
+SUPP,Table S13,"Rochester | Cost, COP million","2,141",617,thousand 2026 USD
+SUPP,Table S13,"Rochester | Cost, COP million","4,716","1,360",thousand 2026 USD
+SUPP,Table S13,"Rochester | Cost, COP million","7,968","2,297",thousand 2026 USD
+SUPP,Table S13,"Step-by-Step | Cost, COP million","2,145",618,thousand 2026 USD
+SUPP,Table S13,"Step-by-Step | Cost, COP million","4,725","1,362",thousand 2026 USD
+SUPP,Table S13,"Step-by-Step | Cost, COP million","7,983","2,302",thousand 2026 USD
+SUPP,Table S13,"PECARN | Cost, COP million","2,089",602,thousand 2026 USD
+SUPP,Table S13,"PECARN | Cost, COP million","4,601","1,327",thousand 2026 USD
+SUPP,Table S13,"PECARN | Cost, COP million","7,773","2,241",thousand 2026 USD
+SUPP,Table S13,"AAP+CRP | Cost, COP million","1,953",563,thousand 2026 USD
+SUPP,Table S13,"AAP+CRP | Cost, COP million","4,302","1,240",thousand 2026 USD
+SUPP,Table S13,"AAP+CRP | Cost, COP million","7,268","2,095",thousand 2026 USD
+SUPP,Table S13,"AAP+PCT | Cost, COP million","2,342",675,thousand 2026 USD
+SUPP,Table S13,"AAP+PCT | Cost, COP million","5,159","1,488",thousand 2026 USD
+SUPP,Table S13,"AAP+PCT | Cost, COP million","8,716","2,513",thousand 2026 USD
+SUPP,Table S3 A,note text,(no value; unit wording only),,
+SUPP,Table S3 B,note text,(no value; unit wording only),,
+SUPP,Table S3 C,note text,(no value; unit wording only),,
+SUPP,Table S4,note text,(no value; unit wording only),,
+SUPP,Table S6,note text,(no value; unit wording only),,
+SUPP,Table S7,note text,"COP 1,283.6 million",USD 370.1 thousand,thousand 2026 USD
+SUPP,Table S8,note text,(no value; unit wording only),,
+SUPP,Table S9,note text,(no value; unit wording only),,
+SUPP,Table S10 A,note text,"COP 15,000.",USD 4.32,2026 USD
+SUPP,Table S10 A,note text,"COP 1,167 million",USD 336.5 thousand,thousand 2026 USD
+SUPP,Table S10 B,note text,(no value; unit wording only),,
+SUPP,Table S10 C,note text,(no value; unit wording only),,
+SUPP,Table S11,note text,COP 0.03 million,USD 0.0086 thousand,thousand 2026 USD
+SUPP,Table S12,note text,(no value; unit wording only),,
+SUPP,Table S13,note text,(no value; unit wording only),,
+SUPP,Figure S2,figure caption,(none),"Costs in thousand 2026 US dollars (COP 3,468.37 per US$).",exchange-rate note added; axes relabeled

@@ -1,0 +1,12 @@
+﻿Accuracy set,Strategy,Sensitivity (true positives / infants with IBI),Specificity (true negatives / infants without IBI),Source
+Pooled (base case),AAP+PCT,0.905 (pooled),0.552 (pooled),"Velasco (35), 8-60 d, with REVISE II (40), 29-60 d"
+Pooled (base case),AAP+CRP,0.962 (pooled),0.436 (pooled),"Burstein (9), Montreal 8-60 d, with REVISE II (40), 29-60 d"
+Pooled (base case),PECARN,0.945 (pooled),0.499 (pooled),"Velasco (35), Burstein (9), Aronson (38), Orfanos (39)"
+Pooled (base case),Step-by-Step,0.917 (pooled),0.543 (pooled),"Velasco (35), Eraslan (36)"
+Pooled (base case),Rochester,0.816 (pooled),0.445 (pooled),"Gomez (6), single cohort"
+REVISE II 29-60 d,AAP+PCT,0.924 (97/105),0.634 (4225/6665),"Yankova (40), PCT and neutrophil pathway"
+REVISE II 29-60 d,AAP+CRP,0.958 (113/118),0.367 (2616/7131),"Yankova (40), temperature, neutrophil (>4,000 per mm3) and CRP pathway"
+Individual cohorts,AAP+PCT,0.877 (50/57),0.467 (704/1507),"Velasco (35), counts as coded in the cost-utility model (22); not re-verified"
+Individual cohorts,AAP+CRP,0.987 (77/78),0.507 (989/1949),"Specificity: Montreal cohort (9), 50.7%. Sensitivity 77/78: origin not traceable (the Montreal cohort reports 38 of 38, sensitivity 100%); hard-coded in the cost-utility code and kept as the base value of this set pending a decision of the author"
+"Individual cohorts, sensitivity scenario",AAP+CRP,1.000 (38/38),0.507 (989/1949),"Sensitivity scenario: published count of the Montreal cohort (9), 38 of 38 IBI detected; results in Table S12"
+"Individual cohorts, sensitivity scenario",AAP+CRP,0.974 (38/39),0.507 (989/1949),"Sensitivity scenario: 38 of 38 with a continuity correction (one added false negative), 0.974; results in Table S12"

@@ -1,0 +1,6 @@
+﻿Alternative,"Cost avoided per additional false negative, thousand 2026 USD [95% PSA interval]","Cost avoided per additional expected death, median, thousand 2026 USD [95% PSA interval]","Additional expected deaths per USD 288.3 thousand avoided, median [95% PSA interval]","Cost avoided per additional life-year lost (0% discount), median, thousand 2026 USD [95% PSA interval]"
+Rochester,66.9 [27.7; 155.3],"1,295.9 [407.6; 7,459.3]",0.222 [0.038; 0.707],16.9 [5.3; 97.4]
+Step-by-Step,148.5 [48.0; 456.9],"2,961.4 [722.9; 19,101.7]",0.097 [0.015; 0.399],38.7 [9.4; 249.4]
+PECARN,"218.2 [68.0; 1,021.1]","4,681.1 [1,080.0; 37,198.0]",0.062 [0.008; 0.267],61.1 [14.1; 485.6]
+AAP+CRP,"295.3 [104.3; 1,034.4]","6,110.9 [1,527.2; 40,693.7]",0.047 [0.007; 0.189],79.8 [19.9; 531.2]
+AAP+PCT,141.7 [56.6; 361.7],"2,714.4 [807.2; 16,682.6]",0.106 [0.017; 0.357],35.4 [10.5; 217.8]
